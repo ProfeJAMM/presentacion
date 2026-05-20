@@ -1,0 +1,881 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SdA Matemáticas 2º ESO - Operación Bios (Región de Murcia)</title>
+    
+    <!-- Configuración MathJax para LaTeX -->
+    <script src="https://polyfill.io/v3/polyfill.min.js?features=es6"></script>
+    <script id="MathJax-script" async src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
+    <script>
+        window.MathJax = {
+            tex: {
+                inlineMath: [['$', '$'], ['\\(', '\\)']],
+                displayMath: [['$$', '$$'], ['\\[', '\\]']]
+            }
+        };
+    </script>
+
+    <style>
+        :root {
+            --azul: #1a5276;
+            --azul-claro: #ebf5fb;
+            --naranja: #d35400;
+            --naranja-claro: #fdf2e9;
+            --verde: #27ae60;
+            --verde-claro: #eaeded; 
+            --morado: #8e44ad;
+            --morado-claro: #f4ecf7;
+            --gris-oscuro: #2c3e50;
+            --bio-bg: #001f3f; /* Fondo monitor médico oscuro */
+            --bio-text: #00ffcc; /* Texto cian/verde flúor tipo ECG */
+            --cyan-solved: #2980b9;
+            --cyan-bg: #eaf2f8;
+        }
+
+        body {
+            font-family: 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+            line-height: 1.6;
+            color: #333;
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 20px;
+            background-color: #f4f6f7;
+        }
+
+        h1, h2, h3 { color: var(--azul); }
+        
+        .header-main {
+            text-align: center;
+            padding: 40px 20px;
+            background: linear-gradient(135deg, #001f3f, #003366);
+            color: white;
+            border-radius: 10px;
+            margin-bottom: 30px;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.3);
+            border-bottom: 5px solid var(--bio-text);
+            background-image: 
+                linear-gradient(rgba(0, 255, 204, 0.1) 1px, transparent 1px),
+                linear-gradient(90deg, rgba(0, 255, 204, 0.1) 1px, transparent 1px);
+            background-size: 20px 20px; /* Efecto cuadrícula monitor ECG */
+        }
+        .header-main h1 { color: var(--bio-text); margin: 0; font-size: 2.5em; text-transform: uppercase; letter-spacing: 3px;}
+        .header-main p { font-size: 1.2em; opacity: 0.9; color: #ecf0f1; }
+
+        section {
+            background: white;
+            padding: 30px;
+            border-radius: 10px;
+            margin-bottom: 30px;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.05);
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin: 20px 0;
+            font-size: 0.95em;
+        }
+        th, td { border: 1px solid #ddd; padding: 12px; text-align: left; }
+        th { background-color: var(--azul); color: white; }
+        tr:nth-child(even) { background-color: #f9f9f9; }
+
+        /* Estilos de las Tarjetas (Cards) */
+        .card {
+            padding: 20px;
+            margin-bottom: 20px;
+            border-radius: 8px;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.05);
+            page-break-inside: avoid;
+        }
+        
+        .teacher-card { border-left: 6px solid var(--naranja); background-color: var(--naranja-claro); }
+        .teacher-card h4 { color: var(--naranja); margin-top: 0; display: flex; align-items: center; }
+        
+        .roadmap-card { border-left: 6px solid var(--azul); background-color: var(--azul-claro); }
+        .roadmap-card h4 { color: var(--azul); margin-top: 0; }
+        
+        .practice-card { border-left: 6px solid var(--verde); background-color: #eafaf1; }
+        .practice-card h4 { color: var(--verde); margin-top: 0; }
+        
+        .dua-card { border-left: 6px solid var(--morado); background-color: var(--morado-claro); }
+        .dua-card h4 { color: var(--morado); margin-top: 0; }
+
+        .solved-card { border-left: 6px solid var(--cyan-solved); background-color: var(--cyan-bg); }
+        .solved-card h4 { color: var(--cyan-solved); margin-top: 0; display: flex; align-items: center; }
+
+        .homework-card { border-left: 6px solid var(--gris-oscuro); background-color: #f2f3f4; }
+        .homework-card h4 { color: var(--gris-oscuro); margin-top: 0; }
+
+        /* Sala de Simulación */
+        .sim-level {
+            border: 2px solid var(--azul);
+            border-radius: 8px;
+            padding: 20px;
+            margin-bottom: 30px;
+        }
+        .sim-level h3 {
+            margin-top: 0;
+            background: var(--azul);
+            color: white;
+            display: inline-block;
+            padding: 5px 15px;
+            border-radius: 4px;
+        }
+        
+        .ejercicio { margin-bottom: 20px; border-bottom: 1px dashed #ccc; padding-bottom: 15px; }
+        .ejercicio:last-child { border-bottom: none; }
+
+        /* Estilo Blueprint/Terminal para Soluciones */
+        .btn-blueprint {
+            background-color: #003366;
+            color: var(--bio-text);
+            border: 1px solid var(--bio-text);
+            padding: 8px 15px;
+            border-radius: 4px;
+            cursor: pointer;
+            font-family: 'Courier New', Courier, monospace;
+            font-weight: bold;
+            transition: all 0.3s;
+            margin-top: 10px;
+        }
+        .btn-blueprint:hover {
+            background-color: var(--bio-bg);
+            box-shadow: 0 0 12px rgba(0, 255, 204, 0.6);
+        }
+        
+        .terminal-solution {
+            background-color: var(--bio-bg);
+            color: var(--bio-text);
+            font-family: 'Courier New', Courier, monospace;
+            padding: 20px;
+            border-radius: 5px;
+            margin-top: 15px;
+            display: none;
+            border: 1px solid #005580;
+            box-shadow: inset 0 0 15px rgba(0,0,0,0.8);
+        }
+
+        /* Utilidades */
+        .grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; }
+        .tag { display: inline-block; padding: 4px 10px; border-radius: 12px; font-size: 0.85em; font-weight: bold; margin-right: 5px; margin-bottom: 5px;}
+        .tag-stem { background-color: #3498db; color: white; }
+        .tag-cd { background-color: #e67e22; color: white; }
+        .tag-cpsaa { background-color: #9b59b6; color: white; }
+        .tag-ccl { background-color: #f1c40f; color: black; }
+
+        @media print {
+            body { background: white; padding: 0; }
+            section { box-shadow: none; border: 1px solid #ddd; margin-bottom: 20px; page-break-inside: avoid;}
+            .btn-blueprint { display: none; }
+            .terminal-solution { display: block !important; background: white; color: black; border: 1px solid #ccc; }
+        }
+    </style>
+</head>
+<body>
+
+    <div class="header-main">
+        <h1>SdA: Operación Bios</h1>
+        <p>Unidad de Análisis Biométrico | Características de las Funciones</p>
+        <p><em>Región de Murcia (LOMLOE) - 2º ESO - Bloque: Sentido Algebraico (Relaciones)</em></p>
+    </div>
+
+    <!-- SECCIÓN 01: MARCO CURRICULAR Y TÉCNICO -->
+    <section id="seccion-01">
+        <h2>Sección 01: Arquitectura Curricular (LOMLOE)</h2>
+        <p><strong>Contextualización Narrativa:</strong> Los alumnos se incorporan al Centro de Control de Enfermedades (Operación Bios). Como analistas de datos, su misión es monitorizar las constantes vitales de pacientes (temperatura, pulsaciones) y analizar las curvas de propagación de un nuevo patógeno. Entenderán que una gráfica no es un dibujo aleatorio, sino una historia real: los puntos de corte son el "paciente cero", el crecimiento indica "propagación del virus", los máximos son los "picos de fiebre" y las discontinuidades representan "pérdida de señal del paciente".</p>
+        
+        <h3>Elementos Curriculares Estructurales (Murcia - 2º ESO)</h3>
+        <table>
+            <thead>
+                <tr>
+                    <th>Competencias Específicas (CE)</th>
+                    <th>Criterios de Evaluación</th>
+                    <th>Saberes Básicos (D. Sentido Algebraico)</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr>
+                    <td><strong>CE 1. Resolución:</strong> Interpretar problemas a partir de sus representaciones gráficas.</td>
+                    <td>1.1. Interpretar gráficas organizando datos.<br>1.2. Extraer conclusiones a partir de funciones.</td>
+                    <td><strong>Relaciones y funciones:</strong> Representación gráfica y relaciones lineales y no lineales en situaciones cotidianas.</td>
+                </tr>
+                <tr>
+                    <td><strong>CE 2. Análisis Crítico:</strong> Comprobar la validez del modelo funcional en la vida real.</td>
+                    <td>2.1. Comprobar corrección de las lecturas.<br>2.2. Contextualizar (ej: el tiempo no puede ser negativo).</td>
+                    <td><strong>Relaciones y funciones:</strong> Comprensión del concepto de función. Variable dependiente e independiente.</td>
+                </tr>
+                <tr>
+                    <td><strong>CE 7. Representación:</strong> Representar e interpretar características globales y locales.</td>
+                    <td>7.1. Representar gráficas a partir de tablas.<br>7.2. Dibujar gráficas usando software (GeoGebra).</td>
+                    <td><strong>Relaciones y funciones:</strong> Características de funciones: dominio, recorrido, continuidad, monotonía y extremos.</td>
+                </tr>
+                <tr>
+                    <td><strong>CE 8. Comunicación:</strong> Comunicar la historia que cuenta una gráfica.</td>
+                    <td>8.1. Describir curvas usando lenguaje formal (creciente, decreciente, constante).</td>
+                    <td><strong>Modelo Matemático:</strong> Elaboración de gráficas a partir de enunciados de la vida real.</td>
+                </tr>
+            </tbody>
+        </table>
+
+        <h3>Competencias Clave Vinculadas</h3>
+        <div>
+            <span class="tag tag-stem">STEM 1, 2, 4</span>
+            <span class="tag tag-cpsaa">CPSAA 4, 5 (Razonamiento Analítico)</span>
+            <span class="tag tag-ccl">CCL 2 (Expresión Oral de Gráficas)</span>
+            <span class="tag tag-cd">CD 1, 2 (Análisis de Datos Digitales)</span>
+        </div>
+    </section>
+
+    <!-- MANUAL DE SESIONES -->
+    <section id="sesiones">
+        <h2>Manual de Sesiones (Bitácora Médica)</h2>
+        <p>Secuencia formativa de 10 sesiones. Incluye modelado explícito paso a paso y tareas de análisis autónomo.</p>
+
+        <!-- SESIÓN 1 -->
+        <hr style="border-top: 3px solid var(--azul); margin: 30px 0;">
+        <h3>Sesión 1: El Monitor Vital (Concepto de Función y Variables)</h3>
+        
+        <div class="card teacher-card">
+            <h4>🎙️ Teacher Card: El Jefe Clínico</h4>
+            <p>"Analistas, bienvenidos al centro de control. En nuestras pantallas, el Eje X (horizontal) suele representar el Tiempo, y el Eje Y (vertical) la Temperatura de un paciente. Una regla sagrada de la biología: en un mismo instante exacto de tiempo, una persona NO puede tener dos temperaturas distintas a la vez. Esa es la definición de FUNCIÓN: a cada valor de X le corresponde un ÚNICO valor de Y."</p>
+        </div>
+
+        <div class="card roadmap-card">
+            <h4>⏱️ Roadmap Card</h4>
+            <ul>
+                <li><strong>00'-15':</strong> Variables dependientes ($Y$) e independientes ($X$). Ejemplos biométricos (Tiempo vs Pulsaciones).</li>
+                <li><strong>15'-30':</strong> El test de la línea vertical. Distinguir visualmente qué gráficas son funciones y cuáles no.</li>
+                <li><strong>30'-45':</strong> Formas de dar una función (Enunciado, Tabla, Gráfica, Fórmula).</li>
+                <li><strong>45'-55':</strong> Práctica de identificación de variables en titulares de noticias científicas.</li>
+            </ul>
+        </div>
+
+        <div class="card solved-card">
+            <h4>💡 Ejercicio Resuelto Paso a Paso (Modelado)</h4>
+            <p><strong>Misión:</strong> Tienes la gráfica de un círculo perfecto en los ejes coordenados. ¿Representa esta gráfica una función?</p>
+            <ol>
+                <li><strong>El Test Visual:</strong> Imaginamos una línea vertical (como un escáner) que barre la gráfica de izquierda a derecha.</li>
+                <li><strong>Intersección:</strong> Si la línea vertical toca al círculo, lo corta en DOS puntos a la vez (uno arriba y otro abajo).</li>
+                <li><strong>Análisis Crítico:</strong> Esto significaría que, por ejemplo, a la hora 3 ($x=3$), el paciente tiene 40ºC y -20ºC al mismo tiempo. Es biológicamente y matemáticamente imposible.</li>
+                <li><strong>Veredicto:</strong> NO es una función. (Solo es una relación geométrica).</li>
+            </ol>
+        </div>
+
+        <div class="card dua-card">
+            <h4>🟣 DUA Card (Medidas de Inclusión)</h4>
+            <ul>
+                <li><strong>Material Manipulativo:</strong> Dar a los alumnos con TDAH un palillo de madera. Deben deslizar el palillo verticalmente sobre las gráficas impresas en el papel. Si la línea dibujada asoma por dos sitios distintos del palillo a la vez, gritan "¡Error de Sistema!" (No es función).</li>
+            </ul>
+        </div>
+
+        <div class="card homework-card">
+            <h4>🏠 Tarea para Casa (Trabajo de Campo)</h4>
+            <p><strong>Variables Médicas:</strong> Identifica en estas frases cuál es la Variable Independiente ($X$) y la Dependiente ($Y$): <br>a) "Cuanto más peso tiene el paciente, mayor dosis de anestesia requiere".<br>b) "El tamaño de la bacteria según los días transcurridos".</p>
+        </div>
+
+        <!-- SESIÓN 2 -->
+        <hr style="border-top: 3px solid var(--azul); margin: 30px 0;">
+        <h3>Sesión 2: Límites del Escáner (Dominio y Recorrido)</h3>
+
+        <div class="card teacher-card">
+            <h4>🎙️ Teacher Card: Calibrando el Sensor</h4>
+            <p>"Nuestro monitor no es infinito. Empieza a medir a una hora y se apaga a otra. El ancho total de la pantalla que abarca la gráfica (desde donde empieza la $X$ hasta donde acaba) se llama <strong>Dominio</strong>. La altura máxima y mínima que alcanza la onda (desde lo más bajo de la $Y$ hasta lo más alto) es el <strong>Recorrido o Imagen</strong>. ¡Aprendamos a leer la caja delimitadora de la enfermedad!"</p>
+        </div>
+
+        <div class="card solved-card">
+            <h4>💡 Ejercicio Resuelto Paso a Paso (Modelado)</h4>
+            <p><strong>Misión:</strong> Una gráfica empieza en un punto hueco (abierto) en $x = -2$ y $y = 1$, y termina en un punto relleno (cerrado) en $x = 5$ y $y = 8$. Halla el Dominio y el Recorrido.</p>
+            <ol>
+                <li><strong>Dominio ($Dom(f)$):</strong> Miramos <em>exclusivamente</em> el Eje X (suelo). La gráfica va desde el -2 hasta el 5. Como el -2 es hueco, usamos paréntesis "(". Como el 5 es relleno, corchete "]". <br><strong>$Dom(f) = (-2, 5]$</strong>.</li>
+                <li><strong>Recorrido ($Im(f)$):</strong> Miramos <em>exclusivamente</em> el Eje Y (pared vertical). El punto más bajo de la onda está a la altura 1 (hueco) y sube hasta la altura 8 (relleno).<br><strong>$Im(f) = (1, 8]$</strong>.</li>
+            </ol>
+        </div>
+
+        <div class="card roadmap-card">
+            <h4>⏱️ Roadmap Card</h4>
+            <ul>
+                <li><strong>00'-20':</strong> Explicación de Dominio (proyección sobre Eje X) y Recorrido (proyección sobre Eje Y). Uso de linternas teóricas para hacer las sombras en la pizarra.</li>
+                <li><strong>20'-40':</strong> Puntos huecos (no incluidos) vs Puntos rellenos (incluidos). Nomenclatura de intervalos $[]$ y $()$.</li>
+                <li><strong>40'-55':</strong> Práctica leyendo gráficas reales en la hoja de ejercicios.</li>
+            </ul>
+        </div>
+
+        <div class="card homework-card">
+            <h4>🏠 Tarea para Casa (Trabajo de Campo)</h4>
+            <p><strong>Registro Térmico:</strong> Dibuja unos ejes. Traza una onda que empiece en el punto $(-4, -2)$ cerrado y acabe en el $(6, 4)$ abierto. Escribe debajo su Dominio y su Recorrido en forma de intervalo matemático.</p>
+        </div>
+
+        <!-- SESIÓN 3 -->
+        <hr style="border-top: 3px solid var(--azul); margin: 30px 0;">
+        <h3>Sesión 3: Puntos de Inflexión y el Paciente Cero (Puntos de Corte)</h3>
+
+        <div class="card teacher-card">
+            <h4>🎙️ Teacher Card: Zonas Cero</h4>
+            <p>"En epidemiología, hay momentos clave: cuando la fiebre es exactamente 0 (corte con el Eje X) y la temperatura inicial exacta en el momento de tomar la pastilla en la hora 0 (corte con el Eje Y). Hoy buscaremos esos 'Puntos de Corte' analizando cuándo el sensor marca coordenadas que incluyen un cero."</p>
+        </div>
+
+        <div class="card solved-card">
+            <h4>💡 Ejercicio Resuelto Paso a Paso (Modelado)</h4>
+            <p><strong>Misión:</strong> Dada la función analítica $y = 2x - 6$, encuentra los puntos de corte con los ejes sin dibujarla.</p>
+            <ol>
+                <li><strong>Corte con el Eje Y (El Origen de los tiempos):</strong> Para cruzar el eje vertical, la $x$ tiene que valer obligatoriamente 0.<br>Sustituimos: $y = 2(0) - 6 \rightarrow y = -6$. <br><strong>Punto de corte Y:</strong> $(0, -6)$.</li>
+                <li><strong>Corte con el Eje X (El Nivel Cero):</strong> Para cruzar el suelo, la $y$ tiene que valer obligatoriamente 0.<br>Sustituimos: $0 = 2x - 6 \rightarrow 2x = 6 \rightarrow x = 3$. <br><strong>Punto de corte X:</strong> $(3, 0)$.</li>
+            </ol>
+        </div>
+
+        <div class="card roadmap-card">
+            <h4>⏱️ Roadmap Card</h4>
+            <ul>
+                <li><strong>00'-15':</strong> Localización visual de puntos de corte en gráficas ya dibujadas.</li>
+                <li><strong>15'-35':</strong> Cálculo algebraico de los puntos de corte (Sustituyendo $x=0$ y $y=0$).</li>
+                <li><strong>35'-50':</strong> Práctica analítica con funciones lineales simples.</li>
+                <li><strong>50'-55':</strong> Aclarar que con el Eje Y solo puede haber un punto de corte (¡si hubiera dos no sería función!), pero con el X puede haber muchos.</li>
+            </ul>
+        </div>
+
+        <div class="card homework-card">
+            <h4>🏠 Tarea para Casa (Trabajo de Campo)</h4>
+            <p><strong>El Cruce de Sangre:</strong> Encuentra analíticamente (haciendo los cálculos) los puntos de corte con ambos ejes de la función del flujo sanguíneo: $y = 3x + 12$.</p>
+        </div>
+
+        <!-- SESIÓN 4 -->
+        <hr style="border-top: 3px solid var(--azul); margin: 30px 0;">
+        <h3>Sesión 4: Pérdida de Señal (Continuidad y Discontinuidad)</h3>
+
+        <div class="card roadmap-card">
+            <h4>⏱️ Roadmap Card</h4>
+            <ul>
+                <li><strong>00'-15':</strong> Definición intuitiva de función Continua ("Se dibuja sin levantar el lápiz").</li>
+                <li><strong>15'-30':</strong> Tipos de Discontinuidad: De salto (ej: precios de parking o taxis), o asíntotas (ej: agujeros negros matemáticos).</li>
+                <li><strong>30'-45':</strong> Análisis de gráficas escalonadas (tarifas de móvil por minutos).</li>
+                <li><strong>45'-55':</strong> Identificar la coordenada X exacta donde ocurre el "salto" de señal.</li>
+            </ul>
+        </div>
+
+        <div class="card solved-card">
+            <h4>💡 Ejercicio Resuelto Paso a Paso (Modelado)</h4>
+            <p><strong>Análisis de Gráfica Escalonada:</strong> Un parking de la ciudad biomédica cobra 2€ la primera hora (o fracción) y 1€ más por cada hora extra empezada. Tienes la gráfica dibujada con escalones.</p>
+            <ol>
+                <li><strong>Análisis visual:</strong> La línea está a la altura de 2€. Al llegar a $x=1$ hora, la línea pega un salto brusco hacia arriba hasta la altura de 3€.</li>
+                <li><strong>Evaluación de Continuidad:</strong> No se puede trazar de un solo golpe. Hay "agujeros" donde el lápiz tiene que saltar.</li>
+                <li><strong>Veredicto Formal:</strong> La función es <strong>Discontinua</strong>. Presenta una "discontinuidad de salto finito" en los puntos $x=1, x=2, x=3...$</li>
+            </ol>
+        </div>
+
+        <div class="card homework-card">
+            <h4>🏠 Tarea para Casa (Trabajo de Campo)</h4>
+            <p><strong>Reporte de Fallos:</strong> Busca en internet o dibuja una gráfica de la tarifa de un taxi (Bajada de bandera + precio por kilómetro). Explica si es continua o discontinua y por qué.</p>
+        </div>
+
+        <!-- SESIÓN 5 -->
+        <hr style="border-top: 3px solid var(--azul); margin: 30px 0;">
+        <h3>Sesión 5: La Curva Epidémica (Monotonía: Crecimiento y Decrecimiento)</h3>
+
+        <div class="card teacher-card">
+            <h4>🎙️ Teacher Card: Alerta de Propagación</h4>
+            <p>"La pregunta más importante en el centro de mando es: ¿Los contagios están subiendo o bajando? Para leer una gráfica <strong>siempre caminamos de izquierda a derecha</strong> (como leemos un libro). Si al caminar a la derecha tenemos que escalar la montaña, la función es CRECIENTE. Si caemos por el tobogán, es DECRECIENTE. Y damos el informe indicando en qué tramos de tiempo ($X$) ocurrió esto."</p>
+        </div>
+
+        <div class="card solved-card">
+            <h4>💡 Ejercicio Resuelto Paso a Paso (Modelado)</h4>
+            <p><strong>Misión:</strong> Analizar los intervalos de monotonía de una curva de fiebre que sube desde las 8:00 hasta las 12:00, se mantiene plana hasta las 14:00, y baja hasta las 18:00.</p>
+            <ol>
+                <li><strong>Escanear la línea temporal (Eje X):</strong> Solo nos interesan las horas, no los grados de temperatura. Caminamos de izq. a der.</li>
+                <li><strong>Tramo 1 (Sube):</strong> Empieza a subir a las 8 y deja de hacerlo a las 12. <br><strong>Intervalo Creciente:</strong> $(8, 12)$.</li>
+                <li><strong>Tramo 2 (Plano):</strong> Entre las 12 y las 14 no sube ni baja. <br><strong>Intervalo Constante:</strong> $(12, 14)$.</li>
+                <li><strong>Tramo 3 (Baja):</strong> De las 14 a las 18 el paciente mejora.<br><strong>Intervalo Decreciente:</strong> $(14, 18)$.</li>
+            </ol>
+        </div>
+
+        <div class="card roadmap-card">
+            <h4>⏱️ Roadmap Card</h4>
+            <ul>
+                <li><strong>00'-15':</strong> Metáfora del explorador caminando de izquierda a derecha.</li>
+                <li><strong>15'-35':</strong> Práctica de coloreado: Creciente en rojo, Decreciente en verde, Constante en azul. Extraer los intervalos del eje X.</li>
+                <li><strong>35'-55':</strong> Errores comunes: Los alumnos suelen usar el eje Y para dar los intervalos. Recalcar que <em>se responde leyendo el suelo (Eje X)</em>.</li>
+            </ul>
+        </div>
+
+        <div class="card homework-card">
+            <h4>🏠 Tarea para Casa (Trabajo de Campo)</h4>
+            <p><strong>Registro de Montaña Rusa:</strong> Dibuja una onda completa libremente. Pinta de rojo cuando crezca y de verde cuando decrezca. Escribe los intervalos de monotonía debajo.</p>
+        </div>
+
+        <!-- SESIÓN 6 -->
+        <hr style="border-top: 3px solid var(--azul); margin: 30px 0;">
+        <h3>Sesión 6: Picos de Infección (Máximos y Mínimos)</h3>
+
+        <div class="card roadmap-card">
+            <h4>⏱️ Roadmap Card</h4>
+            <ul>
+                <li><strong>00'-15':</strong> Conexión con ayer: Si voy creciendo y de repente decrezco... ¿qué he formado? ¡La cima de una montaña! (Máximo Local). Si decrezco y luego crezco, formo un valle (Mínimo Local).</li>
+                <li><strong>15'-35':</strong> Diferenciar entre Extremos Relativos (locales) y Absolutos (globales: el pico más alto de toda la pandemia).</li>
+                <li><strong>35'-50':</strong> Práctica localizando puntos $(X, Y)$ que son máximos y mínimos.</li>
+                <li><strong>50'-55':</strong> Aclaración DUA: Aquí sí damos las dos coordenadas $(X, Y)$ para identificar la cima exacta.</li>
+            </ul>
+        </div>
+
+        <div class="card solved-card">
+            <h4>💡 Ejercicio Resuelto Paso a Paso (Modelado)</h4>
+            <p><strong>Misión:</strong> Encontrar los extremos de una gráfica de evolución viral que tiene una cima pequeña en $(-2, 5)$, baja hasta un valle en $(1, -3)$, y sube a una cima enorme en $(4, 10)$.</p>
+            <ol>
+                <li><strong>Buscar Cimas (Máximos):</strong> Hay un cambio de Creciente a Decreciente en $(-2, 5)$ y en $(4, 10)$. Ambos son Máximos Relativos.</li>
+                <li><strong>Clasificar Globales:</strong> El punto $(4, 10)$ es el más alto de toda la historia del virus. Es el <strong>Máximo Absoluto</strong>.</li>
+                <li><strong>Buscar Valles (Mínimos):</strong> Hay un cambio de Decreciente a Creciente en $(1, -3)$. Es un <strong>Mínimo Relativo</strong>. (Si no hay valles más profundos, también será Absoluto).</li>
+            </ol>
+        </div>
+
+        <div class="card homework-card">
+            <h4>🏠 Tarea para Casa (Trabajo de Campo)</h4>
+            <p><strong>El Paciente Crítico:</strong> Dibuja la curva térmica de un paciente que tiene un Máximo Relativo a las 4 de la mañana (38ºC), un Mínimo Relativo a las 8 (36ºC) y un Máximo Absoluto a las 15h (40ºC).</p>
+        </div>
+
+        <!-- ========================================================== -->
+        <!-- PROYECTO SdA DENTRO DE SdA: SESIONES 7 y 8                 -->
+        <!-- ========================================================== -->
+        <div style="background: linear-gradient(135deg, #001f3f, #004080); padding: 5px; border-radius: 10px; margin: 40px 0; border: 1px solid var(--bio-text);">
+            <h2 style="color: var(--bio-text); text-align: center; font-family: 'Courier New', monospace; margin: 10px 0;">[PROYECTO TIC]: LABORATORIO VIRTUAL BIOS</h2>
+            <p style="color: white; text-align: center; font-size: 0.9em; margin-bottom: 20px;">Mini-SdA de 2 sesiones | Enfoque Tecnológico y DUA</p>
+            
+            <div style="background: white; border-radius: 8px; padding: 20px;">
+                
+                <!-- SESIÓN 7 -->
+                <h3 style="color: var(--azul); margin-top: 0;">Sesión 7: Simulación de Propagación (GeoGebra Lab)</h3>
+                
+                <div class="card roadmap-card">
+                    <h4>⏱️ Roadmap S7</h4>
+                    <ul>
+                        <li><strong>00'-10':</strong> Asignación de Roles Bio-Lab: <em>Programador</em> (Chromebook), <em>Analista Crítico</em> (calculadora), <em>Reportero</em>, <em>Supervisor</em>.</li>
+                        <li><strong>10'-45':</strong> Taller en <strong>GeoGebra</strong>. Se les dan 3 fórmulas algebraicas (una lineal, una parábola, y una función definida a trozos). Deben introducirlas, usar la herramienta "Extremos" para que la IA localice los picos exactos, y herramienta "Intersección" para los puntos de corte.</li>
+                        <li><strong>45'-55':</strong> Extraer el informe visual (captura de pantalla con las constantes críticas).</li>
+                    </ul>
+                </div>
+
+                <div class="card solved-card">
+                    <h4>💡 Guía Resuelta Paso a Paso (Comandos GeoGebra)</h4>
+                    <p><strong>Misión:</strong> Hallar el pico máximo de la función viral $y = -x^2 + 6x - 5$.</p>
+                    <ol>
+                        <li><strong>Input:</strong> El Programador teclea en la barra: <code>y = -x^2 + 6x - 5</code> y da Enter. Aparece una parábola triste (campana).</li>
+                        <li><strong>Comando Mágico:</strong> En la barra de herramientas, buscar el icono de "Punto" y seleccionar <strong>"Extremos"</strong>.</li>
+                        <li><strong>Ejecutar:</strong> Hacer clic en cualquier parte de la curva roja. GeoGebra pone un punto negro en la cima exacta y te chiva las coordenadas: $A(3, 4)$.</li>
+                        <li><strong>Traducción Biológica:</strong> En el día 3 se alcanzó el pico de 4.000 infectados.</li>
+                    </ol>
+                </div>
+
+                <div class="card dua-card">
+                    <h4>🟣 DUA Card (Comprensión y Acción)</h4>
+                    <ul>
+                        <li><strong>Pauta 5 (Herramientas ejecutivas):</strong> El cálculo analítico del vértice de una parábola requiere fórmulas avanzadas ($x = -b/2a$). Con GeoGebra, los alumnos de 2º ESO pueden analizar características globales de funciones no-lineales saltándose la barrera del álgebra compleja, centrándose solo en la <em>interpretación gráfica</em> del fenómeno.</li>
+                    </ul>
+                </div>
+
+                <div class="card homework-card">
+                    <h4>🏠 Tarea para Casa (Trabajo de Campo)</h4>
+                    <p><strong>Radar Casero:</strong> Entra en GeoGebra y teclea $y = 2x + 4$. Apunta las coordenadas exactas de los dos puntos de corte con los ejes.</p>
+                </div>
+
+                <!-- SESIÓN 8 -->
+                <h3 style="color: var(--azul); margin-top: 30px;">Sesión 8: Escape Room "Alerta de Brote" (Análisis de Gráficas)</h3>
+                
+                <div class="card roadmap-card">
+                    <h4>⏱️ Roadmap S8</h4>
+                    <ul>
+                        <li><strong>00'-05':</strong> Briefing. "¡Alarma Biológica! El antídoto está encerrado en la bóveda. Para abrirla, los equipos deben desencriptar las gráficas de 4 monitores estropeados".</li>
+                        <li><strong>05'-45':</strong> <strong>Escape Room (Genially + Forms):</strong> 
+                            <br>Reto 1: Dominio y Recorrido.
+                            <br>Reto 2: ¿Es función? (Identificar al impostor).
+                            <br>Reto 3: Escribir el intervalo de decrecimiento.
+                            <br>Reto 4: Coordenadas del mínimo absoluto.</li>
+                        <li><strong>45'-55':</strong> Bóveda abierta. Antídoto liberado. Reflexión del equipo.</li>
+                    </ul>
+                </div>
+
+                <div class="card solved-card">
+                    <h4>💡 Ejercicio Resuelto (Decodificación del Escape)</h4>
+                    <p><strong>Reto 3 (La Caída de la Fiebre):</strong> "El código es el ancho del intervalo donde la temperatura decrece. La onda empieza en $x=0$, sube hasta $x=4$, baja hasta $x=9$ y luego se mantiene plana".</p>
+                    <ol>
+                        <li><strong>Traducir:</strong> El intervalo decreciente es desde la hora 4 hasta la 9. Es decir, $(4, 9)$.</li>
+                        <li><strong>Analizar pregunta:</strong> Piden el "ancho" del intervalo (cuánto tiempo estuvo bajando).</li>
+                        <li><strong>Operar:</strong> De 4 a 9 han pasado $9 - 4 = 5$ horas.</li>
+                        <li><strong>Código candado:</strong> `5`. ¡Tercera puerta abierta!</li>
+                    </ol>
+                </div>
+
+                <div class="card homework-card">
+                    <h4>🏠 Tarea para Casa (Trabajo de Campo)</h4>
+                    <p><strong>Diario del Epidemiólogo:</strong> Escribe cómo te has sentido hoy resolviendo problemas gráficos bajo presión de tiempo con tu equipo (Metacognición).</p>
+                </div>
+            </div>
+        </div>
+        <!-- ========================================================== -->
+
+        <!-- SESIÓN 9 -->
+        <hr style="border-top: 3px solid var(--azul); margin: 30px 0;">
+        <h3>Sesión 9: La Historia detrás de la Curva (Modelización Verbal)</h3>
+
+        <div class="card teacher-card">
+            <h4>🎙️ Teacher Card: De los Datos a las Palabras</h4>
+            <p>"El mejor analista no es el que hace cálculos fríos, sino el que sabe explicarle al público qué está pasando. Hoy haremos el proceso inverso: os daré una gráfica de Distancia vs Tiempo de una ambulancia, y tendréis que escribir el informe completo narrando lo ocurrido paso a paso, usando nuestro lenguaje técnico."</p>
+        </div>
+
+        <div class="card solved-card">
+            <h4>💡 Ejercicio Resuelto Paso a Paso (Modelado)</h4>
+            <p><strong>Gráfica de Ambulancia (Distancia a la base vs Tiempo):</strong> Tienes una línea que sube los primeros 10 min, se mantiene horizontal 5 min, y baja muy inclinada hasta el 0 en 5 min.</p>
+            <ol>
+                <li><strong>Crecimiento (Sube):</strong> "Durante los primeros 10 minutos la ambulancia se <em>aleja</em> de la base hacia el accidente".</li>
+                <li><strong>Constante (Plano):</strong> "¿Se paró el tiempo? No, el tiempo sigue. Se paró la <em>distancia</em>. La ambulancia estuvo estacionada 5 min atendiendo al herido".</li>
+                <li><strong>Decrecimiento empinado (Baja rápido):</strong> "Regresa a la base. Al tener más pendiente, sabemos que vuelve a mayor velocidad que a la ida. Tarda solo 5 min en llegar (Punto de corte con eje X)".</li>
+            </ol>
+        </div>
+
+        <div class="card roadmap-card">
+            <h4>⏱️ Roadmap Card</h4>
+            <ul>
+                <li><strong>00'-20':</strong> Demostración de traducción de gráfica a relato (Ej: Altura vs Tiempo en una montaña rusa).</li>
+                <li><strong>20'-40':</strong> Práctica de redacción: Escribir una historia real que encaje con una gráfica dada. (CE8 Comunicación).</li>
+                <li><strong>40'-55':</strong> Dudas finales, repaso general de la unidad (Dominio, Monotonía, Puntos de Corte) previo a la Auditoría.</li>
+            </ul>
+        </div>
+
+        <div class="card homework-card">
+            <h4>🏠 Tarea para Casa (Trabajo de Campo)</h4>
+            <p><strong>Repaso de Constantes:</strong> Hazte un esquema mental (o chuleta de estudio) con un dibujo de cada concepto: Función, Dominio, Recorrido, Creciente, Decreciente, Máximo y Mínimo.</p>
+        </div>
+
+        <!-- SESIÓN 10 -->
+        <hr style="border-top: 3px solid var(--azul); margin: 30px 0;">
+        <h3>Sesión 10: Auditoría Biológica (Examen Final)</h3>
+
+        <div class="card roadmap-card">
+            <h4>⏱️ Roadmap Card</h4>
+            <ul>
+                <li><strong>00'-10':</strong> Entrega de material (reglas, marcadores). Silencio en la sala de control.</li>
+                <li><strong>10'-50':</strong> Desarrollo de la "Auditoría Biológica" (Prueba Escrita Individual, Anexo).</li>
+                <li><strong>50'-55':</strong> Entrega de exámenes y cumplimentación de la Diana de Autoevaluación.</li>
+            </ul>
+        </div>
+
+        <div class="card solved-card">
+            <h4>💡 Caso de Estudio: Criterios de Corrección (Para Tribunal)</h4>
+            <p><strong>Ejemplo de respuesta excelente (4 Puntos CE8 Comunicación):</strong><br>
+            A la pregunta "Indica los intervalos de monotonía", un alumno básico responde: "Sube del 2 al 5". Un alumno excelente responde con formalidad algebraica: "Intervalo Creciente: $(2, 5)$. Intervalo Decreciente: $(5, 8)$". Esto demuestra la adquisición de un lenguaje matemático riguroso.
+            </p>
+        </div>
+
+        <div class="card homework-card">
+            <h4>🏠 Tarea para Casa (Trabajo de Campo)</h4>
+            <p><strong>Protocolo de Desinfección:</strong> Operación Bios terminada. Descansa este fin de semana, el mundo está a salvo gracias a tus análisis.</p>
+        </div>
+
+    </section>
+
+    <!-- SECCIÓN DE CALIFICACIÓN -->
+    <section id="evaluacion">
+        <h2>Matriz de Calificación de Operación Bios</h2>
+        
+        <div class="grid-2">
+            <div>
+                <h3>Ponderaciones del Expediente (LOMLOE)</h3>
+                <table>
+                    <tr><th>Instrumento</th><th>Peso (%)</th><th>CE Evaluadas</th></tr>
+                    <tr><td>Auditoría Final (Examen Gráfico S10)</td><td>40%</td><td>CE 1, CE 2, CE 7, CE 8</td></tr>
+                    <tr><td>Proyecto TIC "Laboratorio Virtual / Escape"</td><td>25%</td><td>CE 1, CE 7, CE 8, CE 10</td></tr>
+                    <tr><td>Dossier Analítico (Tareas y Redacciones)</td><td>25%</td><td>CE 1, CE 8</td></tr>
+                    <tr><td>Diana de Evaluación y Actitud</td><td>10%</td><td>CE 9, CE 10</td></tr>
+                </table>
+            </div>
+            <div>
+                <h3>Diana de Autoevaluación del Analista</h3>
+                <ul style="list-style-type: none; padding: 0;">
+                    <li>🎯 1. Diferencio visualmente qué es una función y qué no. (1-4)</li>
+                    <li>🎯 2. Extraigo bien el Dominio y el Recorrido. (1-4)</li>
+                    <li>🎯 3. Escribo los intervalos de Crecimiento usando el Eje X. (1-4)</li>
+                    <li>🎯 4. Localizo Máximos, Mínimos y Puntos de Corte. (1-4)</li>
+                    <li>🎯 5. Sé interpretar o escribir una historia basada en una curva. (1-4)</li>
+                </ul>
+            </div>
+        </div>
+
+        <h3>Rúbrica Específica: Sentido Funcional e Interpretación</h3>
+        <table>
+            <tr>
+                <th>Criterio</th>
+                <th>Avanzado (4)</th>
+                <th>Intermedio (3)</th>
+                <th>Básico (2)</th>
+                <th>En desarrollo (1)</th>
+            </tr>
+            <tr>
+                <td><strong>Características Globales (CE1, CE7)</strong></td>
+                <td>Identifica Dominio, Recorrido, Máximos y Mínimos con coordenadas y nomenclatura de intervalos perfecta $() / []$.</td>
+                <td>Identifica las características pero a veces usa el Eje Y en lugar del X para dar los intervalos de crecimiento.</td>
+                <td>Localiza los picos máximos, pero no comprende los conceptos de Dominio o Recorrido.</td>
+                <td>No sabe extraer ninguna información analítica mirando una gráfica.</td>
+            </tr>
+            <tr>
+                <td><strong>Comunicación e Interpretación (CE8, CE2)</strong></td>
+                <td>Redacta historias coherentes y lógicas basadas en la gráfica, asociando pendientes a velocidades o intensidades reales.</td>
+                <td>Relata lo que ve en la gráfica ("aquí sube la línea"), pero sin conectarlo con la historia (la ambulancia) que se le pide.</td>
+                <td>Traducción muy pobre. Confunde "la línea baja" con "el tiempo va hacia atrás" (error conceptual físico).</td>
+                <td>Deja en blanco las preguntas de desarrollo escrito.</td>
+            </tr>
+            <tr>
+                <td><strong>Uso de TIC y Equipo (CE7, CE10)</strong></td>
+                <td>Maneja comandos de intersección/extremos en GeoGebra. Fomenta el consenso en el Escape Room.</td>
+                <td>Usa GeoGebra correctamente. Ayuda a abrir los candados del Escape Room.</td>
+                <td>Usa GeoGebra solo si le guían paso a paso. En el equipo toma un rol de observador pasivo.</td>
+                <td>Rechaza la colaboración o no es capaz de usar las herramientas digitales de apoyo.</td>
+            </tr>
+        </table>
+    </section>
+
+    <!-- SALA DE SIMULACIÓN -->
+    <section id="simulacion">
+        <h2>Laboratorio Biométrico (Terminal de Análisis)</h2>
+        <p>Decodifica las señales del monitor. Haz clic en "Analizar Señal" para verificar tus predicciones.</p>
+
+        <!-- NIVEL CADETE -->
+        <div class="sim-level">
+            <h3>🛡️ Nivel Analista Junior - Identificación y Variables</h3>
+            
+            <div class="ejercicio">
+                <p><strong>JUN-01. El Escáner:</strong> En un monitor aparece una elipse vertical (una elipse de pie). ¿Supera el protocolo de Función Matemática?</p>
+                <button class="btn-blueprint" onclick="toggleSolution('sol-jun01')">>> Analizar Señal</button>
+                <div id="sol-jun01" class="terminal-solution">
+                    > Test de la línea vertical: Si trazamos una línea recta hacia abajo por el centro de la elipse, cortará el dibujo en la parte superior y en la parte inferior.<br>
+                    > Veredicto: NO es una función (A una 'X' le corresponden dos 'Y').
+                </div>
+            </div>
+
+            <div class="ejercicio">
+                <p><strong>JUN-02. Variables:</strong> Estudio sobre el crecimiento de un virus. "A medida que sube la temperatura del aire, las bacterias mueren más rápido". Identifica la Independiente y la Dependiente.</p>
+                <button class="btn-blueprint" onclick="toggleSolution('sol-jun02')">>> Analizar Señal</button>
+                <div id="sol-jun02" class="terminal-solution">
+                    > Variable Independiente (X): Temperatura del aire (Nosotros la controlamos o medimos libremente).<br>
+                    > Variable Dependiente (Y): Supervivencia de las bacterias (Depende del calor que haga).
+                </div>
+            </div>
+
+            <div class="ejercicio">
+                <p><strong>JUN-03. Dominio Básico:</strong> La gráfica del paciente comienza a registrar pulsaciones a los 0 minutos, y el monitor se desconecta a los 45 minutos (todo relleno). Escribe el Dominio.</p>
+                <button class="btn-blueprint" onclick="toggleSolution('sol-jun03')">>> Analizar Señal</button>
+                <div id="sol-jun03" class="terminal-solution">
+                    > Proyección sobre el Eje X (Tiempo).<br>
+                    > Empieza en 0 incluido: $[$<br>
+                    > Termina en 45 incluido: $]$<br>
+                    > $Dom(f) = [0, 45]$
+                </div>
+            </div>
+
+            <div class="ejercicio">
+                <p><strong>JUN-04. Puntos de Corte Visuales:</strong> La línea de fiebre cruza el eje vertical en el 36, y cruza el eje horizontal en el 12. Escribe las coordenadas exactas de ambos puntos.</p>
+                <button class="btn-blueprint" onclick="toggleSolution('sol-jun04')">>> Analizar Señal</button>
+                <div id="sol-jun04" class="terminal-solution">
+                    > Corte con Eje Y (El tiempo es 0): $(0, 36)$.<br>
+                    > Corte con Eje X (La altura es 0): $(12, 0)$.
+                </div>
+            </div>
+
+            <div class="ejercicio">
+                <p><strong>JUN-05. Continuidad:</strong> El pulso de un enfermo muestra un trazado constante, de repente la gráfica desaparece durante 2 minutos y luego vuelve a aparecer. ¿Qué decimos matemáticamente?</p>
+                <button class="btn-blueprint" onclick="toggleSolution('sol-jun05')">>> Analizar Señal</button>
+                <div id="sol-jun05" class="terminal-solution">
+                    > El trazo no se puede seguir sin levantar el lápiz debido al hueco de 2 minutos.<br>
+                    > Veredicto: La función presenta una Discontinuidad (o pérdida de señal temporal).
+                </div>
+            </div>
+        </div>
+
+        <!-- NIVEL OFICIAL -->
+        <div class="sim-level">
+            <h3 style="background-color: var(--naranja);">⚓ Nivel Especialista - Monotonía y Extremos</h3>
+            
+            <div class="ejercicio">
+                <p><strong>ESP-06. La Montaña:</strong> Una gráfica empieza en $(-3, 0)$, sube hasta la cima en $(2, 8)$ y cae hasta parar en $(6, -2)$. Escribe los intervalos de monotonía.</p>
+                <button class="btn-blueprint" onclick="toggleSolution('sol-esp06')">>> Analizar Señal</button>
+                <div id="sol-esp06" class="terminal-solution">
+                    > Regla de oro: Leer solo el Eje X.<br>
+                    > Sube desde la x=-3 hasta la x=2.<br>
+                    > Baja desde la x=2 hasta la x=6.<br>
+                    > Intervalo Creciente: $(-3, 2)$<br>
+                    > Intervalo Decreciente: $(2, 6)$
+                </div>
+            </div>
+
+            <div class="ejercicio">
+                <p><strong>ESP-07. Extremos:</strong> En la gráfica del problema anterior, identifica y clasifica los extremos (Máximos o Mínimos).</p>
+                <button class="btn-blueprint" onclick="toggleSolution('sol-esp07')">>> Analizar Señal</button>
+                <div id="sol-esp07" class="terminal-solution">
+                    > Hay un cambio de Creciente a Decreciente en el punto más alto.<br>
+                    > Coordenadas del Máximo Relativo (y también Absoluto en este caso): $(2, 8)$.<br>
+                    > Los puntos de inicio y fin no suelen considerarse extremos relativos clásicos de giro.
+                </div>
+            </div>
+
+            <div class="ejercicio">
+                <p><strong>ESP-08. El Mínimo Engañoso:</strong> Una curva decrece desde el inicio, llega a un valle en el punto $(5, 1)$, y empieza a crecer. ¿Es el punto $(1, 5)$ el mínimo?</p>
+                <button class="btn-blueprint" onclick="toggleSolution('sol-esp08')">>> Analizar Señal</button>
+                <div id="sol-esp08" class="terminal-solution">
+                    > ¡Trampa detectada! El valle está en X=5, Y=1.<br>
+                    > Por tanto, el Mínimo se encuentra en el punto $(5, 1)$, no en el $(1, 5)$ (que sería X=1, Y=5, en el aire). El orden importa.
+                </div>
+            </div>
+
+            <div class="ejercicio">
+                <p><strong>ESP-09. Falso Crecimiento:</strong> "Como el paciente tenía -5ºC y luego pasó a tener -2ºC, la función es decreciente porque los números son negativos". ¿Es esto cierto?</p>
+                <button class="btn-blueprint" onclick="toggleSolution('sol-esp09')">>> Analizar Señal</button>
+                <div id="sol-esp09" class="terminal-solution">
+                    > Análisis Térmico: El número -2 es MAYOR que el número -5 (hace menos frío).<br>
+                    > La temperatura está subiendo. La gráfica iría hacia arriba.<br>
+                    > Falso. La función es CRECIENTE.
+                </div>
+            </div>
+
+            <div class="ejercicio">
+                <p><strong>ESP-10. Puntos Analíticos:</strong> Sin dibujarla, halla el punto de corte con el Eje X de la función viral: $y = 3x - 12$.</p>
+                <button class="btn-blueprint" onclick="toggleSolution('sol-esp10')">>> Analizar Señal</button>
+                <div id="sol-esp10" class="terminal-solution">
+                    > Para cortar el Eje X, obligamos a que Y=0.<br>
+                    > $0 = 3x - 12$<br>
+                    > $12 = 3x \rightarrow x = 4$<br>
+                    > Coordenada final: $(4, 0)$.
+                </div>
+            </div>
+        </div>
+
+        <!-- NIVEL COMANDANTE -->
+        <div class="sim-level">
+            <h3 style="background-color: var(--gris-oscuro);">🚀 Nivel Epidemiólogo Jefe - Análisis Global</h3>
+            
+            <div class="ejercicio">
+                <p><strong>EPI-11. Construcción de Dominio complejo:</strong> Una función existe desde el año 2000 (hueco) hasta el 2010 (relleno). Hay un apagón informático, y la señal vuelve en el 2015 (relleno) hasta el infinito. Escribe el Dominio.</p>
+                <button class="btn-blueprint" onclick="toggleSolution('sol-epi11')">>> Analizar Señal</button>
+                <div id="sol-epi11" class="terminal-solution">
+                    > Tramo 1: Hueco en 2000 '(' , Relleno en 2010 ']'. -> $(2000, 2010]$<br>
+                    > Tramo 2: Relleno en 2015 '[' , Infinito siempre abierto ')'. -> $[2015, +\infty)$<br>
+                    > Unión: $Dom(f) = (2000, 2010] \cup [2015, +\infty)$.
+                </div>
+            </div>
+
+            <div class="ejercicio">
+                <p><strong>EPI-12. El Relato Gráfico:</strong> Representa mentalmente una gráfica Altura (Y) vs Tiempo (X) de lanzar una piedra hacia arriba y que cae a un pozo. Describe cómo es la monotonía y si hay extremos.</p>
+                <button class="btn-blueprint" onclick="toggleSolution('sol-epi12')">>> Analizar Señal</button>
+                <div id="sol-epi12" class="terminal-solution">
+                    > Tramo 1 (Subida): La piedra asciende -> Función Creciente.<br>
+                    > Giro en el aire: La piedra se para un milisegundo en lo más alto -> Máximo Absoluto.<br>
+                    > Tramo 2 (Caída): La piedra cae (pasa por Y=0 y se mete en el pozo negativo) -> Función Decreciente a gran velocidad.
+                </div>
+            </div>
+
+            <div class="ejercicio">
+                <p><strong>EPI-13. Discontinuidad de Salto:</strong> Una clínica cobra 10€ fijos por entrar. El paciente 1 entra y sale a los 2 minutos, paga 10€. El paciente 2 está 55 minutos, paga 10€. Al pasar de los 60 minutos, te cobran 5€ extra fijos por toda la hora siguiente. ¿Por qué esta gráfica es como una escalera?</p>
+                <button class="btn-blueprint" onclick="toggleSolution('sol-epi13')">>> Analizar Señal</button>
+                <div id="sol-epi13" class="terminal-solution">
+                    > La variable Y (Precio) se mantiene <strong>Constante</strong> en 10€ desde $x=0$ hasta $x=60$. Dibuja una línea horizontal recta.<br>
+                    > Exactamente en el minuto 60.01, el precio salta instantáneamente a 15€ (no sube poco a poco).<br>
+                    > Genera una gráfica escalonada con Discontinuidad de Salto.
+                </div>
+            </div>
+
+            <div class="ejercicio">
+                <p><strong>EPI-14. Desencriptación Dual:</strong> Una función lineal $y = mx + n$ corta al Eje Y en el $(0, 5)$ y al Eje X en el $(2, 0)$. Descubre cuál era la fórmula exacta (halla m y n).</p>
+                <button class="btn-blueprint" onclick="toggleSolution('sol-epi14')">>> Analizar Señal</button>
+                <div id="sol-epi14" class="terminal-solution">
+                    > Punto (0, 5) -> La $n$ (ordenada en el origen) es el punto de corte en Y. Por tanto, $n = 5$. La fórmula es $y = mx + 5$.<br>
+                    > Punto (2, 0) -> Sustituimos x=2 e y=0 en la fórmula nueva.<br>
+                    > $0 = m(2) + 5 \rightarrow 0 = 2m + 5 \rightarrow -5 = 2m \rightarrow m = -2.5$<br>
+                    > Fórmula final recuperada: $y = -2.5x + 5$.
+                </div>
+            </div>
+
+            <div class="ejercicio">
+                <p><strong>EPI-15. Reto del Arquitecto DUA:</strong> Diseña una función en lenguaje común donde la Variable X sea "Meses del Año" y la Variable Y sea "Ventas de Helados". Describe qué monotonía esperarías en Julio-Agosto frente a Noviembre-Diciembre (Hemisferio Norte).</p>
+                <button class="btn-blueprint" onclick="toggleSolution('sol-epi15')">>> Analizar Señal</button>
+                <div id="sol-epi15" class="terminal-solution">
+                    > Modelización Lógica:<br>
+                    > De Primavera a Julio-Agosto, las temperaturas suben. Se espera que las ventas suban. Función <strong>Creciente</strong>. Máximo Absoluto en Agosto.<br>
+                    > Hacia Noviembre-Diciembre llega el invierno. Las ventas bajarán. Función <strong>Decreciente</strong> hasta llegar al Mínimo Relativo.<br>
+                    > Generará una onda periódica anual. Base de datos actualizada.
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ANEXO: EXAMEN FINAL (LISTO PARA IMPRESIÓN) -->
+    <section id="examen" style="border: 2px solid #000; padding: 40px; background-color: #fff;">
+        <h2 style="text-align: center; color: black; border-bottom: 2px solid #000; padding-bottom: 10px; font-family: 'Courier New', Courier, monospace;">AUDITORÍA DE CONTROL BIOMÉTRICO (FUNCIONES)</h2>
+        <div style="display: flex; justify-content: space-between; margin-bottom: 30px; font-weight: bold; font-family: sans-serif;">
+            <span>Nombre del Analista: _____________________________________</span>
+            <span>Fecha: ___/___/20__</span>
+            <span>Unidad: 2º ESO ___</span>
+        </div>
+
+        <p style="font-family: sans-serif; color: #555;"><em>INSTRUCCIONES DEL CENTRO DE MANDO: Lee atentamente las gráficas suministradas por el proyector. Justifica los cálculos algebraicos y usa intervalos formales $(a, b)$.</em></p>
+
+        <div style="margin-top: 30px;">
+            <p><strong>1. (2 Ptos) Concepto de Función y Variables.</strong></p>
+            <p style="margin-left: 20px;">a) Tienes un estudio sobre la influencia del tiempo de estudio en la nota de matemáticas. ¿Cuál es la variable independiente (X) y cuál la dependiente (Y)?</p>
+            <br><br>
+            <p style="margin-left: 20px;">b) Si una gráfica dibuja una letra "S" tumbada en los ejes cartesianos, ¿por qué NO se puede considerar una función matemática?</p>
+            <br><br>
+        </div>
+
+        <div style="margin-top: 30px;">
+            <p><strong>2. (2 Ptos) Análisis Global (Dominio y Recorrido).</strong></p>
+            <p style="margin-left: 20px;">Se proyecta la gráfica de los latidos de un paciente. La lectura empieza en el minuto 2 (punto relleno cerrado) a 60 pulsaciones, y la última lectura registrada es en el minuto 10 (punto hueco abierto) a 120 pulsaciones. La onda subió y bajó durante ese tiempo, pero nunca pasó de 120 ni bajó de 60.</p>
+            <p style="margin-left: 20px;">Escribe, usando formato de intervalos con paréntesis/corchetes:</p>
+            <p style="margin-left: 40px;">- Dominio: ____________________</p>
+            <p style="margin-left: 40px;">- Recorrido: ____________________</p>
+            <br><br>
+        </div>
+
+        <div style="margin-top: 30px;">
+            <p><strong>3. (2 Ptos) Análisis Local (Puntos de Corte).</strong></p>
+            <p style="margin-left: 20px;">Dada la función analítica $y = 5x - 20$, halla mediante cálculos los puntos exactos donde la gráfica cruzará los ejes X e Y sin necesidad de dibujarla.</p>
+            <br><br><br><br>
+        </div>
+
+        <div style="margin-top: 30px;">
+            <p><strong>4. (2 Ptos) Monotonía y Extremos.</strong></p>
+            <p>Imagina una gráfica que va por el origen $(0,0)$, sube hasta $(4, 10)$, y luego baja hasta $(8, 2)$.</p>
+            <p style="margin-left: 20px;">a) Escribe el intervalo en el que la función es CRECIENTE y en el que es DECRECIENTE (recuerda usar la variable correcta).</p>
+            <br><br>
+            <p style="margin-left: 20px;">b) Identifica las coordenadas $(x, y)$ del Máximo Relativo y explica por qué lo es.</p>
+            <br><br><br>
+        </div>
+
+        <div style="margin-top: 30px;">
+            <p><strong>5. (2 Ptos) El Relato Epidémico (Comunicación).</strong></p>
+            <p>Dibuja unos ejes cartesianos (Días en X, Contagios en Y). Haz un dibujo aproximado que cumpla TODA esta historia:</p>
+            <p><em>"En el día 0 no había contagios. Hasta el día 5, los contagios crecieron lentamente. Del día 5 al 10, hubo un disparo exponencial alcanzando un Máximo Absoluto brutal. Gracias a la vacuna en el día 10, los contagios decrecieron rápidamente hasta llegar a cero contagios en el día 15."</em></p>
+            <br><br><br><br><br>
+        </div>
+        
+        <div style="text-align: center; margin-top: 40px; border-top: 1px dashed #ccc; padding-top: 10px;">
+            <small>Sello de Operación Bios: _____________________ | Calificación Final Analítica: _____ / 10</small>
+        </div>
+    </section>
+
+    <script>
+        // Función para mostrar/ocultar las soluciones del Monitor Biométrico
+        function toggleSolution(id) {
+            const el = document.getElementById(id);
+            if (el.style.display === "none" || el.style.display === "") {
+                el.style.display = "block";
+                // Efecto "Flash de monitor" verde cian
+                el.style.animation = "bioScan 0.4s ease-out";
+            } else {
+                el.style.display = "none";
+            }
+        }
+    </script>
+    <style>
+        @keyframes bioScan {
+            0% { opacity: 0; text-shadow: 0 0 20px #00ffcc; transform: scale(0.98); }
+            100% { opacity: 1; text-shadow: none; transform: scale(1); }
+        }
+    </style>
+</body>
+</html>

@@ -1,0 +1,673 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SdA Matemáticas 2º ESO - Operación Criptos (Región de Murcia)</title>
+    
+    <!-- Configuración MathJax para LaTeX -->
+    <script src="https://polyfill.io/v3/polyfill.min.js?features=es6"></script>
+    <script id="MathJax-script" async src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
+    <script>
+        window.MathJax = {
+            tex: {
+                inlineMath: [['\\(', '\\)']],
+                displayMath: [['\\[', '\\]']]
+            }
+        };
+    </script>
+
+    <style>
+        :root {
+            --azul: #1a5276;
+            --azul-claro: #ebf5fb;
+            --naranja: #d35400;
+            --naranja-claro: #fdf2e9;
+            --verde: #27ae60;
+            --verde-claro: #eaeded; 
+            --morado: #8e44ad;
+            --morado-claro: #f4ecf7;
+            --gris-oscuro: #2c3e50;
+            --blueprint-bg: #0a0a0a; /* Tono terminal negro */
+            --blueprint-text: #00ff00; /* Texto terminal verde hacker */
+        }
+
+        body {
+            font-family: 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+            line-height: 1.6;
+            color: #333;
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 20px;
+            background-color: #f4f6f7;
+        }
+
+        h1, h2, h3 { color: var(--azul); }
+        
+        .header-main {
+            text-align: center;
+            padding: 40px 20px;
+            background: linear-gradient(135deg, #111111, #2c3e50);
+            color: white;
+            border-radius: 10px;
+            margin-bottom: 30px;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.4);
+            border-bottom: 5px solid #00ff00;
+        }
+        .header-main h1 { color: #00ff00; margin: 0; font-size: 2.5em; text-transform: uppercase; letter-spacing: 3px;}
+        .header-main p { font-size: 1.2em; opacity: 0.9; }
+
+        section {
+            background: white;
+            padding: 30px;
+            border-radius: 10px;
+            margin-bottom: 30px;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.05);
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin: 20px 0;
+            font-size: 0.95em;
+        }
+        th, td { border: 1px solid #ddd; padding: 12px; text-align: left; }
+        th { background-color: var(--azul); color: white; }
+        tr:nth-child(even) { background-color: #f9f9f9; }
+
+        /* Estilos de las Tarjetas (Cards) */
+        .card {
+            padding: 20px;
+            margin-bottom: 20px;
+            border-radius: 8px;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.05);
+            page-break-inside: avoid;
+        }
+        
+        .teacher-card { border-left: 6px solid var(--naranja); background-color: var(--naranja-claro); }
+        .teacher-card h4 { color: var(--naranja); margin-top: 0; display: flex; align-items: center; }
+        
+        .roadmap-card { border-left: 6px solid var(--azul); background-color: var(--azul-claro); }
+        .roadmap-card h4 { color: var(--azul); margin-top: 0; }
+        
+        .practice-card { border-left: 6px solid var(--verde); background-color: #eafaf1; }
+        .practice-card h4 { color: var(--verde); margin-top: 0; }
+        
+        .dua-card { border-left: 6px solid var(--morado); background-color: var(--morado-claro); }
+        .dua-card h4 { color: var(--morado); margin-top: 0; }
+
+        .homework-card { border-left: 6px solid var(--gris-oscuro); background-color: #f2f3f4; }
+        .homework-card h4 { color: var(--gris-oscuro); margin-top: 0; }
+
+        /* Sala de Simulación */
+        .sim-level {
+            border: 2px solid var(--azul);
+            border-radius: 8px;
+            padding: 20px;
+            margin-bottom: 30px;
+        }
+        .sim-level h3 {
+            margin-top: 0;
+            background: var(--azul);
+            color: white;
+            display: inline-block;
+            padding: 5px 15px;
+            border-radius: 4px;
+        }
+        
+        .ejercicio { margin-bottom: 20px; border-bottom: 1px dashed #ccc; padding-bottom: 15px; }
+        .ejercicio:last-child { border-bottom: none; }
+
+        /* Estilo Blueprint/Terminal para Soluciones */
+        .btn-blueprint {
+            background-color: #222;
+            color: var(--blueprint-text);
+            border: 1px solid var(--blueprint-text);
+            padding: 8px 15px;
+            border-radius: 4px;
+            cursor: pointer;
+            font-family: 'Courier New', Courier, monospace;
+            font-weight: bold;
+            transition: all 0.3s;
+            margin-top: 10px;
+        }
+        .btn-blueprint:hover {
+            background-color: #000;
+            box-shadow: 0 0 12px var(--blueprint-text);
+        }
+        
+        .terminal-solution {
+            background-color: var(--blueprint-bg);
+            color: var(--blueprint-text);
+            font-family: 'Courier New', Courier, monospace;
+            padding: 20px;
+            border-radius: 5px;
+            margin-top: 15px;
+            display: none;
+            border: 1px solid #333;
+            box-shadow: inset 0 0 15px rgba(0,255,0,0.1);
+        }
+
+        /* Utilidades */
+        .grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; }
+        .tag { display: inline-block; padding: 4px 10px; border-radius: 12px; font-size: 0.85em; font-weight: bold; margin-right: 5px; margin-bottom: 5px;}
+        .tag-stem { background-color: #3498db; color: white; }
+        .tag-cd { background-color: #e67e22; color: white; }
+        .tag-cpsaa { background-color: #9b59b6; color: white; }
+        .tag-ccl { background-color: #f1c40f; color: black; }
+
+        @media print {
+            body { background: white; padding: 0; }
+            section { box-shadow: none; border: 1px solid #ddd; margin-bottom: 20px; page-break-inside: avoid;}
+            .btn-blueprint { display: none; }
+            .terminal-solution { display: block !important; background: white; color: black; border: 1px solid #ccc; }
+        }
+    </style>
+</head>
+<body>
+
+    <div class="header-main">
+        <h1>SdA: Operación Criptos</h1>
+        <p>Agencia Central de Inteligencia Matemática | 2º ESO</p>
+        <p><em>Región de Murcia (LOMLOE) - Bloque: Álgebra (Monomios y Polinomios)</em></p>
+    </div>
+
+    <!-- SECCIÓN 01: MARCO CURRICULAR Y TÉCNICO -->
+    <section id="seccion-01">
+        <h2>Sección 01: Arquitectura Curricular (LOMLOE)</h2>
+        <p><strong>Contextualización Narrativa:</strong> Los alumnos son reclutados por la División Criptográfica de una Agencia de Inteligencia secreta (Operación Criptos). Su objetivo es interceptar y decodificar mensajes encriptados. Para ello, deben dominar el "Lenguaje Universal" (el lenguaje algebraico). Las incógnitas (\(x, y\)) son contraseñas ocultas, los monomios son paquetes de datos, y los polinomios son archivos encriptados completos que deberán simplificar, sumar y procesar para revelar la información.</p>
+        
+        <h3>Elementos Curriculares Estructurales (Murcia - 2º ESO)</h3>
+        <table>
+            <thead>
+                <tr>
+                    <th>Competencias Específicas (CE)</th>
+                    <th>Criterios de Evaluación</th>
+                    <th>Saberes Básicos (D. Sentido Algebraico)</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr>
+                    <td><strong>CE 1. Resolución:</strong> Interpretar problemas organizando los datos.</td>
+                    <td>1.1. Interpretar problemas matemáticos.<br>1.2. Aplicar herramientas (traducción algebraica).</td>
+                    <td><strong>Modelo matemático:</strong> Modelización de situaciones usando lenguaje algebraico.</td>
+                </tr>
+                <tr>
+                    <td><strong>CE 2. Análisis Crítico:</strong> Comprobar la corrección de soluciones.</td>
+                    <td>2.1. Comprobar la corrección matemática.<br>2.2. Validar coherencia (evaluando el valor numérico).</td>
+                    <td><strong>Variable:</strong> Comprensión del concepto en sus diferentes naturalezas (incógnita, variable general).</td>
+                </tr>
+                <tr>
+                    <td><strong>CE 7. Representación:</strong> Representar información visualizando ideas.</td>
+                    <td>7.1. Representar conceptos de modos distintos.<br>7.2. Elaborar representaciones para buscar estrategias.</td>
+                    <td><strong>Igualdad y desigualdad:</strong> Realización de operaciones con expresiones algebraicas (Monomios y Polinomios).</td>
+                </tr>
+                <tr>
+                    <td><strong>CE 8. Comunicación:</strong> Utilizar lenguaje matemático apropiado.</td>
+                    <td>8.1. Comunicar describiendo procedimientos.<br>8.2. Emplear el lenguaje matemático cotidiano.</td>
+                    <td><strong>Igualdad y desigualdad:</strong> Equivalencia de expresiones algebraicas.</td>
+                </tr>
+            </tbody>
+        </table>
+
+        <h3>Competencias Clave Vinculadas</h3>
+        <div>
+            <span class="tag tag-stem">STEM 1, 2, 4</span>
+            <span class="tag tag-cd">CD 1, 3 (Alfabetización de Datos)</span>
+            <span class="tag tag-cpsaa">CPSAA 4, 5 (Pensamiento Crítico)</span>
+            <span class="tag tag-ccl">CCL 1, 2 (Traducción de Lenguajes)</span>
+        </div>
+    </section>
+
+    <!-- MANUAL DE SESIONES -->
+    <section id="sesiones">
+        <h2>Manual de Sesiones (Protocolos de Inteligencia)</h2>
+        <p>Secuencia formativa de 8 sesiones para transformar cadetes en expertos criptógrafos.</p>
+
+        <!-- SESIÓN 1 -->
+        <hr style="border-top: 3px solid var(--azul); margin: 30px 0;">
+        <h3>Sesión 1: El Lenguaje Código (Introducción al Lenguaje Algebraico)</h3>
+        
+        <div class="card teacher-card">
+            <h4>🎙️ Teacher Card: Bienvenida a la Agencia</h4>
+            <p>"Atención, cadetes. Los lenguajes humanos son lentos y propensos a la ambigüedad. En esta agencia utilizamos el Código Universal: el Álgebra. Cuando desconocemos un dato crítico, como el número de agentes enemigos o los fondos de una cuenta offshore, lo llamamos \(x\). Vuestra primera misión es traducir informes de campo del castellano a nuestro código encriptado. No hay margen de error."</p>
+        </div>
+
+        <div class="card roadmap-card">
+            <h4>⏱️ Roadmap Card</h4>
+            <ul>
+                <li><strong>00'-15':</strong> Presentación narrativa. ¿Por qué usamos letras en matemáticas? Concepto de variable e incógnita.</li>
+                <li><strong>15'-30':</strong> Dinámica de traducción simultánea: El doble de, el triple de, la mitad, el cuadrado, el siguiente, el anterior.</li>
+                <li><strong>30'-45':</strong> Trabajo en parejas. Ficha de traducción de lenguaje común a lenguaje algebraico.</li>
+                <li><strong>45'-55':</strong> Puesta en común interactiva en la pizarra digital.</li>
+            </ul>
+        </div>
+
+        <div class="card practice-card">
+            <h4>📝 Practice Card</h4>
+            <ol>
+                <li><strong>Protocolo de Traducción:</strong> Traduce a lenguaje algebraico:
+                    <br>a) El doble de un número más cinco.
+                    <br>b) La mitad de los fondos secretos menos cien.
+                    <br>c) El cuadrado de un número.
+                    <br>d) La suma de dos números consecutivos.
+                </li>
+                <li><strong>Ingeniería Inversa:</strong> Inventa una frase en lenguaje común que corresponda a estas expresiones encriptadas: 
+                    <br>a) \( 3x - 1 \) &nbsp;&nbsp;&nbsp; b) \( \frac{x}{4} + 10 \)
+                </li>
+            </ol>
+        </div>
+
+        <div class="card dua-card">
+            <h4>🟣 DUA Card (Medidas de Inclusión)</h4>
+            <ul>
+                <li><strong>Glosario Visual:</strong> Proporcionar a los alumnos con dificultades de comprensión lectora una "Piedra Rosetta" de bolsillo: una tarjeta donde ponga "doble = \(2 \cdot x\)", "mitad = \(\frac{x}{2}\)", "diferencia = \(- \)".</li>
+                <li><strong>Material Manipulativo:</strong> Usar sobres cerrados etiquetados con una "x" para representar el valor desconocido de forma táctil.</li>
+            </ul>
+        </div>
+
+        <div class="card homework-card">
+            <h4>🏠 Homework Card</h4>
+            <p><strong>Cifrado Personal:</strong> Escribe tu edad actual usando \(x\) (donde \(x\) es la edad de tu compañero/a de mesa). Ejemplo: Si tu compañero tiene 13 y tú 14, tu edad es \(x + 1\).</p>
+        </div>
+
+        <!-- SESIÓN 2 -->
+        <hr style="border-top: 3px solid var(--azul); margin: 30px 0;">
+        <h3>Sesión 2: Paquetes de Datos (Monomios, Partes y Grado)</h3>
+
+        <div class="card teacher-card">
+            <h4>🎙️ Teacher Card: Diseccionando la Información</h4>
+            <p>"Todo archivo gigante se compone de pequeños paquetes de datos. En Álgebra, los llamamos <strong>Monomios</strong>. Cada monomio tiene una 'Parte Numérica' (el coeficiente, nuestro nivel de seguridad) y una 'Parte Literal' (las letras y sus exponentes, que indican el tipo de archivo). Hoy aprenderemos a clasificar estos paquetes para no mezclar archivos de audio con códigos de lanzamiento."</p>
+        </div>
+
+        <div class="card roadmap-card">
+            <h4>⏱️ Roadmap Card</h4>
+            <ul>
+                <li><strong>00'-15':</strong> Corrección de tarea. Introducción visual a las partes del monomio: Coeficiente, Parte literal y Grado.</li>
+                <li><strong>15'-35':</strong> Juego "Aduana de Monomios": Clasificar expresiones que son monomios (ej. \( -5x^2 \)) de las que no lo son (ej. \( 3x^{-2} \), \( 4/x \)).</li>
+                <li><strong>35'-50':</strong> Identificación de Monomios Semejantes (Misma parte literal = Mismo tipo de archivo).</li>
+                <li><strong>50'-55':</strong> Check-out ticket (mini prueba de salida).</li>
+            </ul>
+        </div>
+
+        <div class="card practice-card">
+            <h4>📝 Practice Card</h4>
+            <ol>
+                <li><strong>Escaneo de Paquetes:</strong> Completa la tabla para los siguientes monomios identificando Coeficiente, Parte Literal y Grado:
+                    <br>\( -4x^3 \) | \( \frac{2}{3}xy^2 \) | \( x \) | \( -y^4 \)
+                </li>
+                <li><strong>Detectando Similitudes:</strong> Une con flechas los monomios que sean semejantes:
+                    <br>\( 5x^2 \) &nbsp; | &nbsp; \( 3xy \) &nbsp; | &nbsp; \( -2x \) &nbsp; | &nbsp; \( 7x^2y \)
+                    <br>\( -9xy \) &nbsp; | &nbsp; \( 4x^2 \) &nbsp; | &nbsp; \( -xy^2 \) &nbsp; | &nbsp; \( 10x \)
+                </li>
+            </ol>
+        </div>
+
+        <!-- SESIÓN 3 y 4: OPERACIONES CON MONOMIOS -->
+        <div style="background: #fdfefe; border: 1px dashed #bdc3c7; padding: 15px; border-radius: 8px; margin-bottom: 20px;">
+            <h3 style="color: #7f8c8d; margin-top:0;">Arcos Narrativos Complementarios (Sesiones 3 a 5)</h3>
+            <p><em>(Nota para el tribunal: Progresión hacia la estructura polinómica).</em></p>
+            <ul>
+                <li><strong>Sesión 3 (Desfragmentación de Disco - Suma/Resta):</strong> Regla de oro: "Solo se suman monomios semejantes". Usar la metáfora de sumar "3 archivos jpg + 4 archivos jpg = 7 archivos jpg". No se pueden sumar \(jpg\) con \(mp3\). \( 3x^2 + 4x^2 = 7x^2 \).</li>
+                <li><strong>Sesión 4 (Fusión de Datos - Producto/División):</strong> Al multiplicar, no importa que sean semejantes. Se multiplican números con números y letras con letras (sumando exponentes usando las propiedades de las potencias de la SdA anterior). \( (3x^2) \cdot (-2x^3) = -6x^5 \).</li>
+                <li><strong>Sesión 5 (El Archivo Maestro - Polinomios y Valor Numérico):</strong> Agrupación de monomios no semejantes formando un <strong>Polinomio</strong>. Concepto de Valor Numérico: Sustituir la incógnita (introducir la contraseña) para ver si el polinomio devuelve el código correcto. Ej. Hallar el valor de \(P(x) = 2x^2 - 3x + 1\) para \(x = 2\).</li>
+            </ul>
+        </div>
+
+        <!-- SESIÓN 6 y 7 -->
+        <hr style="border-top: 3px solid var(--azul); margin: 30px 0;">
+        <h3>Sesión 6 y 7: Ciberataque y Defensa (Suma y Resta de Polinomios)</h3>
+
+        <div class="card teacher-card">
+            <h4>🎙️ Teacher Card: Filtrado de Malware</h4>
+            <p>"Agentes, el servidor principal ha recibido un ataque de malware. Nos han enviado dos cadenas de código gigantes (Polinomios A y B) y necesitamos sumarlas para que los antivirus las reconozcan, y restarlas para encontrar el código malicioso oculto. Recuerden alinear las partes literales como si fueran columnas de una base de datos. ¡Protejan el servidor!"</p>
+        </div>
+
+        <div class="card dua-card">
+            <h4>🟣 DUA Card (Andamiaje)</h4>
+            <ul>
+                <li><strong>Método Vertical (Visual):</strong> Enseñar la suma y resta de polinomios en formato vertical en columnas ordenadas por grado (\(x^3, x^2, x\), término independiente), rellenando los huecos con \(0x^n\). Es vital para el alumnado con dificultades de organización espacial (TDAH, Dislexia).</li>
+                <li><strong>El Interruptor de Resta:</strong> Para la resta de polinomios, enseñar la estrategia de "cambiar todos los signos del segundo polinomio y luego sumar". Facilita enormemente el proceso cognitivo.</li>
+            </ul>
+        </div>
+
+        <!-- SESIÓN 8 -->
+        <hr style="border-top: 3px solid var(--azul); margin: 30px 0;">
+        <h3>Sesión 8: Auditoría de Seguridad (Evaluación)</h3>
+
+        <div class="card roadmap-card">
+            <h4>⏱️ Roadmap Card</h4>
+            <ul>
+                <li><strong>00'-10':</strong> Revisión de credenciales, preparación de mesas. Silencio de radio en la base.</li>
+                <li><strong>10'-50':</strong> Desarrollo de la Prueba Escrita Individual (Evaluación de CE1, CE2, CE7).</li>
+                <li><strong>50'-55':</strong> Entrega de exámenes. Cumplimentación de la Diana de Autoevaluación del Agente.</li>
+            </ul>
+        </div>
+    </section>
+
+    <!-- SECCIÓN DE CALIFICACIÓN -->
+    <section id="evaluacion">
+        <h2>Matriz de Calificación y Rúbricas</h2>
+        
+        <div class="grid-2">
+            <div>
+                <h3>Ponderaciones de Seguridad</h3>
+                <table>
+                    <tr><th>Instrumento</th><th>Peso (%)</th><th>CE Evaluadas</th></tr>
+                    <tr><td>Prueba Escrita de Auditoría</td><td>40%</td><td>CE 1, CE 2, CE 7</td></tr>
+                    <tr><td>Escape Room Criptográfico (S7)</td><td>30%</td><td>CE 1, CE 8</td></tr>
+                    <tr><td>Portafolio de Agente (Libreta)</td><td>20%</td><td>CE 7, CE 8</td></tr>
+                    <tr><td>Diana de Evaluación y Actitud</td><td>10%</td><td>Competencia Personal</td></tr>
+                </table>
+            </div>
+            <div>
+                <h3>Diana de Autoevaluación del Agente</h3>
+                <ul style="list-style-type: none; padding: 0;">
+                    <li>🎯 1. Traduzco bien del castellano al álgebra. (1-4)</li>
+                    <li>🎯 2. Distingo coeficiente, parte literal y grado. (1-4)</li>
+                    <li>🎯 3. Sumo y resto monomios (sé cuándo se puede). (1-4)</li>
+                    <li>🎯 4. Multiplico/divido monomios aplicando potencias. (1-4)</li>
+                    <li>🎯 5. Hallo el valor numérico sin fallar en signos. (1-4)</li>
+                </ul>
+            </div>
+        </div>
+
+        <h3>Rúbrica Específica: Competencia Algebraica (CE1, CE2, CE7)</h3>
+        <table>
+            <tr>
+                <th>Criterio</th>
+                <th>Avanzado (4)</th>
+                <th>Intermedio (3)</th>
+                <th>Básico (2)</th>
+                <th>En desarrollo (1)</th>
+            </tr>
+            <tr>
+                <td><strong>Modelización (CE1)</strong></td>
+                <td>Traduce problemas de geometría o vida real a polinomios de forma impecable.</td>
+                <td>Traduce bien expresiones cortas, pero falla en combinaciones complejas.</td>
+                <td>Conoce términos sueltos ("el doble"), pero no logra armar la expresión completa.</td>
+                <td>No consigue asignar incógnitas a los valores desconocidos.</td>
+            </tr>
+            <tr>
+                <td><strong>Operatividad (CE7)</strong></td>
+                <td>Opera polinomios (suma, resta, producto) ordenando y simplificando.</td>
+                <td>Opera adecuadamente pero comete errores ocasionales de signos en las restas.</td>
+                <td>Suma monomios no semejantes o falla al aplicar la ley de exponentes al multiplicar.</td>
+                <td>Confunde suma con multiplicación. Suma exponentes al sumar monomios.</td>
+            </tr>
+            <tr>
+                <td><strong>Valor Numérico (CE2)</strong></td>
+                <td>Sustituye, respeta jerarquía de operaciones y signos, y valida su resultado.</td>
+                <td>Sustituye bien, pero a veces falla si la variable es negativa al elevarla.</td>
+                <td>Entiende que hay que cambiar letras por números, pero falla en la jerarquía total.</td>
+                <td>Multiplica el número sustituido por el exponente en lugar de elevarlo.</td>
+            </tr>
+        </table>
+    </section>
+
+    <!-- SALA DE SIMULACIÓN -->
+    <section id="simulacion">
+        <h2>Sala de Simulación Criptográfica (Terminal JS)</h2>
+        <p>Los cadetes deben desencriptar los 15 ejercicios. Pulsa "Descifrar Paquete" para acceder a los datos.</p>
+
+        <!-- NIVEL CADETE -->
+        <div class="sim-level">
+            <h3>🛡️ Nivel Cadete (Básico) - Traducción y Paquetes de Datos</h3>
+            
+            <div class="ejercicio">
+                <p><strong>C-01.</strong> Traduce a lenguaje encriptado (algebraico): "El triple de los fondos del banco menos mil euros".</p>
+                <button class="btn-blueprint" onclick="toggleSolution('sol-c01')">>> Descifrar Paquete</button>
+                <div id="sol-c01" class="terminal-solution">
+                    > Analizando sintaxis...<br>
+                    > Fondos = x<br>
+                    > El triple = 3x<br>
+                    > Menos mil = - 1000<br>
+                    > Resultado: \( 3x - 1000 \)
+                </div>
+            </div>
+
+            <div class="ejercicio">
+                <p><strong>C-02.</strong> Identifica el Coeficiente, la Parte Literal y el Grado del monomio: \( -7x^3y^2 \)</p>
+                <button class="btn-blueprint" onclick="toggleSolution('sol-c02')">>> Descifrar Paquete</button>
+                <div id="sol-c02" class="terminal-solution">
+                    > Escaneando monomio...<br>
+                    > Coeficiente: \( -7 \)<br>
+                    > Parte Literal: \( x^3y^2 \)<br>
+                    > Grado Absoluto: \( 3 + 2 = 5 \)
+                </div>
+            </div>
+
+            <div class="ejercicio">
+                <p><strong>C-03.</strong> Operación de agrupamiento (Suma y resta de semejantes): <br>\( 4x^2 - 9x^2 + 2x^2 \)</p>
+                <button class="btn-blueprint" onclick="toggleSolution('sol-c03')">>> Descifrar Paquete</button>
+                <div id="sol-c03" class="terminal-solution">
+                    > Verificando semejanza: OK (todos son x²).<br>
+                    > Sumando coeficientes: 4 - 9 + 2 = -3<br>
+                    > Resultado: \( -3x^2 \)
+                </div>
+            </div>
+
+            <div class="ejercicio">
+                <p><strong>C-04.</strong> Fusión de datos (Multiplicación): <br>\( (5x^2) \cdot (3x^4) \)</p>
+                <button class="btn-blueprint" onclick="toggleSolution('sol-c04')">>> Descifrar Paquete</button>
+                <div id="sol-c04" class="terminal-solution">
+                    > Coeficiente x Coeficiente: 5 · 3 = 15<br>
+                    > Letras x Letras (Sumar exponentes): 2 + 4 = 6<br>
+                    > Resultado: \( 15x^6 \)
+                </div>
+            </div>
+
+            <div class="ejercicio">
+                <p><strong>C-05.</strong> Fragmentación de código (División): <br>\( \frac{20x^5}{4x^2} \)</p>
+                <button class="btn-blueprint" onclick="toggleSolution('sol-c05')">>> Descifrar Paquete</button>
+                <div id="sol-c05" class="terminal-solution">
+                    > Coeficiente / Coeficiente: 20 : 4 = 5<br>
+                    > Restar exponentes: 5 - 2 = 3<br>
+                    > Resultado: \( 5x^3 \)
+                </div>
+            </div>
+        </div>
+
+        <!-- NIVEL OFICIAL -->
+        <div class="sim-level">
+            <h3 style="background-color: var(--naranja);">⚓ Nivel Oficial (Intermedio) - Polinomios y Valor Numérico</h3>
+            
+            <div class="ejercicio">
+                <p><strong>O-06.</strong> Expresa el perímetro de un terreno rectangular encriptado si su base mide \( 3x \) y su altura mide \( x + 2 \).</p>
+                <button class="btn-blueprint" onclick="toggleSolution('sol-o06')">>> Descifrar Paquete</button>
+                <div id="sol-o06" class="terminal-solution">
+                    > Perímetro = suma de los 4 lados.<br>
+                    > P(x) = (3x) + (3x) + (x + 2) + (x + 2)<br>
+                    > Agrupando monomios semejantes:<br>
+                    > P(x) = \( 8x + 4 \)
+                </div>
+            </div>
+
+            <div class="ejercicio">
+                <p><strong>O-07.</strong> Dado el polinomio de seguridad \( P(x) = 2x^2 - 5x + 3 \), extrae el Valor Numérico insertando la llave \( x = -2 \).</p>
+                <button class="btn-blueprint" onclick="toggleSolution('sol-o07')">>> Descifrar Paquete</button>
+                <div id="sol-o07" class="terminal-solution">
+                    > Sustituyendo variables:<br>
+                    > P(-2) = 2(-2)² - 5(-2) + 3<br>
+                    > Resolviendo potencias: 2(4) + 10 + 3<br>
+                    > Resolviendo producto: 8 + 10 + 3<br>
+                    > Valor Final: 21 (Código aceptado).
+                </div>
+            </div>
+
+            <div class="ejercicio">
+                <p><strong>O-08.</strong> Dados los polinomios \( A(x) = 4x^3 - 2x^2 + 5x \) y \( B(x) = -x^3 + 2x^2 - 8 \). Calcula la fusión \( A(x) + B(x) \).</p>
+                <button class="btn-blueprint" onclick="toggleSolution('sol-o08')">>> Descifrar Paquete</button>
+                <div id="sol-o08" class="terminal-solution">
+                    > Agrupando por columnas de grado:<br>
+                    > (4x³ - x³) + (-2x² + 2x²) + (5x) + (-8)<br>
+                    > Resultado: \( 3x^3 + 0x^2 + 5x - 8 \)<br>
+                    > Polinomio final: \( 3x^3 + 5x - 8 \)
+                </div>
+            </div>
+
+            <div class="ejercicio">
+                <p><strong>O-09.</strong> Extrae el malware realizando la resta \( A(x) - B(x) \) (usa los datos del ejercicio anterior).</p>
+                <button class="btn-blueprint" onclick="toggleSolution('sol-o09')">>> Descifrar Paquete</button>
+                <div id="sol-o09" class="terminal-solution">
+                    > Protocolo de resta: Cambiar signos a B(x).<br>
+                    > B'(x) = \( x^3 - 2x^2 + 8 \)<br>
+                    > Sumamos A(x) + B'(x):<br>
+                    > (4x³ + x³) + (-2x² - 2x²) + (5x) + (+8)<br>
+                    > Resultado: \( 5x^3 - 4x^2 + 5x + 8 \)
+                </div>
+            </div>
+
+            <div class="ejercicio">
+                <p><strong>O-10.</strong> Multiplica un paquete de datos por un archivo: \( 3x^2 \cdot (2x^3 - 4x + 1) \)</p>
+                <button class="btn-blueprint" onclick="toggleSolution('sol-o10')">>> Descifrar Paquete</button>
+                <div id="sol-o10" class="terminal-solution">
+                    > Aplicando propiedad distributiva:<br>
+                    > (3x²)·(2x³) - (3x²)·(4x) + (3x²)·(1)<br>
+                    > Resultado: \( 6x^5 - 12x^3 + 3x^2 \)
+                </div>
+            </div>
+        </div>
+
+        <!-- NIVEL COMANDANTE -->
+        <div class="sim-level">
+            <h3 style="background-color: var(--gris-oscuro);">🚀 Nivel Director (Avanzado) - Modelización Compleja</h3>
+            
+            <div class="ejercicio">
+                <p><strong>CM-11. Modelización Inversa:</strong> Un Agente envía este perímetro de un rectángulo: \( P(x) = 10x + 6 \). Si sabes que la altura es \( 2x \), averigua cuál es la expresión algebraica que representa la base del rectángulo.</p>
+                <button class="btn-blueprint" onclick="toggleSolution('sol-cm11')">>> Descifrar Paquete</button>
+                <div id="sol-cm11" class="terminal-solution">
+                    > Perímetro = 2·Base + 2·Altura.<br>
+                    > 10x + 6 = 2·Base + 2(2x)<br>
+                    > 10x + 6 = 2·Base + 4x<br>
+                    > Restamos 4x a ambos lados:<br>
+                    > 6x + 6 = 2·Base<br>
+                    > Dividimos entre 2 para hallar 1 Base:<br>
+                    > Base = \( 3x + 3 \)
+                </div>
+            </div>
+
+            <div class="ejercicio">
+                <p><strong>CM-12. Doble cifrado (Operaciones combinadas con Polinomios):</strong> <br>Calcula y simplifica: \( 2x \cdot (x^2 - 3) - 3 \cdot (x^3 + 2x) \)</p>
+                <button class="btn-blueprint" onclick="toggleSolution('sol-cm12')">>> Descifrar Paquete</button>
+                <div id="sol-cm12" class="terminal-solution">
+                    > Distributiva bloque 1: \( 2x^3 - 6x \)<br>
+                    > Distributiva bloque 2: \( -3x^3 - 6x \)<br>
+                    > Agrupando: \( 2x^3 - 6x - 3x^3 - 6x \)<br>
+                    > Resultado: \( -x^3 - 12x \)
+                </div>
+            </div>
+
+            <div class="ejercicio">
+                <p><strong>CM-13. Extraer Factor Común (Desencriptación Primaria):</strong> Saca factor común en la siguiente expresión de la base de datos: \( 15x^4 - 10x^3 + 25x^2 \)</p>
+                <button class="btn-blueprint" onclick="toggleSolution('sol-cm13')">>> Descifrar Paquete</button>
+                <div id="sol-cm13" class="terminal-solution">
+                    > M.C.D. de los coeficientes (15, 10, 25) = 5<br>
+                    > Letra común con menor exponente = x²<br>
+                    > Factor extraído: \( 5x^2 \)<br>
+                    > Expresión dividida por factor:<br>
+                    > \( 5x^2 \cdot (3x^2 - 2x + 5) \)
+                </div>
+            </div>
+
+            <div class="ejercicio">
+                <p><strong>CM-14. Identidad Secreta (Identidades Notables Básicas):</strong> Desarrolla el binomio al cuadrado \( (x + 5)^2 \) sin hacer la multiplicación paso a paso, usando la fórmula de los agentes superiores.</p>
+                <button class="btn-blueprint" onclick="toggleSolution('sol-cm14')">>> Descifrar Paquete</button>
+                <div id="sol-cm14" class="terminal-solution">
+                    > Fórmula: Cuadrado del 1º + Doble del 1º por 2º + Cuadrado del 2º.<br>
+                    > (x)² + 2·(x)·(5) + (5)²<br>
+                    > Resultado: \( x^2 + 10x + 25 \)
+                </div>
+            </div>
+
+            <div class="ejercicio">
+                <p><strong>CM-15. Reto del Arquitecto DUA:</strong> Diseña una expresión polinómica inventada cuyo valor numérico para \(x=1\) sea exactamente \(0\). Debe contener al menos un término de grado 3.</p>
+                <button class="btn-blueprint" onclick="toggleSolution('sol-cm15')">>> Descifrar Paquete</button>
+                <div id="sol-cm15" class="terminal-solution">
+                    > (Múltiples soluciones posibles).<br>
+                    > Lógica: La suma de todos los coeficientes debe ser 0.<br>
+                    > Ejemplo 1: \( P(x) = x^3 - 1 \). (Si x=1, 1³-1 = 0).<br>
+                    > Ejemplo 2: \( P(x) = 2x^3 - 5x + 3 \). (Si x=1, 2-5+3 = 0).<br>
+                    > Acceso Concedido al Mainframe.
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ANEXO: EXAMEN FINAL (LISTO PARA IMPRESIÓN) -->
+    <section id="examen" style="border: 2px solid #000; padding: 40px; background-color: #fff;">
+        <h2 style="text-align: center; color: black; border-bottom: 2px solid #000; padding-bottom: 10px; font-family: 'Courier New', Courier, monospace;">AUDITORÍA DE SEGURIDAD (TEMA: ÁLGEBRA)</h2>
+        <div style="display: flex; justify-content: space-between; margin-bottom: 30px; font-weight: bold; font-family: sans-serif;">
+            <span>ID Agente (Nombre): _____________________________________</span>
+            <span>Fecha: ___/___/20__</span>
+            <span>Unidad: 2º ESO ___</span>
+        </div>
+
+        <p style="font-family: sans-serif;"><em>INSTRUCCIONES CLASIFICADAS: Resuelve los encriptados mostrando el desarrollo lógico. Un resultado sin procedimiento se considera brecha de seguridad (no puntúa).</em></p>
+
+        <div style="margin-top: 30px;">
+            <p><strong>1. (2 Ptos) Traducción y Análisis de Datos.</strong></p>
+            <p style="margin-left: 20px;">a) Expresa en lenguaje algebraico: "El cuadrado de un número menos su triple".</p>
+            <br>
+            <p style="margin-left: 20px;">b) Rellena la tabla para el monomio \( -4x^5y \):</p>
+            <table style="width: 80%; margin-left: 20px;">
+                <tr><th>Coeficiente</th><th>Parte Literal</th><th>Grado Absoluto</th></tr>
+                <tr><td style="height: 30px;"></td><td></td><td></td></tr>
+            </table>
+        </div>
+
+        <div style="margin-top: 30px;">
+            <p><strong>2. (2 Ptos) Operaciones Básicas con Monomios.</strong> Calcula y simplifica:</p>
+            <p style="margin-left: 20px;">a) \( 7xy^2 - 3xy^2 + xy^2 = \)</p>
+            <p style="margin-left: 20px;">b) \( (-5x^3) \cdot (4x^2) = \)</p>
+            <p style="margin-left: 20px;">c) \( \frac{18x^7}{6x^3} = \)</p>
+        </div>
+
+        <div style="margin-top: 30px;">
+            <p><strong>3. (2.5 Ptos) Ciberdefensa (Valor Numérico y Polinomios).</strong></p>
+            <p style="margin-left: 20px;">Sea el polinomio de protección \( P(x) = 3x^2 - 4x + 2 \).</p>
+            <p style="margin-left: 20px;">a) Calcula su valor numérico si el código introducido es \( x = -3 \).</p>
+            <br><br><br>
+        </div>
+
+        <div style="margin-top: 30px;">
+            <p><strong>4. (2 Ptos) Procesamiento Central (Operaciones con Polinomios).</strong></p>
+            <p>Dados \( A(x) = 2x^3 - 5x^2 + 7x - 1 \) y \( B(x) = x^3 + 3x^2 - 4x \)</p>
+            <p style="margin-left: 20px;">a) Calcula \( A(x) + B(x) \)</p>
+            <br><br>
+            <p style="margin-left: 20px;">b) Calcula \( A(x) - B(x) \)</p>
+            <br><br>
+        </div>
+
+        <div style="margin-top: 30px;">
+            <p><strong>5. (1.5 Ptos) Problema Criptográfico: El Perímetro.</strong></p>
+            <p>Las dimensiones de una sala de servidores secreta tienen forma rectangular. Su base mide \( 5x - 2 \) metros, y su altura mide \( 2x \) metros. Determina, mediante un polinomio en su forma más reducida, cuál es el perímetro de la sala.</p>
+            <br><br><br><br>
+        </div>
+        
+        <div style="text-align: center; margin-top: 40px; border-top: 1px dashed #ccc; padding-top: 10px;">
+            <small>Firma del Supervisor: _____________________ | Calificación Final: _____ / 10</small>
+        </div>
+    </section>
+
+    <script>
+        // Función para mostrar/ocultar las soluciones Terminales Hacker
+        function toggleSolution(id) {
+            const el = document.getElementById(id);
+            if (el.style.display === "none" || el.style.display === "") {
+                el.style.display = "block";
+                // Efecto "typing" rápido o scan para dar feedback visual
+                el.style.animation = "hackerScan 0.4s ease-out";
+            } else {
+                el.style.display = "none";
+            }
+        }
+    </script>
+    <style>
+        @keyframes hackerScan {
+            0% { opacity: 0; text-shadow: 0 0 20px #0f0; transform: scale(0.98); }
+            100% { opacity: 1; text-shadow: none; transform: scale(1); }
+        }
+    </style>
+</body>
+</html>

@@ -1,0 +1,951 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SdA Matemáticas 2º ESO - Operación Vóxel (Región de Murcia)</title>
+    
+    <!-- Configuración MathJax para LaTeX -->
+    <script src="https://polyfill.io/v3/polyfill.min.js?features=es6"></script>
+    <script id="MathJax-script" async src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
+    <script>
+        window.MathJax = {
+            tex: {
+                inlineMath: [['$', '$'], ['\\(', '\\)']],
+                displayMath: [['$$', '$$'], ['\\[', '\\]']]
+            }
+        };
+    </script>
+
+    <style>
+        :root {
+            --azul: #283747;
+            --azul-claro: #ebf5fb;
+            --naranja: #d35400;
+            --naranja-claro: #fdf2e9;
+            --verde: #27ae60;
+            --verde-claro: #eaeded; 
+            --morado: #8e44ad;
+            --morado-claro: #f4ecf7;
+            --gris-oscuro: #34495e;
+            --voxel-bg: #1a0b2e; /* Fondo espacio profundo / ciberespacio */
+            --voxel-text: #00ffff; /* Cian neón holográfico */
+            --voxel-accent: #ff00ff; /* Magenta neón */
+            --cyan-solved: #2980b9;
+            --cyan-bg: #eaf2f8;
+        }
+
+        body {
+            font-family: 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+            line-height: 1.6;
+            color: #333;
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 20px;
+            background-color: #f4f6f7;
+        }
+
+        h1, h2, h3 { color: var(--azul); }
+        
+        .header-main {
+            text-align: center;
+            padding: 40px 20px;
+            background: linear-gradient(135deg, #0b0514, #1a0b2e);
+            color: white;
+            border-radius: 10px;
+            margin-bottom: 30px;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.4);
+            border-bottom: 5px solid var(--voxel-text);
+            background-image: 
+                linear-gradient(rgba(0, 255, 255, 0.1) 1px, transparent 1px),
+                linear-gradient(90deg, rgba(0, 255, 255, 0.1) 1px, transparent 1px);
+            background-size: 30px 30px; /* Matriz holográfica 3D */
+        }
+        .header-main h1 { color: var(--voxel-text); margin: 0; font-size: 2.5em; text-transform: uppercase; letter-spacing: 3px; text-shadow: 0 0 10px var(--voxel-text);}
+        .header-main p { font-size: 1.2em; opacity: 0.9; color: #ecf0f1; }
+
+        section {
+            background: white;
+            padding: 30px;
+            border-radius: 10px;
+            margin-bottom: 30px;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.05);
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin: 20px 0;
+            font-size: 0.95em;
+        }
+        th, td { border: 1px solid #ddd; padding: 12px; text-align: left; }
+        th { background-color: var(--azul); color: white; }
+        tr:nth-child(even) { background-color: #f9f9f9; }
+
+        /* Estilos de las Tarjetas (Cards) */
+        .card {
+            padding: 20px;
+            margin-bottom: 20px;
+            border-radius: 8px;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.05);
+            page-break-inside: avoid;
+        }
+        
+        .teacher-card { border-left: 6px solid var(--naranja); background-color: var(--naranja-claro); }
+        .teacher-card h4 { color: var(--naranja); margin-top: 0; display: flex; align-items: center; }
+        
+        .roadmap-card { border-left: 6px solid var(--azul); background-color: var(--azul-claro); }
+        .roadmap-card h4 { color: var(--azul); margin-top: 0; }
+        
+        .practice-card { border-left: 6px solid var(--verde); background-color: var(--verde-claro); }
+        .practice-card h4 { color: var(--verde); margin-top: 0; }
+        
+        .dua-card { border-left: 6px solid var(--morado); background-color: var(--morado-claro); }
+        .dua-card h4 { color: var(--morado); margin-top: 0; }
+
+        .solved-card { border-left: 6px solid var(--cyan-solved); background-color: var(--cyan-bg); }
+        .solved-card h4 { color: var(--cyan-solved); margin-top: 0; display: flex; align-items: center; }
+
+        .homework-card { border-left: 6px solid var(--gris-oscuro); background-color: #f2f3f4; }
+        .homework-card h4 { color: var(--gris-oscuro); margin-top: 0; }
+
+        /* Sala de Simulación */
+        .sim-level {
+            border: 2px solid var(--azul);
+            border-radius: 8px;
+            padding: 20px;
+            margin-bottom: 30px;
+        }
+        .sim-level h3 {
+            margin-top: 0;
+            background: var(--azul);
+            color: white;
+            display: inline-block;
+            padding: 5px 15px;
+            border-radius: 4px;
+        }
+        
+        .ejercicio { margin-bottom: 20px; border-bottom: 1px dashed #ccc; padding-bottom: 15px; }
+        .ejercicio:last-child { border-bottom: none; }
+
+        /* Estilo Blueprint/Terminal para Soluciones */
+        .btn-blueprint {
+            background-color: #2c3e50;
+            color: var(--voxel-text);
+            border: 1px solid var(--voxel-text);
+            padding: 8px 15px;
+            border-radius: 4px;
+            cursor: pointer;
+            font-family: 'Courier New', Courier, monospace;
+            font-weight: bold;
+            transition: all 0.3s;
+            margin-top: 10px;
+        }
+        .btn-blueprint:hover {
+            background-color: var(--voxel-bg);
+            box-shadow: 0 0 12px var(--voxel-text);
+        }
+        
+        .terminal-solution {
+            background-color: var(--voxel-bg);
+            color: var(--voxel-text);
+            font-family: 'Courier New', Courier, monospace;
+            padding: 20px;
+            border-radius: 5px;
+            margin-top: 15px;
+            display: none;
+            border: 1px solid var(--voxel-accent);
+            box-shadow: inset 0 0 20px rgba(0,0,0,0.8);
+        }
+
+        /* Utilidades */
+        .grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; }
+        .tag { display: inline-block; padding: 4px 10px; border-radius: 12px; font-size: 0.85em; font-weight: bold; margin-right: 5px; margin-bottom: 5px;}
+        .tag-stem { background-color: #3498db; color: white; }
+        .tag-cd { background-color: #e67e22; color: white; }
+        .tag-cpsaa { background-color: #9b59b6; color: white; }
+        .tag-ccl { background-color: #f1c40f; color: black; }
+
+        @media print {
+            body { background: white; padding: 0; }
+            section { box-shadow: none; border: 1px solid #ddd; margin-bottom: 20px; page-break-inside: avoid;}
+            .btn-blueprint { display: none; }
+            .terminal-solution { display: block !important; background: white; color: black; border: 1px solid #ccc; }
+        }
+    </style>
+</head>
+<body>
+
+    <div class="header-main">
+        <h1>SdA: Operación Vóxel</h1>
+        <p>Diseño Tridimensional de Hábitats Orbitales | 2º ESO</p>
+        <p><em>Región de Murcia (LOMLOE) - Bloque: Sentido Espacial (Geometría 3D)</em></p>
+    </div>
+
+    <!-- SECCIÓN 01: MARCO CURRICULAR Y TÉCNICO -->
+    <section id="seccion-01">
+        <h2>Sección 01: Arquitectura Curricular (LOMLOE)</h2>
+        <p><strong>Contextualización Narrativa:</strong> Los alumnos asumen el rol de Ingenieros Aeroespaciales de la iniciativa "Vóxel". Su misión es diseñar los módulos de una nueva colonia orbital. Los alojamientos son prismas, los almacenes de gravedad son cilindros, los escudos son esferas y las cápsulas de reentrada son conos. Aprenderán a desarrollar las figuras en 2D (chapa del fuselaje) y a calcular sus volúmenes en 3D (reservas de oxígeno y agua). Un mal cálculo geométrico dejará a la estación sin aire.</p>
+        
+        <h3>Elementos Curriculares Estructurales (Murcia - 2º ESO)</h3>
+        <table>
+            <thead>
+                <tr>
+                    <th>Competencias Específicas (CE)</th>
+                    <th>Criterios de Evaluación</th>
+                    <th>Saberes Básicos (C. Sentido Espacial)</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr>
+                    <td><strong>CE 1. Resolución:</strong> Interpretar problemas 3D organizando datos.</td>
+                    <td>1.1. Interpretar problemas matemáticos.<br>1.2. Aplicar herramientas para hallar volúmenes.</td>
+                    <td><strong>C.1 Figuras geométricas:</strong> Figuras planas y tridimensionales: descripción y clasificación según sus características.</td>
+                </tr>
+                <tr>
+                    <td><strong>CE 2. Análisis Crítico:</strong> Validar capacidades y medidas estructurales.</td>
+                    <td>2.1. Comprobar la corrección matemática.<br>2.2. Comprobar coherencia contextual de capacidades.</td>
+                    <td><strong>C.1 Figuras geométricas:</strong> Relación pitagórica en figuras tridimensionales: identificación y aplicación.</td>
+                </tr>
+                <tr>
+                    <td><strong>CE 7. Representación:</strong> Visualizar cuerpos a partir de desarrollos planos.</td>
+                    <td>7.1. Representar visualizando ideas espaciales.<br>7.2. Abstracción del 2D al 3D (Desarrollos planos).</td>
+                    <td><strong>C.4 Modelización geométrica:</strong> Representaciones planas de objetos tridimensionales en la resolución de problemas de áreas.</td>
+                </tr>
+                <tr>
+                    <td><strong>CE 8. Comunicación:</strong> Justificar la elección de módulos espaciales.</td>
+                    <td>8.1. Comunicar razonamientos usando lenguaje 3D.</td>
+                    <td><strong>B.2 Medición:</strong> Longitudes, áreas y volúmenes en figuras tridimensionales: deducción e interpretación.</td>
+                </tr>
+            </tbody>
+        </table>
+
+        <h3>Competencias Clave Vinculadas</h3>
+        <div>
+            <span class="tag tag-stem">STEM 1, 2, 4</span>
+            <span class="tag tag-cpsaa">CPSAA 4, 5 (Pensamiento Espacial)</span>
+            <span class="tag tag-ccl">CCL 2 (Interpretación de problemas técnicos)</span>
+            <span class="tag tag-cd">CD 1, 2 (Modelado en GeoGebra 3D / Tinkercad)</span>
+        </div>
+    </section>
+
+    <!-- MANUAL DE SESIONES -->
+    <section id="sesiones">
+        <h2>Manual de Sesiones (Ingeniería Orbital)</h2>
+        <p>Secuencia formativa de 10 sesiones con modelado analítico paso a paso (Paso a Paso) y tareas de astillero (Casa).</p>
+
+        <!-- SESIÓN 1 -->
+        <hr style="border-top: 3px solid var(--azul); margin: 30px 0;">
+        <h3>Sesión 1: El Esqueleto de la Base (Poliedros y Prismas)</h3>
+        
+        <div class="card teacher-card">
+            <h4>🎙️ Teacher Card: El Ingeniero Jefe</h4>
+            <p>"Bienvenidos al Astillero Orbital. Hoy dejaremos atrás el plano (2D) y entraremos en el mundo real (3D). Un <em>Poliedro</em> es un cuerpo cerrado por caras planas. Imaginad cajas, contenedores o cristales. Tienen Caras, Vértices (esquinas) y Aristas (los filos). Y el gran matemático Euler descubrió una ley universal de equilibrio para ellos. ¡Analicemos nuestros primeros módulos: los Prismas!"</p>
+        </div>
+
+        <div class="card roadmap-card">
+            <h4>⏱️ Roadmap Card</h4>
+            <ul>
+                <li><strong>00'-15':</strong> Conceptos de Cara, Vértice y Arista. Fórmula de Euler: $C + V = A + 2$.</li>
+                <li><strong>15'-30':</strong> Identificación de Prismas (2 bases poligonales paralelas e iguales, caras laterales rectangulares). Prisma recto vs oblicuo.</li>
+                <li><strong>30'-45':</strong> Nomenclatura: Prisma triangular, cuadrangular, hexagonal...</li>
+                <li><strong>45'-55':</strong> Comprobación de Euler manipulando cajas de la vida real (medicamentos, cereales).</li>
+            </ul>
+        </div>
+
+        <div class="card solved-card">
+            <h4>💡 Ejercicio Resuelto Paso a Paso (Modelado)</h4>
+            <p><strong>Misión:</strong> Tienes el módulo principal con forma de <em>Prisma Hexagonal</em>. Cuenta sus Caras, Vértices y Aristas sin equivocarte y comprueba si cumple el Teorema de Euler.</p>
+            <ol>
+                <li><strong>Caras (C):</strong> 2 bases (arriba y abajo) + 6 caras laterales (porque la base tiene 6 lados). $C = 8$.</li>
+                <li><strong>Vértices (V):</strong> 6 esquinas en la base superior + 6 esquinas en la base inferior. $V = 12$.</li>
+                <li><strong>Aristas (A):</strong> 6 filos arriba + 6 filos abajo + 6 pilares verticales. $A = 18$.</li>
+                <li><strong>Fórmula Euler:</strong> $C + V = 8 + 12 = 20$. Y por otro lado $A + 2 = 18 + 2 = 20$.</li>
+                <li><strong>Veredicto:</strong> $20 = 20$. El módulo es estable y cumple Euler.</li>
+            </ol>
+        </div>
+
+        <div class="card dua-card">
+            <h4>🟣 DUA Card (Medidas de Inclusión)</h4>
+            <ul>
+                <li><strong>Múltiples medios físicos de acción:</strong> Llevar figuras de plástico o madera (o impresas en 3D). Permitir a los alumnos NEAE que toquen las esquinas con el dedo para contar los vértices y pasen el dedo por los bordes para las aristas. El conteo visual en dibujos abstractos en 2D de poliedros suele fallar en alumnado con dislexia.</li>
+            </ul>
+        </div>
+
+        <div class="card homework-card">
+            <h4>🏠 Tarea para Casa (Trabajo de Campo)</h4>
+            <p><strong>Inspección de Carga:</strong> Dibuja a mano alzada un Prisma Pentagonal. Debajo, anota cuántas Caras, Vértices y Aristas tiene, y demuestra haciendo la suma que cumple $C+V=A+2$.</p>
+        </div>
+
+        <!-- SESIÓN 2 -->
+        <hr style="border-top: 3px solid var(--azul); margin: 30px 0;">
+        <h3>Sesión 2: Revestimiento de Chapa (Desarrollo Plano y Área de Prismas)</h3>
+
+        <div class="card teacher-card">
+            <h4>🎙️ Teacher Card: Chapa Térmica</h4>
+            <p>"Una cosa es tener el esqueleto (3D) y otra es forrarlo de metal para que haya oxígeno dentro. Los rollos de chapa vienen planos (2D). Si desplegamos nuestra estación espacial como si fuera una caja de cartón desarmada, veremos su 'Desarrollo Plano'. Hallar el Área Total es simplemente calcular el área de las caras en 2D y sumarlas. ¡Cuidado con no dejar agujeros!"</p>
+        </div>
+
+        <div class="card solved-card">
+            <h4>💡 Ejercicio Resuelto Paso a Paso (Modelado)</h4>
+            <p><strong>Misión:</strong> Un contenedor de mercancías es un Ortoedro (prisma rectangular) de $5$ m de largo, $3$ m de ancho y $2$ m de alto. Calcula los m<sup>2</sup> de chapa para construirlo.</p>
+            <ol>
+                <li><strong>Visualizar el desarrollo:</strong> Consta de 6 caras rectangulares que van por parejas (Suelo/Techo, Frente/Fondo, Lateral/Lateral).</li>
+                <li><strong>Suelo y Techo:</strong> Rectángulos de $5 \times 3$. Área = $15$. Como son dos $\rightarrow 2 \cdot 15 = 30$.</li>
+                <li><strong>Frente y Fondo:</strong> Rectángulos de $5 \times 2$. Área = $10$. Como son dos $\rightarrow 2 \cdot 10 = 20$.</li>
+                <li><strong>Laterales Izq y Der:</strong> Rectángulos de $3 \times 2$. Área = $6$. Como son dos $\rightarrow 2 \cdot 6 = 12$.</li>
+                <li><strong>Área Total:</strong> $30 + 20 + 12 = 62$. <strong>Solución:</strong> Necesitamos $62$ m<sup>2</sup> de chapa.</li>
+            </ol>
+        </div>
+
+        <div class="card roadmap-card">
+            <h4>⏱️ Roadmap Card</h4>
+            <ul>
+                <li><strong>00'-15':</strong> Visualización de desarrollos planos de prismas en la pizarra digital (animación de plegado).</li>
+                <li><strong>15'-35':</strong> Concepto de Área Lateral (solo paredes) y Área Total ($AL + 2 \cdot A_{base}$).</li>
+                <li><strong>35'-50':</strong> Práctica de cálculo de áreas (Ortoedros, Cubos y Prismas Triangulares).</li>
+                <li><strong>50'-55':</strong> Chequeo rápido de unidades: Recordar que el área SIEMPRE se da en unidades al cuadrado ($cm^2, m^2$).</li>
+            </ul>
+        </div>
+
+        <div class="card homework-card">
+            <h4>🏠 Tarea para Casa (Trabajo de Campo)</h4>
+            <p><strong>El Cubo de Datos:</strong> Un módulo servidor tiene forma de cubo perfecto. Su arista mide $4$ m. Calcula el Área Total de material para construir su carcasa externa.</p>
+        </div>
+
+        <!-- SESIÓN 3 -->
+        <hr style="border-top: 3px solid var(--azul); margin: 30px 0;">
+        <h3>Sesión 3: Estructuras Convergentes (Pirámides y la Apotema)</h3>
+
+        <div class="card teacher-card">
+            <h4>🎙️ Teacher Card: Antenas de Comunicación</h4>
+            <p>"No todo son bloques cuadrados. Los radares y cápsulas utilizan <em>Pirámides</em>. Tienen una sola base, y sus caras laterales ya no son rectángulos, ¡son triángulos que se juntan en la cúspide (Vértice)! Al desplegarlas veremos una estrella. Pero atención, la altura de la pirámide (por dentro) no es lo mismo que la altura de los triángulos laterales (por fuera, llamada <em>Apotema de la Pirámide</em>). ¡Llamad a Pitágoras!"</p>
+        </div>
+
+        <div class="card solved-card">
+            <h4>💡 Ejercicio Resuelto Paso a Paso (Modelado)</h4>
+            <p><strong>Misión:</strong> Una pirámide de base Cuadrada tiene $6$ m de lado en la base. Su altura interior es de $4$ m. Queremos calcular el Área Lateral para pintarla.</p>
+            <ol>
+                <li><strong>El problema oculto:</strong> Para hallar el área de las 4 paredes triangulares ($\frac{b \cdot h}{2}$), necesitamos la altura inclinada del triángulo por fuera (la apotema de la pirámide, $Ap$), NO la altura interior de $4$ m.</li>
+                <li><strong>Extraer a Pitágoras:</strong> Imaginamos un triángulo rectángulo dentro de la pirámide. El cateto vertical es la altura interior ($4$). El cateto de la base es la mitad del lado del cuadrado ($6 / 2 = 3$). La hipotenusa es la $Ap$ que buscamos.</li>
+                <li><strong>Resolver Pitágoras:</strong> $Ap^2 = 4^2 + 3^2 \rightarrow Ap^2 = 16 + 9 = 25 \rightarrow Ap = \sqrt{25} = 5$ m.</li>
+                <li><strong>Área de un triángulo lateral:</strong> $A = \frac{base \cdot Ap}{2} = \frac{6 \cdot 5}{2} = 15$.</li>
+                <li><strong>Área Lateral Total:</strong> Como hay 4 caras triangulares idénticas $\rightarrow 4 \cdot 15 = 60$. <strong>Solución:</strong> $60$ m<sup>2</sup>.</li>
+            </ol>
+        </div>
+
+        <div class="card roadmap-card">
+            <h4>⏱️ Roadmap Card</h4>
+            <ul>
+                <li><strong>00'-15':</strong> Definición de pirámide regular. Elementos: Base, Cúspide, Caras laterales (triángulos).</li>
+                <li><strong>15'-30':</strong> Distinción crítica visual: Altura de la pirámide ($h$, cae recta por dentro) vs Apotema de la pirámide ($Ap$, resbala por la cara exterior).</li>
+                <li><strong>30'-50':</strong> Extracción del triángulo rectángulo interior para aplicar Pitágoras.</li>
+                <li><strong>50'-55':</strong> Fórmula del Área Total: $Alateral + Abase$.</li>
+            </ul>
+        </div>
+
+        <div class="card homework-card">
+            <h4>🏠 Tarea para Casa (Trabajo de Campo)</h4>
+            <p><strong>Cálculo Inverso:</strong> Tienes una pirámide de base cuadrada de lado $10$ m. Sabemos que su Apotema exterior ($Ap$) es $13$ m. Calcula usando Pitágoras cuál es la altura interior ($h$) de la pirámide. (Recuerda despejar el cateto).</p>
+        </div>
+
+        <!-- SESIÓN 4 -->
+        <hr style="border-top: 3px solid var(--azul); margin: 30px 0;">
+        <h3>Sesión 4: Cuerpos de Revolución I (El Cilindro)</h3>
+
+        <div class="card roadmap-card">
+            <h4>⏱️ Roadmap Card</h4>
+            <ul>
+                <li><strong>00'-15':</strong> Dinámica de revolución: Girar un rectángulo de cartón clavado en un palo. ¿Qué forma 3D dibuja en el aire? Un Cilindro.</li>
+                <li><strong>15'-30':</strong> El desarrollo plano más mágico: Cortar el cilindro revela un Gran Rectángulo central y dos Círculos (bases).</li>
+                <li><strong>30'-45':</strong> Desmontar la fórmula del área lateral: La base del rectángulo central es, literalmente, la valla del círculo ($2 \cdot \pi \cdot r$).</li>
+                <li><strong>45'-55':</strong> Fórmulas: $AL = 2\pi r \cdot h$ y $AT = AL + 2(\pi r^2)$.</li>
+            </ul>
+        </div>
+
+        <div class="card solved-card">
+            <h4>💡 Ejercicio Resuelto Paso a Paso (Modelado)</h4>
+            <p><strong>Misión:</strong> Diseñar un depósito de titanio (Cilindro) de $10$ m de radio y $15$ m de altura. Calcula el Área Total en m<sup>2</sup>.</p>
+            <ol>
+                <li><strong>Área de las Bases (Los dos círculos):</strong> Un círculo es $\pi \cdot r^2 = 3.14 \cdot 10^2 = 3.14 \cdot 100 = 314$. <br>Como hay techo y suelo: $2 \cdot 314 = 628$.</li>
+                <li><strong>Área Lateral (El rectángulo curvo):</strong> Su base es la longitud de la circunferencia ($2 \cdot \pi \cdot r = 2 \cdot 3.14 \cdot 10 = 62.8$). Su altura es $15$. <br>$AL = 62.8 \cdot 15 = 942$.</li>
+                <li><strong>Área Total:</strong> $628 + 942 = 1570$.</li>
+                <li><strong>Solución:</strong> Necesitamos $1.570$ m<sup>2</sup> de titanio.</li>
+            </ol>
+        </div>
+
+        <div class="card homework-card">
+            <h4>🏠 Tarea para Casa (Trabajo de Campo)</h4>
+            <p><strong>La Tubería:</strong> Una tubería de ventilación es un cilindro SIN bases (sin tapas). Su radio es $2$ m y mide $5$ m de largo. ¿Qué área de material se usa solo para el cuerpo de la tubería (Área Lateral)?</p>
+        </div>
+
+        <!-- SESIÓN 5 -->
+        <hr style="border-top: 3px solid var(--azul); margin: 30px 0;">
+        <h3>Sesión 5: Cuerpos de Revolución II (El Cono y la Esfera)</h3>
+
+        <div class="card teacher-card">
+            <h4>🎙️ Teacher Card: Aerodinámica y Escudos</h4>
+            <p>"Para romper la atmósfera usamos Conos (nacidos de girar un triángulo). Para resistir impactos desde cualquier ángulo, usamos Esferas (nacidas de girar un semicírculo). En el cono, la línea que resbala por el exterior ya no es la Apotema, se llama 'Generatriz' ($g$). Volveremos a necesitar a nuestro amigo Pitágoras para relacionar altura ($h$), radio ($r$) y generatriz ($g$)."</p>
+        </div>
+
+        <div class="card solved-card">
+            <h4>💡 Ejercicio Resuelto Paso a Paso (Modelado)</h4>
+            <p><strong>Misión (El Escudo Esférico):</strong> Una cápsula esférica de emergencia tiene un radio de $3$ m. Calcula el Área de su superficie exterior.</p>
+            <ol>
+                <li><strong>Arquímedes al rescate:</strong> El área de una esfera equivale exactamente a cuatro veces el área del círculo ecuatorial que la atraviesa por el medio.</li>
+                <li><strong>Fórmula:</strong> $A = 4 \cdot \pi \cdot r^2$.</li>
+                <li><strong>Sustituir:</strong> $A = 4 \cdot 3.14 \cdot 3^2$.</li>
+                <li><strong>Cálculo:</strong> $A = 4 \cdot 3.14 \cdot 9 = 12.56 \cdot 9 = 113.04$.</li>
+                <li><strong>Solución:</strong> El revestimiento del escudo es de $113.04$ m<sup>2</sup>.</li>
+            </ol>
+        </div>
+
+        <div class="card roadmap-card">
+            <h4>⏱️ Roadmap Card</h4>
+            <ul>
+                <li><strong>00'-15':</strong> Generación del Cono (Pitágoras entre $h, r, g$) y de la Esfera.</li>
+                <li><strong>15'-35':</strong> Desarrollo del Cono: un sector circular y un circulito. $AL = \pi \cdot r \cdot g$.</li>
+                <li><strong>35'-45':</strong> Fórmula mágica de la superficie esférica: $A = 4\pi r^2$.</li>
+                <li><strong>45'-55':</strong> Práctica intensiva diferenciando $r$, $h$ y $g$.</li>
+            </ul>
+        </div>
+
+        <div class="card homework-card">
+            <h4>🏠 Tarea para Casa (Trabajo de Campo)</h4>
+            <p><strong>El Cono de Reentrada:</strong> Un cono tiene un radio de base de $6$ m y una altura interior de $8$ m. Primero usa Pitágoras para hallar su generatriz exterior ($g$). Luego, calcula su Área Lateral.</p>
+        </div>
+
+        <!-- SESIÓN 6 -->
+        <hr style="border-top: 3px solid var(--azul); margin: 30px 0;">
+        <h3>Sesión 6: Llenando el Depósito (Capacidad y Volumen Base)</h3>
+
+        <div class="card roadmap-card">
+            <h4>⏱️ Roadmap Card</h4>
+            <ul>
+                <li><strong>00'-15':</strong> Transición vital: Del cartón exterior (Área, m<sup>2</sup>) al contenido interior (Volumen, m<sup>3</sup>). Concepto de Cubo Unidad ($1 m^3$).</li>
+                <li><strong>15'-30':</strong> El Principio de Cavalieri. Si sabes el área del suelo (Base) y lo multiplicas por la Altura ($h$), tienes el volumen de cualquier Prisma o Cilindro.</li>
+                <li><strong>30'-45':</strong> Fórmula Madre: $V = Abase \cdot h$.</li>
+                <li><strong>45'-55':</strong> Equivalencia entre Capacidad y Volumen ($1 dm^3 = 1 Litro$). Fundamental para la supervivencia espacial.</li>
+            </ul>
+        </div>
+
+        <div class="card solved-card">
+            <h4>💡 Ejercicio Resuelto Paso a Paso (Modelado)</h4>
+            <p><strong>Misión:</strong> Un tanque cilíndrico de agua tiene un radio de $2$ m y una altura de $10$ m. Calcula su Volumen y dinos cuántos Litros caben.</p>
+            <ol>
+                <li><strong>Área de la Base (Suelo):</strong> Es un círculo. $A_{base} = \pi \cdot r^2 = 3.14 \cdot 2^2 = 3.14 \cdot 4 = 12.56$ m<sup>2</sup>.</li>
+                <li><strong>Volumen (Fórmula Madre):</strong> Levantamos ese suelo hasta la altura. $V = A_{base} \cdot h$.<br>
+                $V = 12.56 \cdot 10 = 125.6$ m<sup>3</sup>.</li>
+                <li><strong>Conversión a Litros (Agua):</strong> Sabemos que $1$ m<sup>3</sup> son $1.000$ Litros.</li>
+                <li><strong>Solución:</strong> $125.6 \cdot 1000 = 125.600$ Litros de agua de reserva.</li>
+            </ol>
+        </div>
+
+        <div class="card homework-card">
+            <h4>🏠 Tarea para Casa (Trabajo de Campo)</h4>
+            <p><strong>La Piscina Cuadrada:</strong> Un tanque ortoédrico (caja) tiene una base cuadrada de $3$ m de lado y una altura de $4$ m. Calcula su Volumen en m<sup>3</sup>.</p>
+        </div>
+
+        <!-- ========================================================== -->
+        <!-- PROYECTO SdA DENTRO DE SdA: SESIONES 7 y 8                 -->
+        <!-- ========================================================== -->
+        <div style="background: linear-gradient(135deg, #1a0b2e, #3a0066); padding: 5px; border-radius: 10px; margin: 40px 0; border: 1px solid var(--voxel-text);">
+            <h2 style="color: var(--voxel-text); text-align: center; font-family: 'Courier New', monospace; margin: 10px 0;">[PROYECTO TIC]: SIMULADOR DE ENTORNO VÓXEL 3D</h2>
+            <p style="color: white; text-align: center; font-size: 0.9em; margin-bottom: 20px;">Mini-SdA de 2 sesiones | Enfoque TIC (Diseño 3D) y DUA</p>
+            
+            <div style="background: white; border-radius: 8px; padding: 20px;">
+                
+                <!-- SESIÓN 7 -->
+                <h3 style="color: var(--azul); margin-top: 0;">Sesión 7: Renderizado Orbital (GeoGebra 3D / Tinkercad)</h3>
+                
+                <div class="card roadmap-card">
+                    <h4>⏱️ Roadmap S7</h4>
+                    <ul>
+                        <li><strong>00'-10':</strong> Asignación de Roles de Tripulación: <em>Modelador 3D</em> (maneja software), <em>Ingeniero Matemático</em> (cálculos en papel), <em>Director de Simulación</em>, <em>Portavoz</em>.</li>
+                        <li><strong>10'-45':</strong> Taller de Extrusión. Los alumnos abren GeoGebra 3D. Aprenden que para crear un prisma, primero dibujan el polígono en el suelo (2D) y usan el comando "Extrusión a Prisma", introduciendo la altura. Magia pura. Diseñan la "Colonia Vóxel" combinando cilindros y prismas básicos.</li>
+                        <li><strong>45'-55':</strong> Usan la herramienta de GeoGebra de "Volumen" para verificar que sus cálculos en papel cuadran con la Inteligencia Artificial.</li>
+                    </ul>
+                </div>
+
+                <div class="card solved-card">
+                    <h4>💡 Guía Resuelta Paso a Paso (Comandos GeoGebra 3D)</h4>
+                    <p><strong>Misión:</strong> Crear un cilindro de radio $2$ y altura $5$, y medir su volumen.</p>
+                    <ol>
+                        <li><strong>La Base (Suelo gris):</strong> En la vista 3D, selecciona la herramienta <code>Circunferencia (Centro, Radio)</code>. Haz clic en el Origen $(0,0,0)$. En la ventana, pon radio <code>2</code>.</li>
+                        <li><strong>Levantar el cuerpo (Extrusión):</strong> En la barra de herramientas, haz clic en <code>Extrusión a Prisma/Cilindro</code>.</li>
+                        <li><strong>Orden 3D:</strong> Haz clic sobre el círculo plano recién creado. Aparece una ventana pidiendo la altura. Escribe <code>5</code>. ¡Aparece el cilindro flotando!</li>
+                        <li><strong>Verificar Matemáticas:</strong> En el menú Medición, elige <code>Volumen</code> y toca el cilindro. GeoGebra te dirá: Volumen = 62.83.</li>
+                    </ol>
+                </div>
+
+                <div class="card dua-card">
+                    <h4>🟣 DUA Card (Múltiples formas de representación y acción)</h4>
+                    <ul>
+                        <li><strong>Pauta 5 (Tecnologías de apoyo):</strong> La geometría en el espacio dibujada en una pizarra 2D frustra a los alumnos que carecen de visión espacial natural. GeoGebra 3D permite girar el mundo con el ratón, ver la figura por detrás, por arriba y por abajo. Transforma un obstáculo cognitivo insalvable en una experiencia manipulativa y gamificada (Minecraft-style).</li>
+                    </ul>
+                </div>
+
+                <div class="card homework-card">
+                    <h4>🏠 Tarea para Casa (Trabajo de Campo)</h4>
+                    <p><strong>Boceto Libre:</strong> Entra en la app web de GeoGebra 3D. Intenta dibujar una pirámide usando el botón "Extrusión a Pirámide". Escribe en un papel qué pasos has tenido que seguir.</p>
+                </div>
+
+                <!-- SESIÓN 8 -->
+                <h3 style="color: var(--azul); margin-top: 30px;">Sesión 8: Escape Room "Brecha en el Casco"</h3>
+                
+                <div class="card roadmap-card">
+                    <h4>⏱️ Roadmap S8</h4>
+                    <ul>
+                        <li><strong>00'-05':</strong> Briefing. "¡Alarma roja! Un micrometeorito ha rajado el fuselaje del Sector 4. Tenemos que sellar las compuertas, pero para saber cuánto oxígeno queda, debemos calcular el volumen de aire restante abriendo los candados de seguridad de las computadoras."</li>
+                        <li><strong>05'-45':</strong> <strong>Escape Room (Genially + Forms):</strong> 
+                            <br>Reto 1: Identificar el nombre de 4 desarrollos planos de la pared.
+                            <br>Reto 2: Calcular el volumen de la sala cúbica afectada.
+                            <br>Reto 3: Pitágoras de emergencia (Apotema perdida).
+                            <br>Reto 4: Restar el volumen de un cilindro interior al prisma de la sala (figura hueca).</li>
+                        <li><strong>45'-55':</strong> Compuertas selladas. Oxígeno estabilizado. Coevaluación (CE10).</li>
+                    </ul>
+                </div>
+
+                <div class="card solved-card">
+                    <h4>💡 Ejercicio Resuelto (Decodificación del Escape)</h4>
+                    <p><strong>Válvula de Escape (Reto 4 - Resta de Volúmenes):</strong> "Un almacén cúbico de $10 \times 10 \times 10$ m tiene un pilar cilíndrico sólido en el medio, de $2$ m de radio y que va del suelo al techo ($10$ m de alto). Introduce el volumen REAL de aire disponible (espacio libre)".</p>
+                    <ol>
+                        <li><strong>Volumen Total de la Sala (Cubo):</strong> $V_{cubo} = 10 \cdot 10 \cdot 10 = 1000$ m<sup>3</sup>.</li>
+                        <li><strong>Volumen del Pilar (Cilindro sólido):</strong> $A_{base} = 3.14 \cdot 2^2 = 12.56$. <br> $V_{cilindro} = 12.56 \cdot 10 = 125.6$ m<sup>3</sup>.</li>
+                        <li><strong>Espacio Libre (Resta):</strong> $1000 - 125.6 = 874.4$.</li>
+                        <li><strong>Código candado:</strong> `874.4`. ¡Panel hackeado con éxito!</li>
+                    </ol>
+                </div>
+
+                <div class="card homework-card">
+                    <h4>🏠 Tarea para Casa (Trabajo de Campo)</h4>
+                    <p><strong>Reporte de Supervivencia:</strong> Valora del 1 al 10 cómo se ha coordinado tu tripulación hoy bajo la presión del tiempo. ¿Habéis respetado los roles?</p>
+                </div>
+            </div>
+        </div>
+        <!-- ========================================================== -->
+
+        <!-- SESIÓN 9 -->
+        <hr style="border-top: 3px solid var(--azul); margin: 30px 0;">
+        <h3>Sesión 9: La Ley del Tercio (Volumen Pirámide, Cono y Esfera)</h3>
+
+        <div class="card teacher-card">
+            <h4>🎙️ Teacher Card: Eficiencia Espacial</h4>
+            <p>"Agentes, si llenáis un cono de agua y lo volcáis dentro de un cilindro que tenga su misma base y altura... ¡veréis que solo ocupa exactamente UNA TERCERA PARTE (1/3)! Por eso, la fórmula del volumen de conos y pirámides es la misma que la de cilindros y prismas, pero dividida entre TRES. Y para la Esfera usaremos la fórmula mágica del $4/3$."</p>
+        </div>
+
+        <div class="card solved-card">
+            <h4>💡 Ejercicio Resuelto Paso a Paso (Modelado)</h4>
+            <p><strong>Misión (El Núcleo Esférico):</strong> El núcleo de energía de la nave es una esfera perfecta de $5$ m de radio. Calcula su Volumen exacto.</p>
+            <ol>
+                <li><strong>Fórmula de Esfera 3D:</strong> $V = \frac{4 \cdot \pi \cdot r^3}{3}$.</li>
+                <li><strong>Cálculo del Radio al cubo ($r^3$):</strong> $5^3 = 5 \cdot 5 \cdot 5 = 125$.</li>
+                <li><strong>Multiplicación superior:</strong> $4 \cdot 3.14 \cdot 125 = 1570$.</li>
+                <li><strong>División final entre 3:</strong> $\frac{1570}{3} \approx 523.33$.</li>
+                <li><strong>Solución:</strong> El núcleo tiene una capacidad de $523.33$ m<sup>3</sup>.</li>
+            </ol>
+        </div>
+
+        <div class="card roadmap-card">
+            <h4>⏱️ Roadmap Card</h4>
+            <ul>
+                <li><strong>00'-20':</strong> Demostración de líquidos: Si tuviéramos envases transparentes, enseñaríamos que 3 conos de agua llenan 1 cilindro exacto. Fórmula $V = \frac{Abase \cdot h}{3}$.</li>
+                <li><strong>20'-40':</strong> Práctica de cálculo de volúmenes de Pirámides (con base cuadrada) y Conos.</li>
+                <li><strong>40'-50':</strong> Volumen de la Esfera ($V = \frac{4}{3}\pi r^3$). Mucho cuidado al elevar al cubo, ¡no es multiplicar por 3!</li>
+                <li><strong>50'-55':</strong> Repaso rápido de todas las fórmulas de volumen antes de la auditoría.</li>
+            </ul>
+        </div>
+
+        <div class="card homework-card">
+            <h4>🏠 Tarea para Casa (Trabajo de Campo)</h4>
+            <p><strong>Embudo Inverso:</strong> Un cono invertido recoge agua en la estación. Su radio es de $3$ m y su altura es de $6$ m. Aplica la fórmula del tercio y halla su Volumen.</p>
+        </div>
+
+        <!-- SESIÓN 10 -->
+        <hr style="border-top: 3px solid var(--azul); margin: 30px 0;">
+        <h3>Sesión 10: Auditoría Orbital (Examen Final)</h3>
+
+        <div class="card roadmap-card">
+            <h4>⏱️ Roadmap Card</h4>
+            <ul>
+                <li><strong>00'-10':</strong> Disposición del aula. Verificación de calculadoras en modo DEG. Entrega de los "Planos de Acreditación".</li>
+                <li><strong>10'-50':</strong> Desarrollo de la "Auditoría Orbital" (Prueba Escrita Individual, Anexo).</li>
+                <li><strong>50'-55':</strong> Entrega de la prueba y cumplimentación de la Diana de Autoevaluación del Ingeniero.</li>
+            </ul>
+        </div>
+
+        <div class="card solved-card">
+            <h4>💡 Caso de Estudio: Criterios de Corrección (Para Tribunal)</h4>
+            <p><strong>Ejemplo de respuesta excelente (4 Puntos CE1/CE8):</strong><br>
+            Ante un problema de cálculo de áreas, un alumno básico aplica la fórmula con los números que ve de golpe. Un alumno excelente dibuja primero el <em>Desarrollo Plano</em> a mano alzada, escribe $A_1$, $A_2$, $A_3$ dentro de cada figura plana, suma todo con orden algebraico y termina respondiendo con una frase completa usando las unidades cuadradas ($cm^2, m^2$).
+            </p>
+        </div>
+
+        <div class="card homework-card">
+            <h4>🏠 Tarea para Casa (Trabajo de Campo)</h4>
+            <p><strong>Fin del Turno Espacial:</strong> El Hábitat Vóxel ha superado las pruebas de presurización. Descansa, nos vemos en la próxima galaxia matemática.</p>
+        </div>
+
+    </section>
+
+    <!-- SECCIÓN DE CALIFICACIÓN -->
+    <section id="evaluacion">
+        <h2>Matriz de Calificación de Vóxel</h2>
+        
+        <div class="grid-2">
+            <div>
+                <h3>Ponderaciones del Expediente (LOMLOE)</h3>
+                <table>
+                    <tr><th>Instrumento</th><th>Peso (%)</th><th>CE Evaluadas</th></tr>
+                    <tr><td>Auditoría Orbital (Examen Final S10)</td><td>40%</td><td>CE 1, CE 2, CE 7, CE 8</td></tr>
+                    <tr><td>Proyecto TIC "Laboratorio 3D / Escape"</td><td>25%</td><td>CE 1, CE 7, CE 8, CE 10</td></tr>
+                    <tr><td>Dossier de Modelado (Trabajo Diario)</td><td>25%</td><td>CE 1, CE 7</td></tr>
+                    <tr><td>Diana de Evaluación (Actitud/DUA)</td><td>10%</td><td>CE 9, CE 10</td></tr>
+                </table>
+            </div>
+            <div>
+                <h3>Diana de Autoevaluación del Ingeniero</h3>
+                <ul style="list-style-type: none; padding: 0;">
+                    <li>🎯 1. Reconozco y nombro todos los poliedros y sus elementos. (1-4)</li>
+                    <li>🎯 2. Visualizo el desarrollo plano 2D de una figura 3D. (1-4)</li>
+                    <li>🎯 3. Calculo áreas laterales y totales sin dejarme huecos. (1-4)</li>
+                    <li>🎯 4. Aplico la regla del tercio en volúmenes de pirámide/cono. (1-4)</li>
+                    <li>🎯 5. Diferencio el concepto de Área ($m^2$) frente a Volumen ($m^3$). (1-4)</li>
+                </ul>
+            </div>
+        </div>
+
+        <h3>Rúbrica Específica: Percepción Espacial 3D</h3>
+        <table>
+            <tr>
+                <th>Criterio</th>
+                <th>Avanzado (4)</th>
+                <th>Intermedio (3)</th>
+                <th>Básico (2)</th>
+                <th>En desarrollo (1)</th>
+            </tr>
+            <tr>
+                <td><strong>Abstracción Espacial (CE7)</strong></td>
+                <td>Dibuja desarrollos planos correctos e identifica las aristas que se pegan. Discierne altura ($h$) vs apotema/generatriz.</td>
+                <td>Identifica las fórmulas pero falla ocasionalmente al dibujar el desarrollo plano completo (olvida una tapa).</td>
+                <td>Usa bien la base por altura en prismas, pero no comprende visualmente qué es la superficie de un cono o cilindro.</td>
+                <td>Incapacidad para asociar un objeto 3D con su dibujo plano. Confunde perímetro con área, y área con volumen.</td>
+            </tr>
+            <tr>
+                <td><strong>Modelización de Medidas (CE1, CE2)</strong></td>
+                <td>Domina todas las ecuaciones. Aplica Pitágoras dentro del entorno 3D antes de calcular volumen. Convierte a Litros.</td>
+                <td>Aplica fórmulas de área y volumen bien, pero si falta un dato (como la generatriz) no sabe aplicar Pitágoras para hallarlo.</td>
+                <td>Calcula volúmenes de prismas simples, pero falla al aplicar el tercio ($/3$) en pirámides o conos, o el $r^3$ en esferas.</td>
+                <td>Multiplica los números del enunciado al azar sin relación geométrica alguna.</td>
+            </tr>
+            <tr>
+                <td><strong>Uso de TIC y Equipo (CE7, CE10)</strong></td>
+                <td>Domina comandos de extrusión 3D en GeoGebra. Valida visualmente sus cálculos. Mueve a su equipo en el Escape Room.</td>
+                <td>Logra realizar las figuras en GeoGebra con apoyo de la pizarra. Colabora activamente descifrando áreas en grupo.</td>
+                <td>Sigue a la mayoría. Se pierde en la interfaz 3D y su aportación a la resolución del escape room es pasiva.</td>
+                <td>Actitud disruptiva o delegación total del trabajo en sus compañeros de equipo.</td>
+            </tr>
+        </table>
+    </section>
+
+    <!-- SALA DE SIMULACIÓN -->
+    <section id="simulacion">
+        <h2>Simulador de Computación Métrica (Terminal Vóxel)</h2>
+        <p>Valida tus planos estructurales con estos 20 simulacros. Haz clic en "Ejecutar Render" para revisar la respuesta de la IA.</p>
+
+        <!-- NIVEL CADETE -->
+        <div class="sim-level">
+            <h3>🛡️ Nivel Mecánico - Elementos y Desarrollos Básicos</h3>
+            
+            <div class="ejercicio">
+                <p><strong>MEC-01. Ley de Euler:</strong> Una pirámide pentagonal (base de 5 lados) tiene 6 Caras y 6 Vértices. ¿Cuántas Aristas ($A$) tiene?</p>
+                <button class="btn-blueprint" onclick="toggleSolution('sol-mec01')">>> Ejecutar Render</button>
+                <div id="sol-mec01" class="terminal-solution">
+                    > Fórmula: $C + V = A + 2$<br>
+                    > $6 + 6 = A + 2 \rightarrow 12 = A + 2$<br>
+                    > $A = 12 - 2 = 10$<br>
+                    > Veredicto: Tiene 10 aristas (5 en la base y 5 subiendo a la punta).
+                </div>
+            </div>
+
+            <div class="ejercicio">
+                <p><strong>MEC-02. Reconocimiento:</strong> ¿Qué cuerpo geométrico de revolución se obtiene al girar un rectángulo sobre uno de sus lados?</p>
+                <button class="btn-blueprint" onclick="toggleSolution('sol-mec02')">>> Ejecutar Render</button>
+                <div id="sol-mec02" class="terminal-solution">
+                    > La línea vertical paralela que gira formará una pared curva. Las bases serán círculos.<br>
+                    > Veredicto: Se forma un Cilindro.
+                </div>
+            </div>
+
+            <div class="ejercicio">
+                <p><strong>MEC-03. Área del Cubo:</strong> Un cubo mágico tiene una arista de $5$ cm. ¿Cuál es su Área Total?</p>
+                <button class="btn-blueprint" onclick="toggleSolution('sol-mec03')">>> Ejecutar Render</button>
+                <div id="sol-mec03" class="terminal-solution">
+                    > El cubo tiene 6 caras cuadradas iguales.<br>
+                    > Área de UNA cara: $5 \cdot 5 = 25$ cm<sup>2</sup>.<br>
+                    > Área Total: $6 \cdot 25 = 150$ cm<sup>2</sup>.
+                </div>
+            </div>
+
+            <div class="ejercicio">
+                <p><strong>MEC-04. Volumen Base:</strong> Calcula el volumen de un cajón (ortoedro) que mide $4$ m de largo, $3$ m de ancho y $2$ m de altura.</p>
+                <button class="btn-blueprint" onclick="toggleSolution('sol-mec04')">>> Ejecutar Render</button>
+                <div id="sol-mec04" class="terminal-solution">
+                    > Volumen de prisma: Multiplicar sus 3 dimensiones ($A_{base} \cdot h$).<br>
+                    > $V = 4 \cdot 3 \cdot 2 = 24$<br>
+                    > Veredicto: $24$ m<sup>3</sup>.
+                </div>
+            </div>
+
+            <div class="ejercicio">
+                <p><strong>MEC-05. Capacidad Vital:</strong> El cajón del ejercicio anterior (Volumen = $24$ m<sup>3</sup>) se llena de agua. Sabiendo que $1$ m<sup>3</sup> son $1000$ Litros, ¿cuántos litros caben?</p>
+                <button class="btn-blueprint" onclick="toggleSolution('sol-mec05')">>> Ejecutar Render</button>
+                <div id="sol-mec05" class="terminal-solution">
+                    > Conversión directa.<br>
+                    > $24 \cdot 1000 = 24.000$<br>
+                    > Veredicto: Caben $24.000$ Litros.
+                </div>
+            </div>
+
+            <div class="ejercicio">
+                <p><strong>MEC-06. Área Lateral Cilindro:</strong> Un cilindro de cartón (sin bases, como el rollo de cocina) tiene radio $3$ cm y altura $10$ cm. Calcula el cartón usado.</p>
+                <button class="btn-blueprint" onclick="toggleSolution('sol-mec06')">>> Ejecutar Render</button>
+                <div id="sol-mec06" class="terminal-solution">
+                    > Área Lateral = Perímetro del círculo $\cdot$ altura = $(2 \cdot \pi \cdot r) \cdot h$.<br>
+                    > $AL = (2 \cdot 3.14 \cdot 3) \cdot 10 = 18.84 \cdot 10 = 188.4$<br>
+                    > Veredicto: $188.4$ cm<sup>2</sup>.
+                </div>
+            </div>
+
+            <div class="ejercicio">
+                <p><strong>MEC-07. Volumen Pirámide (Fácil):</strong> La base de una pirámide es un cuadrado de lado $4$ m. Su altura interior es $6$ m. ¿Volumen?</p>
+                <button class="btn-blueprint" onclick="toggleSolution('sol-mec07')">>> Ejecutar Render</button>
+                <div id="sol-mec07" class="terminal-solution">
+                    > Área de la base: $4 \cdot 4 = 16$ m<sup>2</sup>.<br>
+                    > Volumen: $\frac{A_{base} \cdot h}{3} = \frac{16 \cdot 6}{3} = \frac{96}{3} = 32$<br>
+                    > Veredicto: $32$ m<sup>3</sup>.
+                </div>
+            </div>
+        </div>
+
+        <!-- NIVEL OFICIAL -->
+        <div class="sim-level">
+            <h3 style="background-color: var(--naranja);">⚓ Nivel Analista - Fórmulas 3D Completas y Generatriz</h3>
+            
+            <div class="ejercicio">
+                <p><strong>ANA-08. Área Prisma Triangular:</strong> Un prisma recto tiene por base un triángulo equilátero de lado $6$ m y altura del triángulo de $5.2$ m. La altura del prisma es de $10$ m. Calcula el Área Total.</p>
+                <button class="btn-blueprint" onclick="toggleSolution('sol-ana08')">>> Ejecutar Render</button>
+                <div id="sol-ana08" class="terminal-solution">
+                    > Área Bases (2 triángulos): $2 \cdot (\frac{6 \cdot 5.2}{2}) = 31.2$ m<sup>2</sup>.<br>
+                    > Área Lateral (3 rectángulos): $3 \cdot (6 \cdot 10) = 3 \cdot 60 = 180$ m<sup>2</sup>.<br>
+                    > Total: $31.2 + 180 = 211.2$ m<sup>2</sup>.
+                </div>
+            </div>
+
+            <div class="ejercicio">
+                <p><strong>ANA-09. Área Total de Cilindro:</strong> Un bidón cilíndrico metálico (CON tapas) tiene radio $5$ m y altura $8$ m. Área total.</p>
+                <button class="btn-blueprint" onclick="toggleSolution('sol-ana09')">>> Ejecutar Render</button>
+                <div id="sol-ana09" class="terminal-solution">
+                    > Área de las 2 Bases: $2 \cdot (\pi \cdot 5^2) = 2 \cdot (3.14 \cdot 25) = 2 \cdot 78.5 = 157$ m<sup>2</sup>.<br>
+                    > Área Lateral: $2 \cdot \pi \cdot r \cdot h = 2 \cdot 3.14 \cdot 5 \cdot 8 = 251.2$ m<sup>2</sup>.<br>
+                    > Total: $157 + 251.2 = 408.2$ m<sup>2</sup>.
+                </div>
+            </div>
+
+            <div class="ejercicio">
+                <p><strong>ANA-10. Generatriz Oculta (Cono):</strong> Un cucurucho cónico tiene un radio de $3$ cm y una altura ($h$) de $4$ cm. Usa Pitágoras para hallar su generatriz ($g$) exterior.</p>
+                <button class="btn-blueprint" onclick="toggleSolution('sol-ana10')">>> Ejecutar Render</button>
+                <div id="sol-ana10" class="terminal-solution">
+                    > El radio ($r$) y la altura ($h$) son los catetos. La generatriz ($g$) es la hipotenusa.<br>
+                    > $g^2 = r^2 + h^2 \rightarrow g^2 = 3^2 + 4^2 \rightarrow g^2 = 9 + 16 = 25$.<br>
+                    > $g = \sqrt{25} = 5$ cm.
+                </div>
+            </div>
+
+            <div class="ejercicio">
+                <p><strong>ANA-11. Área Lateral Cono:</strong> Con la generatriz descubierta en el ejercicio anterior ($g=5$), calcula el Área Lateral de ese cucurucho de helado (que no lleva tapa arriba).</p>
+                <button class="btn-blueprint" onclick="toggleSolution('sol-ana11')">>> Ejecutar Render</button>
+                <div id="sol-ana11" class="terminal-solution">
+                    > Fórmula Área Lateral Cono: $\pi \cdot r \cdot g$.<br>
+                    > $AL = 3.14 \cdot 3 \cdot 5 = 3.14 \cdot 15 = 47.1$ cm<sup>2</sup> de galleta.
+                </div>
+            </div>
+
+            <div class="ejercicio">
+                <p><strong>ANA-12. El Prisma Hexagonal (Volumen):</strong> Un módulo tiene base hexagonal regular de Lado=$4$ m y Apotema=$3.46$ m. La altura del módulo es de $10$ m. Calcula el volumen de aire interior.</p>
+                <button class="btn-blueprint" onclick="toggleSolution('sol-ana12')">>> Ejecutar Render</button>
+                <div id="sol-ana12" class="terminal-solution">
+                    > Área Base (Hexágono): Perímetro ($6 \cdot 4 = 24$).<br>
+                    > $A_{base} = \frac{24 \cdot 3.46}{2} = 41.52$ m<sup>2</sup>.<br>
+                    > Volumen: $A_{base} \cdot h = 41.52 \cdot 10 = 415.2$ m<sup>3</sup>.
+                </div>
+            </div>
+
+            <div class="ejercicio">
+                <p><strong>ANA-13. Volumen del Cono:</strong> Un embudo cónico tiene diámetro $12$ cm (¡ojo, diámetro!) y una altura de $15$ cm. ¿Volumen?</p>
+                <button class="btn-blueprint" onclick="toggleSolution('sol-ana13')">>> Ejecutar Render</button>
+                <div id="sol-ana13" class="terminal-solution">
+                    > Si el diámetro es $12$, el radio es $6$ cm.<br>
+                    > Área Base (Círculo): $3.14 \cdot 6^2 = 3.14 \cdot 36 = 113.04$ cm<sup>2</sup>.<br>
+                    > Volumen (Ley del tercio): $V = \frac{113.04 \cdot 15}{3} = \frac{1695.6}{3} = 565.2$ cm<sup>3</sup>.
+                </div>
+            </div>
+
+            <div class="ejercicio">
+                <p><strong>ANA-14. Área de la Esfera:</strong> Un globo meteorológico esférico tiene un radio de $5$ m. ¿Qué superficie ($m^2$) de lona lo recubre?</p>
+                <button class="btn-blueprint" onclick="toggleSolution('sol-ana14')">>> Ejecutar Render</button>
+                <div id="sol-ana14" class="terminal-solution">
+                    > Fórmula Esfera: $A = 4 \cdot \pi \cdot r^2$.<br>
+                    > $A = 4 \cdot 3.14 \cdot 5^2 = 4 \cdot 3.14 \cdot 25 = 12.56 \cdot 25 = 314$ m<sup>2</sup>.
+                </div>
+            </div>
+        </div>
+
+        <!-- NIVEL COMANDANTE -->
+        <div class="sim-level">
+            <h3 style="background-color: var(--gris-oscuro);">🚀 Nivel Ingeniero Jefe - Cuerpos Compuestos e Inscritos</h3>
+            
+            <div class="ejercicio">
+                <p><strong>ING-15. Volumen de la Esfera (Cuidado con los tercios):</strong> Una reserva de gas es esférica con radio $6$ m. ¿Volumen?</p>
+                <button class="btn-blueprint" onclick="toggleSolution('sol-ing15')">>> Ejecutar Render</button>
+                <div id="sol-ing15" class="terminal-solution">
+                    > Fórmula Esfera 3D: $V = \frac{4 \cdot \pi \cdot r^3}{3}$.<br>
+                    > Cubo del radio: $6^3 = 6 \cdot 6 \cdot 6 = 216$.<br>
+                    > $V = \frac{4 \cdot 3.14 \cdot 216}{3} = \frac{2712.96}{3} = 904.32$ m<sup>3</sup> de gas.
+                </div>
+            </div>
+
+            <div class="ejercicio">
+                <p><strong>ING-16. El Silo Mixto (Volumen Aditivo):</strong> Un cohete está formado por un cilindro central (radio $2$ m, altura $10$ m) rematado por un cono arriba (mismo radio, altura cono $3$ m). Calcula el Volumen total de la nave.</p>
+                <button class="btn-blueprint" onclick="toggleSolution('sol-ing16')">>> Ejecutar Render</button>
+                <div id="sol-ing16" class="terminal-solution">
+                    > Volumen Cilindro: $A_{base} \cdot h = (3.14 \cdot 2^2) \cdot 10 = 12.56 \cdot 10 = 125.6$ m<sup>3</sup>.<br>
+                    > Volumen Cono: $\frac{(3.14 \cdot 2^2) \cdot 3}{3} = 12.56$ m<sup>3</sup> (se cancela el 3 con el /3).<br>
+                    > Volumen Total: $125.6 + 12.56 = 138.16$ m<sup>3</sup>.
+                </div>
+            </div>
+
+            <div class="ejercicio">
+                <p><strong>ING-17. Apotema Oculta (Pirámide):</strong> Una pirámide Cuadrangular tiene $10$ m de lado de base. Sabemos que su Área Lateral (las 4 paredes) suma en total $260$ m<sup>2</sup>. ¿Cuánto mide su Apotema exterior ($Ap$)?</p>
+                <button class="btn-blueprint" onclick="toggleSolution('sol-ing17')">>> Ejecutar Render</button>
+                <div id="sol-ing17" class="terminal-solution">
+                    > Ingeniería inversa. Si las 4 paredes miden $260$, una pared triangular mide $260 / 4 = 65$ m<sup>2</sup>.<br>
+                    > Fórmula del triángulo: $A = \frac{base \cdot Ap}{2} \rightarrow 65 = \frac{10 \cdot Ap}{2}$.<br>
+                    > $65 = 5 \cdot Ap \rightarrow Ap = \frac{65}{5} = 13$ m.<br>
+                    > La apotema mide $13$ m.
+                </div>
+            </div>
+
+            <div class="ejercicio">
+                <p><strong>ING-18. Área del Silo (Resta Lógica):</strong> Calcula el Área de chapa exterior de la nave del ejercicio 16 (Cilindro rematado en cono). Cuidado, hay zonas que no llevan chapa porque son el interior hueco.</p>
+                <button class="btn-blueprint" onclick="toggleSolution('sol-ing18')">>> Ejecutar Render</button>
+                <div id="sol-ing18" class="terminal-solution">
+                    > Chapa visible: 1 Suelo circular + Área lateral del cilindro + Área lateral del cono. (El techo del cilindro / suelo del cono está "dentro", no lleva chapa).<br>
+                    > Suelo: $3.14 \cdot 2^2 = 12.56$ m<sup>2</sup>.<br>
+                    > Lateral Cilindro: $2 \cdot 3.14 \cdot 2 \cdot 10 = 125.6$ m<sup>2</sup>.<br>
+                    > Lateral Cono: Necesitamos 'g'. $g^2 = 2^2 + 3^2 = 4 + 9 = 13 \rightarrow g = \sqrt{13} \approx 3.6$ m. <br> $AL_{cono} = 3.14 \cdot 2 \cdot 3.6 = 22.6$ m<sup>2</sup>.<br>
+                    > Área Total de Chapa: $12.56 + 125.6 + 22.6 = 160.76$ m<sup>2</sup>.
+                </div>
+            </div>
+
+            <div class="ejercicio">
+                <p><strong>ING-19. El Cubo Inscrito (Esfera vs Cubo):</strong> Un regalo perfecto: una esfera perfecta de madera está inscrita (encajada) exactamente dentro de una caja cúbica de $10$ cm de arista. ¿Qué espacio libre (Volumen de aire) queda dentro de la caja?</p>
+                <button class="btn-blueprint" onclick="toggleSolution('sol-ing19')">>> Ejecutar Render</button>
+                <div id="sol-ing19" class="terminal-solution">
+                    > Si la esfera encaja perfecta, su diámetro es igual al ancho de la caja ($10$ cm). Luego, el radio de la esfera es $5$ cm.<br>
+                    > Volumen Caja (Cubo): $10 \cdot 10 \cdot 10 = 1000$ cm<sup>3</sup>.<br>
+                    > Volumen Esfera: $\frac{4 \cdot 3.14 \cdot 5^3}{3} = \frac{1570}{3} \approx 523.33$ cm<sup>3</sup>.<br>
+                    > Aire Libre (Resta): $1000 - 523.33 = 476.67$ cm<sup>3</sup> de aire alrededor de la bola.
+                </div>
+            </div>
+
+            <div class="ejercicio">
+                <p><strong>ING-20. Reto del Arquitecto DUA:</strong> (Metacognición) Un cubo y una esfera tienen exactamente el mismo volumen (caben los mismos litros de agua). ¿Qué figura crees que ha necesitado menos metros cuadrados de material para fabricarse (menor Área Total)?</p>
+                <button class="btn-blueprint" onclick="toggleSolution('sol-ing20')">>> Ejecutar Render</button>
+                <div id="sol-ing20" class="terminal-solution">
+                    > Solución Matemática Universal:<br>
+                    > La Esfera es el cuerpo geométrico más eficiente del universo tridimensional. Para albergar un volumen 'X', la forma esférica es la que encierra ese espacio utilizando la MENOR cantidad de superficie exterior posible.<br>
+                    > Por eso las gotas de agua o los planetas son esferas, el universo minimiza la tensión superficial.
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ANEXO: EXAMEN FINAL (LISTO PARA IMPRESIÓN) -->
+    <section id="examen" style="border: 2px solid #000; padding: 40px; background-color: #fff;">
+        <h2 style="text-align: center; color: black; border-bottom: 2px solid #000; padding-bottom: 10px; font-family: 'Courier New', Courier, monospace;">AUDITORÍA ORBITAL (CUERPOS GEOMÉTRICOS)</h2>
+        <div style="display: flex; justify-content: space-between; margin-bottom: 30px; font-weight: bold; font-family: sans-serif;">
+            <span>Nombre del Ingeniero/a: _____________________________________</span>
+            <span>Fecha: ___/___/20__</span>
+            <span>Unidad: 2º ESO ___</span>
+        </div>
+
+        <p style="font-family: sans-serif; color: #555;"><em>INSTRUCCIONES DEL ASTILLERO ESPACIAL: Toda fórmula (Área, Volumen, Pitágoras) debe escribirse antes de sustituir los números. Diferencia claramente qué es m<sup>2</sup> y qué es m<sup>3</sup>.</em></p>
+
+        <div style="margin-top: 30px;">
+            <p><strong>1. (2 Ptos) Poliedros y Desarrollos Planos (Prismas).</strong></p>
+            <p style="margin-left: 20px;">a) Un prisma octogonal tiene 2 bases octogonales y 8 caras laterales. Verifica si cumple la fórmula de Euler ($C+V=A+2$).</p>
+            <br><br>
+            <p style="margin-left: 20px;">b) Calcula el <strong>Área Total</strong> ($m^2$) de un módulo cúbico perfecto (un hexaedro) cuya arista mide $6$ metros.</p>
+            <br><br><br>
+        </div>
+
+        <div style="margin-top: 30px;">
+            <p><strong>2. (2 Ptos) Elementos de Transición (Pirámides y Apotema).</strong></p>
+            <p style="margin-left: 20px;">La cúpula del módulo central es una pirámide de base cuadrada de lado $12$ m. Su altura interior es de $8$ m.</p>
+            <p style="margin-left: 40px;">a) Usa el teorema de Pitágoras para hallar su Apotema exterior ($Ap$).</p>
+            <br><br><br>
+            <p style="margin-left: 40px;">b) Usando esa $Ap$, calcula el <strong>Área Lateral</strong> (la tela de las 4 caras triangulares de la tienda).</p>
+            <br><br><br>
+        </div>
+
+        <div style="margin-top: 30px;">
+            <p><strong>3. (2 Ptos) Revolución (El Cilindro).</strong></p>
+            <p style="margin-left: 20px;">Un silo de almacenamiento cilíndrico metálico tiene $4$ m de radio y $15$ m de altura. Quieren fabricarlo en el taller.</p>
+            <p style="margin-left: 40px;">a) Calcula cuánta chapa ($m^2$) necesitan para fabricarlo (Área Total, incluyendo base y techo).</p>
+            <br><br><br>
+            <p style="margin-left: 40px;">b) Calcula cuántos $m^3$ de oxígeno (Volumen) puede albergar en su interior una vez construido.</p>
+            <br><br><br>
+        </div>
+
+        <div style="margin-top: 30px;">
+            <p><strong>4. (2 Ptos) Aerodinámica (Cono y Esfera).</strong></p>
+            <p style="margin-left: 20px;">a) Calcula el <strong>Volumen</strong> de una cápsula cónica de reentrada con radio $5$ m y altura $12$ m. (Recuerda la regla del tercio).</p>
+            <br><br><br>
+            <p style="margin-left: 20px;">b) Calcula el <strong>Área</strong> (superficie exterior) de un satélite totalmente Esférico cuyo radio es de $10$ m.</p>
+            <br><br><br>
+        </div>
+
+        <div style="margin-top: 30px;">
+            <p><strong>5. (2 Ptos) Nivel Experto: El Cuerpo Compuesto.</strong></p>
+            <p>Un silo de emergencia de la base está formado por un <strong>Prisma de base cuadrada</strong> (lado $4$ m, altura $5$ m), y encima del prisma hay encajada una <strong>Pirámide</strong> que hace de tejado (misma base cuadrada, altura de la pirámide $3$ m).</p>
+            <p style="margin-left: 20px;">Calcula el <strong>Volumen Total</strong> de la nave sumando el volumen del bloque prismático inferior y el volumen de la pirámide superior.</p>
+            <br><br><br><br><br><br>
+        </div>
+        
+        <div style="text-align: center; margin-top: 40px; border-top: 1px dashed #ccc; padding-top: 10px;">
+            <small>Firma del Visado de Astilleros Orbitales: _____________________ | Supervivencia de Módulo: _____ / 10</small>
+        </div>
+    </section>
+
+    <script>
+        // Función para mostrar/ocultar las soluciones del Terminal Vóxel
+        function toggleSolution(id) {
+            const el = document.getElementById(id);
+            if (el.style.display === "none" || el.style.display === "") {
+                el.style.display = "block";
+                // Efecto "Flash de neón" holográfico
+                el.style.animation = "voxelScan 0.4s ease-out";
+            } else {
+                el.style.display = "none";
+            }
+        }
+    </script>
+    <style>
+        @keyframes voxelScan {
+            0% { opacity: 0; text-shadow: 0 0 20px #00ffff; transform: scale(0.98); }
+            100% { opacity: 1; text-shadow: none; transform: scale(1); }
+        }
+    </style>
+</body>
+</html>

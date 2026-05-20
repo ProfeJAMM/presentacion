@@ -1,0 +1,917 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SdA Matemáticas 2º ESO - Operación Artemis (Región de Murcia)</title>
+    
+    <!-- Configuración MathJax para LaTeX -->
+    <script src="https://polyfill.io/v3/polyfill.min.js?features=es6"></script>
+    <script id="MathJax-script" async src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
+    <script>
+        window.MathJax = {
+            tex: {
+                inlineMath: [['$', '$'], ['\\(', '\\)']],
+                displayMath: [['$$', '$$'], ['\\[', '\\]']]
+            }
+        };
+    </script>
+
+    <style>
+        :root {
+            --azul: #1a5276;
+            --azul-claro: #ebf5fb;
+            --naranja: #d35400;
+            --naranja-claro: #fdf2e9;
+            --verde: #27ae60;
+            --verde-claro: #eaeded; 
+            --morado: #8e44ad;
+            --morado-claro: #f4ecf7;
+            --gris-oscuro: #2c3e50;
+            --lunar-bg: #0b0c10; /* Tono terminal espacial */
+            --lunar-text: #66fcf1; /* Texto cian HUD espacial */
+        }
+
+        body {
+            font-family: 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+            line-height: 1.6;
+            color: #333;
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 20px;
+            background-color: #f4f6f7;
+        }
+
+        h1, h2, h3 { color: var(--azul); }
+        
+        .header-main {
+            text-align: center;
+            padding: 40px 20px;
+            background: linear-gradient(135deg, #1f2833, #0b0c10);
+            color: white;
+            border-radius: 10px;
+            margin-bottom: 30px;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.4);
+            border-bottom: 5px solid var(--lunar-text);
+        }
+        .header-main h1 { color: var(--lunar-text); margin: 0; font-size: 2.5em; text-transform: uppercase; letter-spacing: 3px;}
+        .header-main p { font-size: 1.2em; opacity: 0.9; color: #c5c6c7; }
+
+        section {
+            background: white;
+            padding: 30px;
+            border-radius: 10px;
+            margin-bottom: 30px;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.05);
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin: 20px 0;
+            font-size: 0.95em;
+        }
+        th, td { border: 1px solid #ddd; padding: 12px; text-align: left; }
+        th { background-color: var(--azul); color: white; }
+        tr:nth-child(even) { background-color: #f9f9f9; }
+
+        /* Estilos de las Tarjetas (Cards) */
+        .card {
+            padding: 20px;
+            margin-bottom: 20px;
+            border-radius: 8px;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.05);
+            page-break-inside: avoid;
+        }
+        
+        .teacher-card { border-left: 6px solid var(--naranja); background-color: var(--naranja-claro); }
+        .teacher-card h4 { color: var(--naranja); margin-top: 0; display: flex; align-items: center; }
+        
+        .roadmap-card { border-left: 6px solid var(--azul); background-color: var(--azul-claro); }
+        .roadmap-card h4 { color: var(--azul); margin-top: 0; }
+        
+        .practice-card { border-left: 6px solid var(--verde); background-color: #eafaf1; }
+        .practice-card h4 { color: var(--verde); margin-top: 0; }
+        
+        .dua-card { border-left: 6px solid var(--morado); background-color: var(--morado-claro); }
+        .dua-card h4 { color: var(--morado); margin-top: 0; }
+
+        .solved-card { border-left: 6px solid #2980b9; background-color: #eaf2f8; }
+        .solved-card h4 { color: #2980b9; margin-top: 0; display: flex; align-items: center; }
+
+        .homework-card { border-left: 6px solid var(--gris-oscuro); background-color: #f2f3f4; }
+        .homework-card h4 { color: var(--gris-oscuro); margin-top: 0; }
+
+        /* Sala de Simulación */
+        .sim-level {
+            border: 2px solid var(--azul);
+            border-radius: 8px;
+            padding: 20px;
+            margin-bottom: 30px;
+        }
+        .sim-level h3 {
+            margin-top: 0;
+            background: var(--azul);
+            color: white;
+            display: inline-block;
+            padding: 5px 15px;
+            border-radius: 4px;
+        }
+        
+        .ejercicio { margin-bottom: 20px; border-bottom: 1px dashed #ccc; padding-bottom: 15px; }
+        .ejercicio:last-child { border-bottom: none; }
+
+        /* Estilo Blueprint/Terminal para Soluciones */
+        .btn-blueprint {
+            background-color: #1f2833;
+            color: var(--lunar-text);
+            border: 1px solid var(--lunar-text);
+            padding: 8px 15px;
+            border-radius: 4px;
+            cursor: pointer;
+            font-family: 'Courier New', Courier, monospace;
+            font-weight: bold;
+            transition: all 0.3s;
+            margin-top: 10px;
+        }
+        .btn-blueprint:hover {
+            background-color: var(--lunar-bg);
+            box-shadow: 0 0 12px rgba(102, 252, 241, 0.6);
+        }
+        
+        .terminal-solution {
+            background-color: var(--lunar-bg);
+            color: var(--lunar-text);
+            font-family: 'Courier New', Courier, monospace;
+            padding: 20px;
+            border-radius: 5px;
+            margin-top: 15px;
+            display: none;
+            border: 1px solid #45a29e;
+            box-shadow: inset 0 0 15px rgba(0,0,0,0.8);
+        }
+
+        /* Utilidades */
+        .grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; }
+        .tag { display: inline-block; padding: 4px 10px; border-radius: 12px; font-size: 0.85em; font-weight: bold; margin-right: 5px; margin-bottom: 5px;}
+        .tag-stem { background-color: #3498db; color: white; }
+        .tag-cd { background-color: #e67e22; color: white; }
+        .tag-cpsaa { background-color: #9b59b6; color: white; }
+        .tag-ccl { background-color: #f1c40f; color: black; }
+
+        @media print {
+            body { background: white; padding: 0; }
+            section { box-shadow: none; border: 1px solid #ddd; margin-bottom: 20px; page-break-inside: avoid;}
+            .btn-blueprint { display: none; }
+            .terminal-solution { display: block !important; background: white; color: black; border: 1px solid #ccc; }
+        }
+    </style>
+</head>
+<body>
+
+    <div class="header-main">
+        <h1>SdA: Operación Artemis</h1>
+        <p>Logística, Suministros y Finanzas de la Base Lunar | 2º ESO</p>
+        <p><em>Región de Murcia (LOMLOE) - Bloque: Proporcionalidad Numérica</em></p>
+    </div>
+
+    <!-- SECCIÓN 01: MARCO CURRICULAR Y TÉCNICO -->
+    <section id="seccion-01">
+        <h2>Sección 01: Arquitectura Curricular (LOMLOE)</h2>
+        <p><strong>Contextualización Narrativa:</strong> Los alumnos asumen el rol de Ingenieros Logísticos para el establecimiento de la <em>Base Lunar Artemis</em>. Administrar recursos en el espacio es una cuestión de vida o muerte basada en el equilibrio exacto. Deberán calcular raciones de oxígeno (proporcionalidad directa), gestionar cuadrillas de drones de construcción contra reloj (proporcionalidad inversa) y administrar el presupuesto de la agencia espacial evaluando impuestos espaciales y descuentos de proveedores (porcentajes y educación financiera).</p>
+        
+        <h3>Elementos Curriculares Estructurales (Murcia - 2º ESO)</h3>
+        <table>
+            <thead>
+                <tr>
+                    <th>Competencias Específicas (CE)</th>
+                    <th>Criterios de Evaluación</th>
+                    <th>Saberes Básicos (A. Sentido Numérico)</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr>
+                    <td><strong>CE 1. Resolución:</strong> Interpretar problemas organizando los datos.</td>
+                    <td>1.1. Interpretar problemas matemáticos.<br>1.2. Aplicar algoritmos (regla de 3, porcentajes).</td>
+                    <td><strong>Razonamiento proporcional:</strong> Razones y proporciones. Resolución de problemas.</td>
+                </tr>
+                <tr>
+                    <td><strong>CE 2. Análisis Crítico:</strong> Comprobar la validez de soluciones en el contexto.</td>
+                    <td>2.1. Comprobar la corrección matemática.<br>2.2. Comprobar validez contextual (evaluar ofertas).</td>
+                    <td><strong>Educación financiera:</strong> Consumo responsable, relaciones calidad-precio y valor-precio.</td>
+                </tr>
+                <tr>
+                    <td><strong>CE 7. Representación:</strong> Representar información visualizando ideas.</td>
+                    <td>7.1. Representar conceptos de modos distintos.<br>7.2. Elaborar representaciones gráficas/tabulares.</td>
+                    <td><strong>Razonamiento proporcional:</strong> Situaciones de proporcionalidad directa e inversa (tablas y gráficas).</td>
+                </tr>
+                <tr>
+                    <td><strong>CE 8. Comunicación:</strong> Utilizar lenguaje matemático apropiado.</td>
+                    <td>8.1. Comunicar describiendo procedimientos.</td>
+                    <td><strong>Razonamiento proporcional:</strong> Aumentos y disminuciones porcentuales, escalas, repartos.</td>
+                </tr>
+            </tbody>
+        </table>
+
+        <h3>Competencias Clave Vinculadas</h3>
+        <div>
+            <span class="tag tag-stem">STEM 1, 2, 4</span>
+            <span class="tag tag-cpsaa">CPSAA 4, 5 (Pensamiento Crítico y Sostenibilidad)</span>
+            <span class="tag tag-ccl">CCL 2 (Interpretación de Enunciados)</span>
+            <span class="tag tag-cd">CD 1, 3 (Uso de Hojas de Cálculo/Datos)</span>
+        </div>
+    </section>
+
+    <!-- MANUAL DE SESIONES -->
+    <section id="sesiones">
+        <h2>Manual de Sesiones (Bitácora de Logística)</h2>
+        <p>Secuencia formativa de 10 sesiones. Incluye modelado guiado paso a paso, práctica autónoma y un proyecto DUA final.</p>
+
+        <!-- SESIÓN 1 -->
+        <hr style="border-top: 3px solid var(--azul); margin: 30px 0;">
+        <h3>Sesión 1: Soporte Vital (Proporcionalidad Directa)</h3>
+        
+        <div class="card teacher-card">
+            <h4>🎙️ Teacher Card: Director de Misión</h4>
+            <p>"Bienvenidos a la Agencia, ingenieros. En el espacio, si duplicas la tripulación, duplicas el consumo de oxígeno. A esto lo llamamos <em>Proporcionalidad Directa</em>: cuando una magnitud crece, la otra crece al mismo ritmo. Hoy estableceremos las ratios de consumo vital utilizando la regla de tres directa para evitar que nadie se quede sin aire en órbita."</p>
+        </div>
+
+        <div class="card roadmap-card">
+            <h4>⏱️ Roadmap Card</h4>
+            <ul>
+                <li><strong>00'-15':</strong> Concepto de Razón (fracción) y Proporción (igualdad de dos razones).</li>
+                <li><strong>15'-30':</strong> Identificación de magnitudes directamente proporcionales. "Más trae Más, Menos trae Menos".</li>
+                <li><strong>30'-45':</strong> La Regla de 3 Simple Directa (multiplicar en cruz y dividir).</li>
+                <li><strong>45'-55':</strong> Resolución de problemas de suministros básicos.</li>
+            </ul>
+        </div>
+
+        <div class="card solved-card">
+            <h4>💡 Ejercicio Resuelto Paso a Paso (Modelado)</h4>
+            <p><strong>Caso a resolver:</strong> Si 4 astronautas consumen 12 tanques de agua a la semana, ¿cuántos tanques consumirán 10 astronautas?</p>
+            <ol>
+                <li><strong>Identificar magnitudes:</strong> Número de astronautas y Número de tanques. (A MÁS astronautas, MÁS tanques = Directa).</li>
+                <li><strong>Plantear la proporción:</strong><br>
+                    4 astronautas $\rightarrow$ 12 tanques<br>
+                    10 astronautas $\rightarrow$ $x$ tanques
+                </li>
+                <li><strong>Resolver (Multiplicar en cruz y dividir):</strong><br>
+                    $x = \frac{10 \cdot 12}{4}$
+                </li>
+                <li><strong>Cálculo final:</strong> $x = \frac{120}{4} = 30$.<br>
+                    <strong>Solución:</strong> 10 astronautas consumirán 30 tanques de agua.
+                </li>
+            </ol>
+        </div>
+
+        <div class="card dua-card">
+            <h4>🟣 DUA Card (Medidas de Inclusión)</h4>
+            <ul>
+                <li><strong>Reducción a la unidad:</strong> Para alumnos a los que les cueste la abstracción de la regla de tres, enseñar la alternativa de "Reducción a la Unidad" (Si 4 consumen 12, 1 consume $12/4 = 3$. Si 1 consume 3, 10 consumirán $10 \cdot 3 = 30$). Fomenta la lógica sobre la memoria.</li>
+            </ul>
+        </div>
+
+        <div class="card homework-card">
+            <h4>🏠 Tarea para Casa (Trabajo de Campo)</h4>
+            <p><strong>Suministros de Rover:</strong> Un rover lunar recorre 45 km usando 3 baterías. ¿Cuántas baterías necesita para recorrer 105 km? Plantea y resuelve.</p>
+        </div>
+
+        <!-- SESIÓN 2 -->
+        <hr style="border-top: 3px solid var(--azul); margin: 30px 0;">
+        <h3>Sesión 2: Tablas de Navegación (Constante Directa)</h3>
+
+        <div class="card teacher-card">
+            <h4>🎙️ Teacher Card: Calibración del Sistema</h4>
+            <p>"No podemos hacer una regla de tres cada segundo. Los ordenadores de a bordo usan Tablas de Datos y Constantes de Proporcionalidad ($k = y / x$). Si comprobamos que la división entre dos magnitudes es siempre la misma, sabemos que nuestro sistema es estable."</p>
+        </div>
+
+        <div class="card solved-card">
+            <h4>💡 Ejercicio Resuelto Paso a Paso (Modelado)</h4>
+            <p><strong>Misión:</strong> Completa la tabla de producción de paneles solares (Directamente proporcionales).</p>
+            <table style="width:50%; background:white; color:black; text-align:center;">
+                <tr><th>Horas ($x$)</th><td>2</td><td>5</td><td>$x$</td></tr>
+                <tr><th>Paneles ($y$)</th><td>14</td><td>$y$</td><td>42</td></tr>
+            </table>
+            <ol>
+                <li><strong>Hallar la constante ($k$):</strong> Usamos la columna completa. $k = \frac{y}{x} = \frac{14}{2} = 7$. (Producen 7 paneles por hora).</li>
+                <li><strong>Hallar $y$ (incógnita 2):</strong> Si $k = 7$ y $x = 5 \rightarrow y = 5 \cdot 7 = 35$ paneles.</li>
+                <li><strong>Hallar $x$ (incógnita 3):</strong> Si $k = 7$ y $y = 42 \rightarrow x = \frac{42}{7} = 6$ horas.</li>
+            </ol>
+        </div>
+
+        <div class="card roadmap-card">
+            <h4>⏱️ Roadmap Card</h4>
+            <ul>
+                <li><strong>00'-15':</strong> Corrección tarea. Introducción de $k$ (constante de proporcionalidad).</li>
+                <li><strong>15'-35':</strong> Práctica completando tablas con huecos.</li>
+                <li><strong>35'-50':</strong> Detectar el error: Tablas que parecen proporcionales pero no lo son.</li>
+                <li><strong>50'-55':</strong> Check-out ticket visual.</li>
+            </ul>
+        </div>
+
+        <div class="card homework-card">
+            <h4>🏠 Tarea para Casa (Trabajo de Campo)</h4>
+            <p><strong>Tabla de Gravedad:</strong> En la Luna, un objeto de 10 kg en la Tierra pesa 1.6 kg. Completa la tabla de equivalencias para objetos de 20 kg, 50 kg y 100 kg terrestres hallando la constante.</p>
+        </div>
+
+        <!-- SESIÓN 3 -->
+        <hr style="border-top: 3px solid var(--azul); margin: 30px 0;">
+        <h3>Sesión 3: Escuadrón de Drones (Proporcionalidad Inversa)</h3>
+
+        <div class="card teacher-card">
+            <h4>🎙️ Teacher Card: Contra Reloj</h4>
+            <p>"Emergencia en la Base. Se acerca una tormenta solar. Necesitamos construir un escudo protector. Si ponemos a trabajar a MÁS drones, tardarán MENOS días en terminar. Esto es la <em>Proporcionalidad Inversa</em>: las magnitudes van en direcciones opuestas. Aquí, la multiplicación en línea domina sobre la cruz."</p>
+        </div>
+
+        <div class="card solved-card">
+            <h4>💡 Ejercicio Resuelto Paso a Paso (Modelado)</h4>
+            <p><strong>Caso a resolver:</strong> Si 4 drones constructores tardan 15 días en alzar el escudo, ¿cuánto tardarán 6 drones?</p>
+            <ol>
+                <li><strong>Identificar magnitudes:</strong> Nº de Drones y Tiempo. (A MÁS drones, MENOS días = Inversa).</li>
+                <li><strong>Plantear la proporción:</strong><br>
+                    4 drones $\rightarrow$ 15 días<br>
+                    6 drones $\rightarrow$ $x$ días
+                </li>
+                <li><strong>Resolver (Inversa = Multiplicar en LÍNEA RECTA y dividir):</strong><br>
+                    $x = \frac{4 \cdot 15}{6}$
+                </li>
+                <li><strong>Cálculo final:</strong> $x = \frac{60}{6} = 10$.<br>
+                    <strong>Solución:</strong> 6 drones tardarán 10 días. (¡Lógico! Más drones = Menos tiempo).
+                </li>
+            </ol>
+        </div>
+
+        <div class="card roadmap-card">
+            <h4>⏱️ Roadmap Card</h4>
+            <ul>
+                <li><strong>00'-15':</strong> Dinámica física: Repartir un mazo de 20 cartas. Si son 2 alumnos, tocan a 10. Si son 4, tocan a 5. Concepto de Inversa.</li>
+                <li><strong>15'-35':</strong> Regla de tres simple inversa.</li>
+                <li><strong>35'-50':</strong> Problemas clásicos (Velocidad/Tiempo, Obreros/Días, Grifos/Horas).</li>
+                <li><strong>50'-55':</strong> Contrastar explícitamente Directa vs Inversa.</li>
+            </ul>
+        </div>
+
+        <div class="card homework-card">
+            <h4>🏠 Tarea para Casa (Trabajo de Campo)</h4>
+            <p><strong>Flota de Transporte:</strong> Una nave que viaja a 20.000 km/h tarda 6 días en llegar a Marte. ¿Cuánto tardará si acelera a 30.000 km/h? Plantea y resuelve.</p>
+        </div>
+
+        <!-- SESIÓN 4 -->
+        <hr style="border-top: 3px solid var(--azul); margin: 30px 0;">
+        <h3>Sesión 4: El Analista de Datos (Diferenciar Magnitudes)</h3>
+
+        <div class="card roadmap-card">
+            <h4>⏱️ Roadmap Card</h4>
+            <ul>
+                <li><strong>00'-20':</strong> Entrenamiento de escáner. Leer enunciados cortos y votar con tarjetas verdes (Directa) o rojas (Inversa) sin resolverlos.</li>
+                <li><strong>20'-45':</strong> Taller de problemas mezclados. El alumno debe justificar la relación antes de calcular.</li>
+                <li><strong>45'-55':</strong> Tablas de proporcionalidad inversa (La constante es el producto: $k = x \cdot y$).</li>
+            </ul>
+        </div>
+
+        <div class="card solved-card">
+            <h4>💡 Ejercicio Resuelto Paso a Paso (Modelado)</h4>
+            <p><strong>Análisis Dual:</strong> "Tengo pienso para alimentar a 10 vacas espaciales durante 30 días".</p>
+            <ol>
+                <li><strong>Si compro 5 vacas más (Total 15)...</strong> ¿Tendré comida para más o menos días? Para MENOS. Relación: Inversa. <br>$x = \frac{10 \cdot 30}{15} = 20$ días.</li>
+                <li><strong>Si quiero que la comida de 10 vacas dure 60 días...</strong> ¿Debo racionar dándole más o menos comida diaria por vaca? Inversa.</li>
+                <li><strong>Clave:</strong> El total de comida es la constante $k = 10 \cdot 30 = 300$ raciones totales. En la inversa, la multiplicación siempre da lo mismo.</li>
+            </ol>
+        </div>
+
+        <div class="card homework-card">
+            <h4>🏠 Tarea para Casa (Trabajo de Campo)</h4>
+            <p><strong>Clasificación:</strong> Inventa un problema de la vida real que sea de proporcionalidad directa, y otro que sea de proporcionalidad inversa. No hace falta resolverlos, solo escribirlos.</p>
+        </div>
+
+        <!-- SESIÓN 5 -->
+        <hr style="border-top: 3px solid var(--azul); margin: 30px 0;">
+        <h3>Sesión 5: Baterías al Límite (Concepto de Porcentaje)</h3>
+
+        <div class="card teacher-card">
+            <h4>🎙️ Teacher Card: Lecturas de Energía</h4>
+            <p>"La base Artemis se rige por un lenguaje universal: el Porcentaje (%). Decir que la batería está al 45% significa que de 100 partes posibles, nos quedan 45. Hoy aprenderemos a calcular fracciones de 100 y a traducirlas en números decimales para acelerar los cálculos de a bordo."</p>
+        </div>
+
+        <div class="card solved-card">
+            <h4>💡 Ejercicio Resuelto Paso a Paso (Modelado)</h4>
+            <p><strong>Caso a resolver:</strong> Calcular el 15% de 800 kg de titanio.</p>
+            <ol>
+                <li><strong>Método 1 (Fracción):</strong> $\frac{15}{100} \cdot 800 = \frac{15 \cdot 800}{100} = \frac{12000}{100} = 120$ kg.</li>
+                <li><strong>Método 2 (Decimal táctico):</strong> Transformamos 15% en decimal ($15 / 100 = 0.15$).<br> Multiplicamos: $0.15 \cdot 800 = 120$ kg.</li>
+                <li><strong>Método 3 (Regla de 3 directa):</strong><br>
+                    100% $\rightarrow$ 800 kg<br>
+                    15%  $\rightarrow$ $x$ kg<br>
+                    $x = \frac{15 \cdot 800}{100} = 120$ kg.
+                </li>
+            </ol>
+        </div>
+
+        <div class="card roadmap-card">
+            <h4>⏱️ Roadmap Card</h4>
+            <ul>
+                <li><strong>00'-15':</strong> Equivalencia visual: Porcentaje = Fracción /100 = Número decimal.</li>
+                <li><strong>15'-35':</strong> Cálculo rápido del porcentaje de una cantidad (priorizando el uso del decimal multiplicador).</li>
+                <li><strong>35'-50':</strong> Problemas inversos: Hallar el total sabiendo el porcentaje. (Si el 20% son 40€, ¿cuánto es el 100%?).</li>
+                <li><strong>50'-55':</strong> Juego de agilidad mental (10%, 50%, 25%).</li>
+            </ul>
+        </div>
+
+        <div class="card homework-card">
+            <h4>🏠 Tarea para Casa (Trabajo de Campo)</h4>
+            <p><strong>Revisión de Sistemas:</strong> Calcula usando el método decimal: <br>a) 30% de 450 <br>b) 5% de 1200 <br>c) 120% de 50</p>
+        </div>
+
+        <!-- SESIÓN 6 -->
+        <hr style="border-top: 3px solid var(--azul); margin: 30px 0;">
+        <h3>Sesión 6: Presupuesto Base (Educación Financiera)</h3>
+
+        <div class="card roadmap-card">
+            <h4>⏱️ Roadmap Card</h4>
+            <ul>
+                <li><strong>00'-15':</strong> Conceptos financieros de la Tierra: Impuestos (IVA, suman) y Descuentos (Rebajas, restan).</li>
+                <li><strong>15'-40':</strong> Aumentos y disminuciones porcentuales. Método del Índice de Variación (Multiplicar por 1.21 para subir un 21%, por 0.80 para bajar un 20%).</li>
+                <li><strong>40'-55':</strong> Problemas encadenados ("Te aplico un 10% de descuento pero luego le sumo el 21% de IVA").</li>
+            </ul>
+        </div>
+
+        <div class="card solved-card">
+            <h4>💡 Ejercicio Resuelto Paso a Paso (Modelado)</h4>
+            <p><strong>Caso Comercial:</strong> Un traje espacial cuesta 5.000€. La empresa nos hace un descuento del 15%. ¿Cuánto pagaremos?</p>
+            <ol>
+                <li><strong>Método Clásico:</strong> Calculo el 15% de 5000.<br> $0.15 \cdot 5000 = 750€$ de descuento.<br> Resto al original: $5000 - 750 = 4250€$.</li>
+                <li><strong>Método Directo (Índice de Variación):</strong> Si me quitan el 15%, en realidad voy a pagar el 85% del traje ($100 - 15 = 85$).<br> Multiplico directamente por el decimal de 85%: $0.85 \cdot 5000 = 4250€$.</li>
+            </ol>
+        </div>
+
+        <div class="card dua-card">
+            <h4>🟣 DUA Card (Comprensión)</h4>
+            <ul>
+                <li><strong>Conexión con el entorno:</strong> Usar catálogos reales de videojuegos o zapatillas y calcular el "Precio Final con IVA". Ancla el conocimiento matemático a una habilidad vital (CE2 - Consumo responsable).</li>
+            </ul>
+        </div>
+
+        <div class="card homework-card">
+            <h4>🏠 Tarea para Casa (Trabajo de Campo)</h4>
+            <p><strong>Impuestos Aduaneros:</strong> Compras herramientas por 250€. En la aduana lunar cobran un 21% de IVA. ¿Cuál será el precio total a pagar? Resuélvelo usando el Índice de Variación.</p>
+        </div>
+
+        <!-- ========================================================== -->
+        <!-- PROYECTO SdA DENTRO DE SdA: SESIONES 7 y 8                 -->
+        <!-- ========================================================== -->
+        <div style="background: linear-gradient(135deg, #0b0c10, #1f2833); padding: 5px; border-radius: 10px; margin: 40px 0; border: 1px solid var(--lunar-text);">
+            <h2 style="color: var(--lunar-text); text-align: center; font-family: 'Courier New', monospace; margin: 10px 0;">[PROYECTO TIC]: SIMULADOR DE MÓDULO LUNAR</h2>
+            <p style="color: #c5c6c7; text-align: center; font-size: 0.9em; margin-bottom: 20px;">Mini-SdA de 2 sesiones | Enfoque TIC (Hojas de Cálculo) y DUA</p>
+            
+            <div style="background: white; border-radius: 8px; padding: 20px;">
+                
+                <!-- SESIÓN 7 -->
+                <h3 style="color: var(--azul); margin-top: 0;">Sesión 7: Fase de Escalamiento (Hoja de Cálculo)</h3>
+                
+                <div class="card roadmap-card">
+                    <h4>⏱️ Roadmap S7</h4>
+                    <ul>
+                        <li><strong>00'-10':</strong> Asignación de Roles de Tripulación: <em>Ingeniero de Datos</em> (Chromebook), <em>Analista</em> (Calculadora/Papel), <em>Comandante</em> (Verifica resultados).</li>
+                        <li><strong>10'-45':</strong> Taller en <strong>Google Sheets / Excel</strong>. Los equipos reciben una receta de "Biomasa Nutricional" para 2 astronautas. Deben crear una hoja de cálculo usando fórmulas ($=B2*5$) para que escale automáticamente los ingredientes para misiones de 10, 25 y 100 astronautas.</li>
+                        <li><strong>45'-55':</strong> Validación de fórmulas de la hoja de cálculo.</li>
+                    </ul>
+                </div>
+
+                <div class="card solved-card">
+                    <h4>💡 Guía Resuelta Paso a Paso (Uso de Software)</h4>
+                    <p><strong>Misión:</strong> Programar una celda para que calcule el aumento proporcional.</p>
+                    <ol>
+                        <li><strong>Input:</strong> En celda `A1` ponemos "Astronautas". En `B1` ponemos "Agua (L)".</li>
+                        <li><strong>Datos base:</strong> En `A2` ponemos `2`. En `B2` ponemos `15` (15L para 2 pers).</li>
+                        <li><strong>Escala:</strong> En `A3` ponemos `10`. ¿Cómo hallamos el agua en `B3` automáticamente?</li>
+                        <li><strong>Fórmula:</strong> Tecleamos en `B3`: `= (B2 / A2) * A3`. (Esto es: Litros por 1 persona, multiplicado por el nuevo número de personas). Al darle a Enter, sale 75. ¡El ordenador ha hecho la regla de 3!</li>
+                    </ol>
+                </div>
+
+                <div class="card dua-card">
+                    <h4>🟣 DUA Card (Acción y Expresión)</h4>
+                    <ul>
+                        <li><strong>Pauta 5 (Uso de herramientas informáticas):</strong> Introducir la hoja de cálculo no solo cumple la Competencia Digital 1, sino que permite a los alumnos entender el "modelo matemático" (la fórmula) liberándoles del tedio de repetir multiplicaciones a mano cien veces.</li>
+                    </ul>
+                </div>
+
+                <div class="card homework-card">
+                    <h4>🏠 Tarea para Casa (Trabajo de Campo)</h4>
+                    <p><strong>Receta Terrestre:</strong> Coge una receta de cocina de tu casa (que sea para 4 personas). Calcula matemáticamente a mano los ingredientes exactos que harían falta para alimentar a toda tu clase (25 personas).</p>
+                </div>
+
+                <!-- SESIÓN 8 -->
+                <h3 style="color: var(--azul); margin-top: 30px;">Sesión 8: Emergencia en Órbita (Escape Room Digital)</h3>
+                
+                <div class="card roadmap-card">
+                    <h4>⏱️ Roadmap S8</h4>
+                    <ul>
+                        <li><strong>00'-05':</strong> Briefing. Salta la alarma roja. Un meteorito ha dañado el panel solar B.</li>
+                        <li><strong>05'-45':</strong> <strong>Escape Room (Genially + Forms):</strong> Para reiniciar los sistemas, deben resolver contra reloj retos de proporciones: 1) Redistribuir la energía (inversa), 2) Aplicar un 30% de ahorro energético, 3) Calcular cuánto tardará en llegar el rescate cambiando la velocidad. Introducen códigos en Google Forms.</li>
+                        <li><strong>45'-55':</strong> Desactivación de alarma. Supervivencia de la base.</li>
+                    </ul>
+                </div>
+
+                <div class="card solved-card">
+                    <h4>💡 Ejercicio Resuelto (Decodificación del Escape)</h4>
+                    <p><strong>Panel de Oxígeno (Reto 2):</strong> "El tanque principal está al 80% y contiene 400 litros. ¿Cuántos litros habrá cuando el tanque esté al 100% de capacidad? Introduce el número".</p>
+                    <ol>
+                        <li><strong>Identificar:</strong> Problema inverso de porcentajes.</li>
+                        <li><strong>Plantear regla de 3:</strong><br>
+                            80% $\rightarrow$ 400 litros<br>
+                            100% $\rightarrow$ $x$ litros
+                        </li>
+                        <li><strong>Cálculo:</strong> $x = \frac{100 \cdot 400}{80} = 500$.</li>
+                        <li><strong>Código candado:</strong> `500`. ¡Sistema restaurado!</li>
+                    </ol>
+                </div>
+
+                <div class="card homework-card">
+                    <h4>🏠 Tarea para Casa (Trabajo de Campo)</h4>
+                    <p><strong>Diario del Capitán:</strong> Escribe dos líneas valorando cómo el trabajo en equipo (CE10) os ha ayudado hoy a salir vivos del simulador.</p>
+                </div>
+            </div>
+        </div>
+        <!-- ========================================================== -->
+
+        <!-- SESIÓN 9 -->
+        <hr style="border-top: 3px solid var(--azul); margin: 30px 0;">
+        <h3>Sesión 9: Bonificaciones Extra (Repartos Proporcionales)</h3>
+
+        <div class="card teacher-card">
+            <h4>🎙️ Teacher Card: El Botín Lunar</h4>
+            <p>"La Agencia nos ha dado un bonus económico de 600€ por sobrevivir a la tormenta. Pero no lo repartiremos a partes iguales. El escuadrón A trabajó 2 horas, el B 3 horas, y el C 5 horas. El reparto será Justo y Proporcional a las horas trabajadas. El que más aportó, más se lleva."</p>
+        </div>
+
+        <div class="card solved-card">
+            <h4>💡 Ejercicio Resuelto Paso a Paso (Modelado)</h4>
+            <p><strong>Caso:</strong> Repartir 600€ en partes directamente proporcionales a 2, 3 y 5 horas.</p>
+            <ol>
+                <li><strong>Sumar las partes totales:</strong> Total de horas trabajadas = $2 + 3 + 5 = 10$ partes.</li>
+                <li><strong>Hallar la constante de reparto (El valor de 1 hora):</strong> Dividimos el dinero total entre las partes totales. $\frac{600}{10} = 60$€ por cada hora.</li>
+                <li><strong>Asignar a cada uno multiplicando:</strong><br>
+                    Escuadrón A (2h): $2 \cdot 60 = 120€$.<br>
+                    Escuadrón B (3h): $3 \cdot 60 = 180€$.<br>
+                    Escuadrón C (5h): $5 \cdot 60 = 300€$.
+                </li>
+                <li><strong>Comprobación:</strong> $120 + 180 + 300 = 600$. ¡Correcto!</li>
+            </ol>
+        </div>
+
+        <div class="card roadmap-card">
+            <h4>⏱️ Roadmap Card</h4>
+            <ul>
+                <li><strong>00'-20':</strong> Explicación del Reparto Directamente Proporcional (método de la constante).</li>
+                <li><strong>20'-40':</strong> Práctica resolviendo 3 problemas de contexto empresarial o herencias.</li>
+                <li><strong>40'-55':</strong> Dudas generales y preparación para la Auditoría (Examen).</li>
+            </ul>
+        </div>
+
+        <div class="card homework-card">
+            <h4>🏠 Tarea para Casa (Trabajo de Campo)</h4>
+            <p><strong>Reparto de Terreno:</strong> Tres familias compran un terreno lunar de 900 m2. La familia A pagó 1 millón, la B 2 millones y la C 6 millones. ¿Cuántos m2 de terreno le tocan a cada familia?</p>
+        </div>
+
+        <!-- SESIÓN 10 -->
+        <hr style="border-top: 3px solid var(--azul); margin: 30px 0;">
+        <h3>Sesión 10: Auditoría Orbital (Examen Final)</h3>
+
+        <div class="card roadmap-card">
+            <h4>⏱️ Roadmap Card</h4>
+            <ul>
+                <li><strong>00'-10':</strong> Relajación, asignación de mesas y control de equipos tácticos (calculadoras).</li>
+                <li><strong>10'-50':</strong> Desarrollo de la "Auditoría Orbital" (Prueba Escrita Individual, Anexo).</li>
+                <li><strong>50'-55':</strong> Entrega de la prueba y cumplimentación de la Diana de Autoevaluación del Ingeniero.</li>
+            </ul>
+        </div>
+
+        <div class="card solved-card">
+            <h4>💡 Caso de Estudio: Criterios de Corrección (Para Tribunal)</h4>
+            <p><strong>Ejemplo de respuesta excelente (4 Puntos CE1/CE8):</strong><br>
+            Ante un problema de magnitudes, el alumno no se limita a poner una cruz con números. Escribe explícitamente: "Magnitudes: Días y Obreros. Relación: Inversamente Proporcional (porque a más obreros, tardarán menos días)". Luego plantea la ecuación en línea. Esto demuestra dominio del lenguaje matemático y razonamiento lógico.
+            </p>
+        </div>
+
+        <div class="card homework-card">
+            <h4>🏠 Tarea para Casa (Trabajo de Campo)</h4>
+            <p><strong>Firma del Expediente:</strong> ¡Misión Artemis completada! Muestra tu pasaporte de evaluación a tus superiores en casa para que firmen la finalización del bloque.</p>
+        </div>
+
+    </section>
+
+    <!-- SECCIÓN DE CALIFICACIÓN -->
+    <section id="evaluacion">
+        <h2>Matriz de Calificación de Operaciones</h2>
+        
+        <div class="grid-2">
+            <div>
+                <h3>Ponderaciones del Expediente (LOMLOE)</h3>
+                <table>
+                    <tr><th>Instrumento</th><th>Peso (%)</th><th>CE Evaluadas</th></tr>
+                    <tr><td>Auditoría Orbital (Examen - S10)</td><td>40%</td><td>CE 1, CE 2, CE 7</td></tr>
+                    <tr><td>Proyecto TIC "Módulo Lunar"</td><td>25%</td><td>CE 1, CE 7, CE 8, CE 10</td></tr>
+                    <tr><td>Bitácora Diaria (Cuaderno)</td><td>25%</td><td>CE 1, CE 8</td></tr>
+                    <tr><td>Diana de Evaluación y Roles</td><td>10%</td><td>CE 9, CE 10</td></tr>
+                </table>
+            </div>
+            <div>
+                <h3>Diana de Autoevaluación del Ingeniero</h3>
+                <ul style="list-style-type: none; padding: 0;">
+                    <li>🎯 1. Distingo perfectamente si algo es Directo o Inverso. (1-4)</li>
+                    <li>🎯 2. Resuelvo problemas de regla de tres inversa sin fallar. (1-4)</li>
+                    <li>🎯 3. Hallo el porcentaje de una cantidad rápidamente. (1-4)</li>
+                    <li>🎯 4. Sé calcular el precio final con IVA o Descuentos. (1-4)</li>
+                    <li>🎯 5. He usado las hojas de cálculo (TIC) con éxito en mi equipo. (1-4)</li>
+                </ul>
+            </div>
+        </div>
+
+        <h3>Rúbrica Específica: Competencia en Razonamiento Proporcional</h3>
+        <table>
+            <tr>
+                <th>Criterio</th>
+                <th>Avanzado (4)</th>
+                <th>Intermedio (3)</th>
+                <th>Básico (2)</th>
+                <th>En desarrollo (1)</th>
+            </tr>
+            <tr>
+                <td><strong>Modelización y Análisis (CE1, CE2)</strong></td>
+                <td>Identifica magnitudes, establece su relación (directa/inversa) razonadamente y plantea la proporción exacta.</td>
+                <td>Acierta en el planteamiento, pero a veces no justifica por qué es inversa o directa.</td>
+                <td>Aplica regla de 3 directa a todo, sin pararse a pensar si la relación era inversa.</td>
+                <td>No logra identificar los datos ni colocarlos en una tabla de proporciones.</td>
+            </tr>
+            <tr>
+                <td><strong>Algoritmos y Finanzas (CE7)</strong></td>
+                <td>Calcula porcentajes e IVAs utilizando el índice de variación decimal impecablemente. Reparte proporcionalmente.</td>
+                <td>Calcula porcentajes con regla de 3 correctamente, pero se lía en problemas de "hallar el total original".</td>
+                <td>Suma el porcentaje como si fuera un número normal (ej. 50€ + 20% = 70€).</td>
+                <td>Desconoce la operativa para calcular una fracción de una cantidad.</td>
+            </tr>
+            <tr>
+                <td><strong>Uso de TIC y DUA (CE7, CE10)</strong></td>
+                <td>Diseña fórmulas en hojas de cálculo ($=Celda*Celda$) resolviendo tareas complejas. Líder de equipo empático.</td>
+                <td>Usa la hoja de cálculo con apoyo, logrando el objetivo. Participa bien en el Escape Room.</td>
+                <td>Le cuesta trasladar el concepto matemático a la sintaxis del ordenador. Participación pasiva.</td>
+                <td>Actitud disruptiva o rechazo total a utilizar el software como herramienta.</td>
+            </tr>
+        </table>
+    </section>
+
+    <!-- SALA DE SIMULACIÓN -->
+    <section id="simulacion">
+        <h2>Simulador de Logística (Artemis Terminal JS)</h2>
+        <p>Entrénate con la Inteligencia de la Base. Haz clic en "Decodificar" para verificar la solución de la base de datos.</p>
+
+        <!-- NIVEL CADETE -->
+        <div class="sim-level">
+            <h3>🛡️ Nivel Mecánico - Proporcionalidad Directa y Básica</h3>
+            
+            <div class="ejercicio">
+                <p><strong>MEC-01. Combustible:</strong> Si 5 cohetes requieren 300 toneladas de propulsor, ¿cuántas toneladas necesitan 8 cohetes?</p>
+                <button class="btn-blueprint" onclick="toggleSolution('sol-mec01')">>> Decodificar</button>
+                <div id="sol-mec01" class="terminal-solution">
+                    > Relación: Directa (Más cohetes -> Más propulsor).<br>
+                    > Plantilla: $x = \frac{8 \cdot 300}{5}$<br>
+                    > Cálculo: $x = \frac{2400}{5} = 480$<br>
+                    > Sistema: Necesitarán 480 toneladas.
+                </div>
+            </div>
+
+            <div class="ejercicio">
+                <p><strong>MEC-02. Escala del Mapa:</strong> En un mapa lunar, 2 cm equivalen a 50 km reales. ¿Qué distancia real representan 7 cm en el mapa?</p>
+                <button class="btn-blueprint" onclick="toggleSolution('sol-mec02')">>> Decodificar</button>
+                <div id="sol-mec02" class="terminal-solution">
+                    > Relación: Directa.<br>
+                    > Plantilla: $x = \frac{7 \cdot 50}{2}$<br>
+                    > Cálculo: $x = \frac{350}{2} = 175$<br>
+                    > Sistema: Representan 175 km reales.
+                </div>
+            </div>
+
+            <div class="ejercicio">
+                <p><strong>MEC-03. Identificación:</strong> Indica si es Directa o Inversa: "Número de grifos idénticos abiertos y el tiempo que tardan en llenar un depósito de agua en la base".</p>
+                <button class="btn-blueprint" onclick="toggleSolution('sol-mec03')">>> Decodificar</button>
+                <div id="sol-mec03" class="terminal-solution">
+                    > Análisis lógico: Si abro MÁS grifos, tardaré MENOS tiempo en llenar la piscina.<br>
+                    > Sistema: Proporcionalidad Inversa.
+                </div>
+            </div>
+
+            <div class="ejercicio">
+                <p><strong>MEC-04. Cálculo Porcentual:</strong> Calcula el 25% de 4.000 créditos lunares.</p>
+                <button class="btn-blueprint" onclick="toggleSolution('sol-mec04')">>> Decodificar</button>
+                <div id="sol-mec04" class="terminal-solution">
+                    > Método Decimal: $25\% = 0.25$<br>
+                    > Operación: $0.25 \cdot 4000 = 1000$<br>
+                    > Truco Mental: El 25% es la cuarta parte. $4000 / 4 = 1000$.<br>
+                    > Sistema: 1.000 créditos.
+                </div>
+            </div>
+
+            <div class="ejercicio">
+                <p><strong>MEC-05. Batería Restante:</strong> De una batería de 5.000 mAh se han consumido 1.500 mAh. ¿Qué porcentaje se ha consumido?</p>
+                <button class="btn-blueprint" onclick="toggleSolution('sol-mec05')">>> Decodificar</button>
+                <div id="sol-mec05" class="terminal-solution">
+                    > Fracción consumida: $\frac{1500}{5000}$<br>
+                    > División decimal: $0.30$<br>
+                    > Pasar a porcentaje: $0.30 \cdot 100 = 30\%$<br>
+                    > Sistema: Se ha consumido el 30%.
+                </div>
+            </div>
+        </div>
+
+        <!-- NIVEL OFICIAL -->
+        <div class="sim-level">
+            <h3 style="background-color: var(--naranja);">⚓ Nivel Logista - Inversa y Educación Financiera</h3>
+            
+            <div class="ejercicio">
+                <p><strong>LOG-06. Escuadrón de Rescate:</strong> 8 rescatistas tienen raciones de comida para 15 días. Si se unen 4 rescatistas más (total 12), ¿cuántos días durará la comida?</p>
+                <button class="btn-blueprint" onclick="toggleSolution('sol-log06')">>> Decodificar</button>
+                <div id="sol-log06" class="terminal-solution">
+                    > Relación: Inversa (Más bocas = Menos días de comida).<br>
+                    > Fórmula inversa: Multiplicar en línea.<br>
+                    > $8 \cdot 15 = 12 \cdot x$<br>
+                    > $120 = 12x \rightarrow x = \frac{120}{12} = 10$<br>
+                    > Sistema: La comida durará 10 días.
+                </div>
+            </div>
+
+            <div class="ejercicio">
+                <p><strong>LOG-07. Aceleración Constante:</strong> Un rover viajando a 40 km/h tarda 3 horas en llegar al cráter Tycho. ¿A qué velocidad debe viajar si necesita llegar en 2 horas por una emergencia?</p>
+                <button class="btn-blueprint" onclick="toggleSolution('sol-log07')">>> Decodificar</button>
+                <div id="sol-log07" class="terminal-solution">
+                    > Relación: Inversa (Menos tiempo = Más velocidad).<br>
+                    > $40 \cdot 3 = x \cdot 2$<br>
+                    > $120 = 2x \rightarrow x = \frac{120}{2} = 60$<br>
+                    > Sistema: Debe viajar a 60 km/h.
+                </div>
+            </div>
+
+            <div class="ejercicio">
+                <p><strong>LOG-08. Impuestos (IVA):</strong> Un motor de plasma cuesta 8.500€ sin impuestos. Si el IVA intergaláctico es del 21%, ¿cuál es su precio final?</p>
+                <button class="btn-blueprint" onclick="toggleSolution('sol-log08')">>> Decodificar</button>
+                <div id="sol-log08" class="terminal-solution">
+                    > Aumento porcentual. Índice de variación = 1.21 ($100\% + 21\% = 121\%$).<br>
+                    > Operación directa: $8500 \cdot 1.21 = 10285$<br>
+                    > Sistema: El precio final es de 10.285€.
+                </div>
+            </div>
+
+            <div class="ejercicio">
+                <p><strong>LOG-09. Las Rebajas de Orión:</strong> Un telescopio que marcaba 600€ está rebajado un 15%. ¿Cuánto se paga por él en la caja?</p>
+                <button class="btn-blueprint" onclick="toggleSolution('sol-log09')">>> Decodificar</button>
+                <div id="sol-log09" class="terminal-solution">
+                    > Disminución porcentual. Índice de variación = 0.85 ($100\% - 15\% = 85\%$).<br>
+                    > Operación directa: $600 \cdot 0.85 = 510$<br>
+                    > Sistema: Se pagarán 510€.
+                </div>
+            </div>
+
+            <div class="ejercicio">
+                <p><strong>LOG-10. Reparto Equitativo:</strong> Reparte un bono de 1.000 créditos en partes directamente proporcionales a las misiones completadas: Piloto A (2 misiones), Piloto B (3 misiones).</p>
+                <button class="btn-blueprint" onclick="toggleSolution('sol-log10')">>> Decodificar</button>
+                <div id="sol-log10" class="terminal-solution">
+                    > Partes totales: $2 + 3 = 5$ misiones.<br>
+                    > Valor de 1 parte: $\frac{1000}{5} = 200$ créditos por misión.<br>
+                    > Piloto A: $2 \cdot 200 = 400$ créditos.<br>
+                    > Piloto B: $3 \cdot 200 = 600$ créditos.<br>
+                    > (Comprobación: 400+600 = 1000).
+                </div>
+            </div>
+        </div>
+
+        <!-- NIVEL COMANDANTE -->
+        <div class="sim-level">
+            <h3 style="background-color: var(--gris-oscuro);">🚀 Nivel Director Artemis - Modelización Compleja</h3>
+            
+            <div class="ejercicio">
+                <p><strong>CM-11. Descuento + IVA (Problema Encadenado):</strong> Una tablet de exploración cuesta 800€. El vendedor nos hace un descuento del 20%, pero luego hay que sumarle el 21% de IVA. ¿Cuál es el precio definitivo?</p>
+                <button class="btn-blueprint" onclick="toggleSolution('sol-cm11')">>> Decodificar</button>
+                <div id="sol-cm11" class="terminal-solution">
+                    > Índices: Descuento 20% = 0.80. IVA 21% = 1.21.<br>
+                    > Operación encadenada: $800 \cdot 0.80 \cdot 1.21$<br>
+                    > $800 \cdot 0.80 = 640$ (Precio rebajado sin IVA).<br>
+                    > $640 \cdot 1.21 = 774.40$<br>
+                    > Sistema: El precio final es 774,40€. (Aviso: No se puede hacer $21\% - 20\% = 1\%$, es matemáticamente incorrecto).
+                </div>
+            </div>
+
+            <div class="ejercicio">
+                <p><strong>CM-12. El Total Desconocido (Porcentaje Inverso):</strong> Hemos pagado 1.089€ por un generador. Ese precio YA incluye el 21% de IVA. ¿Cuál era el precio original sin IVA del generador?</p>
+                <button class="btn-blueprint" onclick="toggleSolution('sol-cm12')">>> Decodificar</button>
+                <div id="sol-cm12" class="terminal-solution">
+                    > Cuidado, NO se le puede restar el 21% a 1089.<br>
+                    > Ecuación lógica: $PrecioOriginal \cdot 1.21 = 1089$<br>
+                    > Despejar: $PrecioOriginal = \frac{1089}{1.21} = 900$<br>
+                    > Sistema: El precio original sin IVA era de 900€.
+                </div>
+            </div>
+
+            <div class="ejercicio">
+                <p><strong>CM-13. El Engaño del Porcentaje:</strong> Una tienda lunar sube el precio de sus trajes un 10% en enero. En febrero, hace una rebaja del 10%. El cliente piensa que el traje vuelve a valer lo mismo que al principio. Demuestra matemáticamente si tiene razón o no.</p>
+                <button class="btn-blueprint" onclick="toggleSolution('sol-cm13')">>> Decodificar</button>
+                <div id="sol-cm13" class="terminal-solution">
+                    > Supongamos que el traje valía 100€.<br>
+                    > Enero (+10%): $100 \cdot 1.10 = 110€$<br>
+                    > Febrero (-10%): Calculamos el 10% del NUEVO precio (110).<br>
+                    > $110 \cdot 0.90 = 99€$<br>
+                    > Conclusión: El cliente se equivoca. El traje es más barato ahora (99€) porque el 10% que te quitan en febrero se calcula sobre un número más grande (110) que el 10% que te sumaron en enero (sobre 100).
+                </div>
+            </div>
+
+            <div class="ejercicio">
+                <p><strong>CM-14. Reducción Combinada:</strong> 3 impresoras 3D trabajando juntas tardan 10 horas en fabricar una pieza. ¿Cuánto tardarán 5 impresoras?</p>
+                <button class="btn-blueprint" onclick="toggleSolution('sol-cm14')">>> Decodificar</button>
+                <div id="sol-cm14" class="terminal-solution">
+                    > Relación: Inversa.<br>
+                    > $3 \cdot 10 = 5 \cdot x$<br>
+                    > $30 = 5x \rightarrow x = 6$<br>
+                    > Sistema: 5 impresoras tardarán 6 horas exactas.
+                </div>
+            </div>
+
+            <div class="ejercicio">
+                <p><strong>CM-15. Reto del Arquitecto DUA:</strong> Diseña en una celda de Excel la fórmula general que tomaría un Precio Base en la celda A2 y le aplicaría un 15% de descuento automático en la celda B2.</p>
+                <button class="btn-blueprint" onclick="toggleSolution('sol-cm15')">>> Decodificar</button>
+                <div id="sol-cm15" class="terminal-solution">
+                    > Formulación Computacional (Saberes Básicos A.6).<br>
+                    > En la celda B2 escribiremos:<br>
+                    > `= A2 * 0.85`<br>
+                    > O alternativamente: `= A2 - (A2 * 0.15)`<br>
+                    > Ambas estructuras son algoritmos válidos en hoja de cálculo. Misión completada.
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ANEXO: EXAMEN FINAL (LISTO PARA IMPRESIÓN) -->
+    <section id="examen" style="border: 2px solid #000; padding: 40px; background-color: #fff;">
+        <h2 style="text-align: center; color: black; border-bottom: 2px solid #000; padding-bottom: 10px; font-family: 'Courier New', Courier, monospace;">AUDITORÍA DE LOGÍSTICA (PROPORCIONALIDAD)</h2>
+        <div style="display: flex; justify-content: space-between; margin-bottom: 30px; font-weight: bold; font-family: sans-serif;">
+            <span>Ingeniero Logístico: _____________________________________</span>
+            <span>Fecha: ___/___/20__</span>
+            <span>Unidad: 2º ESO ___</span>
+        </div>
+
+        <p style="font-family: sans-serif; color: #555;"><em>INSTRUCCIONES OFICIALES: Todo problema debe justificar explícitamente si se aplica proporcionalidad DIRECTA o INVERSA. La falta de este paso restará puntuación. Operaciones claras y resultados con unidades.</em></p>
+
+        <div style="margin-top: 30px;">
+            <p><strong>1. (2 Ptos) Suministro Base (Reglas de tres).</strong></p>
+            <p style="margin-left: 20px;">a) Una nave espacial consume 1.200 litros de refrigerante en 8 horas de vuelo. ¿Cuántos litros consumirá en un vuelo de 15 horas a la misma potencia?</p>
+            <br><br><br><br>
+            <p style="margin-left: 20px;">b) Un equipo de 6 drones de carga tarda 12 horas en vaciar el hangar. Si por una avería solo funcionan 4 drones, ¿cuánto tiempo tardarán en hacer exactamente el mismo trabajo?</p>
+            <br><br><br><br>
+        </div>
+
+        <div style="margin-top: 30px;">
+            <p><strong>2. (2 Ptos) Gestión del Presupuesto Lunar (Porcentajes).</strong></p>
+            <p style="margin-left: 20px;">El presupuesto de la división médica era de 45.000€ el año pasado. Para este año, se ha decidido aumentar el presupuesto en un 12%. ¿De cuánto dinero dispondrán este año?</p>
+            <br><br><br><br>
+        </div>
+
+        <div style="margin-top: 30px;">
+            <p><strong>3. (2 Ptos) Consumo Responsable (Problema de Rebajas).</strong></p>
+            <p style="margin-left: 20px;">En la tienda de tecnología, un ordenador cuántico marca un precio de 1.200€. Hoy es "Día Espacial" y todo tiene un descuento del 15%. Al pagar en caja, a ese precio rebajado hay que sumarle el 21% de IVA. ¿Cuál será el precio definitivo que el agente tendrá que pagar?</p>
+            <br><br><br><br><br>
+        </div>
+
+        <div style="margin-top: 30px;">
+            <p><strong>4. (2 Ptos) Reparto Proporcional de Inversiones.</strong></p>
+            <p>La Estación Artemis ha generado un beneficio de 150.000 créditos. Ese beneficio se va a repartir de forma directamente proporcional a la inversión que hicieron los tres socios: el socio A invirtió 2 millones, el socio B invirtió 5 millones y el socio C invirtió 3 millones. ¿Cuántos créditos de beneficio le corresponden a cada socio?</p>
+            <br><br><br><br><br>
+        </div>
+
+        <div style="margin-top: 30px;">
+            <p><strong>5. (2 Ptos) Recuperación de Datos (Porcentaje Inverso).</strong></p>
+            <p>Se ha pagado una factura por la reparación de la cúpula de cristal por un total de 6.050€. Sabemos que en este importe ya está incluido el 21% de IVA. Un auditor de la Tierra nos exige saber cuál era el precio base de la reparación ANTES de aplicarle el IVA. Calcúlalo justificando el método.</p>
+            <br><br><br><br><br><br>
+        </div>
+        
+        <div style="text-align: center; margin-top: 40px; border-top: 1px dashed #ccc; padding-top: 10px;">
+            <small>Sello de la Agencia Espacial Artemis: _____________________ | Nivel de Competencia: _____ / 10</small>
+        </div>
+    </section>
+
+    <script>
+        // Función para mostrar/ocultar las soluciones del HUD Espacial
+        function toggleSolution(id) {
+            const el = document.getElementById(id);
+            if (el.style.display === "none" || el.style.display === "") {
+                el.style.display = "block";
+                // Efecto "HUD escáner" cian
+                el.style.animation = "lunarScan 0.4s ease-out";
+            } else {
+                el.style.display = "none";
+            }
+        }
+    </script>
+    <style>
+        @keyframes lunarScan {
+            0% { opacity: 0; text-shadow: 0 0 20px #66fcf1; transform: scale(0.98); }
+            100% { opacity: 1; text-shadow: none; transform: scale(1); }
+        }
+    </style>
+</body>
+</html>

@@ -1,0 +1,893 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SdA Matemáticas 2º ESO - CSI: Casos Abiertos (Región de Murcia)</title>
+    
+    <!-- Configuración MathJax para LaTeX -->
+    <script src="https://polyfill.io/v3/polyfill.min.js?features=es6"></script>
+    <script id="MathJax-script" async src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
+    <script>
+        window.MathJax = {
+            tex: {
+                inlineMath: [['$', '$'], ['\\(', '\\)']],
+                displayMath: [['$$', '$$'], ['\\[', '\\]']]
+            }
+        };
+    </script>
+
+    <style>
+        :root {
+            --azul: #1a5276;
+            --azul-claro: #ebf5fb;
+            --naranja: #d35400;
+            --naranja-claro: #fdf2e9;
+            --verde: #27ae60;
+            --verde-claro: #eaeded; 
+            --morado: #8e44ad;
+            --morado-claro: #f4ecf7;
+            --gris-oscuro: #2c3e50;
+            --csi-bg: #0b192c; /* Tono terminal policial */
+            --csi-text: #f1c40f; /* Texto ámbar/policial */
+        }
+
+        body {
+            font-family: 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+            line-height: 1.6;
+            color: #333;
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 20px;
+            background-color: #f4f6f7;
+        }
+
+        h1, h2, h3 { color: var(--azul); }
+        
+        .header-main {
+            text-align: center;
+            padding: 40px 20px;
+            background: linear-gradient(135deg, #1e272e, #485460);
+            color: white;
+            border-radius: 10px;
+            margin-bottom: 30px;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.4);
+            border-bottom: 5px solid #f1c40f;
+        }
+        .header-main h1 { color: #f1c40f; margin: 0; font-size: 2.5em; text-transform: uppercase; letter-spacing: 3px;}
+        .header-main p { font-size: 1.2em; opacity: 0.9; }
+
+        section {
+            background: white;
+            padding: 30px;
+            border-radius: 10px;
+            margin-bottom: 30px;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.05);
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin: 20px 0;
+            font-size: 0.95em;
+        }
+        th, td { border: 1px solid #ddd; padding: 12px; text-align: left; }
+        th { background-color: var(--azul); color: white; }
+        tr:nth-child(even) { background-color: #f9f9f9; }
+
+        /* Estilos de las Tarjetas (Cards) */
+        .card {
+            padding: 20px;
+            margin-bottom: 20px;
+            border-radius: 8px;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.05);
+            page-break-inside: avoid;
+        }
+        
+        .teacher-card { border-left: 6px solid var(--naranja); background-color: var(--naranja-claro); }
+        .teacher-card h4 { color: var(--naranja); margin-top: 0; display: flex; align-items: center; }
+        
+        .roadmap-card { border-left: 6px solid var(--azul); background-color: var(--azul-claro); }
+        .roadmap-card h4 { color: var(--azul); margin-top: 0; }
+        
+        .practice-card { border-left: 6px solid var(--verde); background-color: #eafaf1; }
+        .practice-card h4 { color: var(--verde); margin-top: 0; }
+        
+        .dua-card { border-left: 6px solid var(--morado); background-color: var(--morado-claro); }
+        .dua-card h4 { color: var(--morado); margin-top: 0; }
+
+        .solved-card { border-left: 6px solid #2980b9; background-color: #eaf2f8; }
+        .solved-card h4 { color: #2980b9; margin-top: 0; display: flex; align-items: center; }
+
+        .homework-card { border-left: 6px solid var(--gris-oscuro); background-color: #f2f3f4; }
+        .homework-card h4 { color: var(--gris-oscuro); margin-top: 0; }
+
+        /* Sala de Simulación */
+        .sim-level {
+            border: 2px solid var(--azul);
+            border-radius: 8px;
+            padding: 20px;
+            margin-bottom: 30px;
+        }
+        .sim-level h3 {
+            margin-top: 0;
+            background: var(--azul);
+            color: white;
+            display: inline-block;
+            padding: 5px 15px;
+            border-radius: 4px;
+        }
+        
+        .ejercicio { margin-bottom: 20px; border-bottom: 1px dashed #ccc; padding-bottom: 15px; }
+        .ejercicio:last-child { border-bottom: none; }
+
+        /* Estilo Blueprint/Terminal para Soluciones */
+        .btn-blueprint {
+            background-color: #34495e;
+            color: #f1c40f;
+            border: 1px solid #f1c40f;
+            padding: 8px 15px;
+            border-radius: 4px;
+            cursor: pointer;
+            font-family: 'Courier New', Courier, monospace;
+            font-weight: bold;
+            transition: all 0.3s;
+            margin-top: 10px;
+        }
+        .btn-blueprint:hover {
+            background-color: var(--csi-bg);
+            box-shadow: 0 0 12px rgba(241, 196, 15, 0.5);
+        }
+        
+        .terminal-solution {
+            background-color: var(--csi-bg);
+            color: var(--csi-text);
+            font-family: 'Courier New', Courier, monospace;
+            padding: 20px;
+            border-radius: 5px;
+            margin-top: 15px;
+            display: none;
+            border: 1px solid #7f8c8d;
+            box-shadow: inset 0 0 15px rgba(0,0,0,0.8);
+        }
+
+        /* Utilidades */
+        .grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; }
+        .tag { display: inline-block; padding: 4px 10px; border-radius: 12px; font-size: 0.85em; font-weight: bold; margin-right: 5px; margin-bottom: 5px;}
+        .tag-stem { background-color: #3498db; color: white; }
+        .tag-cd { background-color: #e67e22; color: white; }
+        .tag-cpsaa { background-color: #9b59b6; color: white; }
+        .tag-ccl { background-color: #f1c40f; color: black; }
+
+        @media print {
+            body { background: white; padding: 0; }
+            section { box-shadow: none; border: 1px solid #ddd; margin-bottom: 20px; page-break-inside: avoid;}
+            .btn-blueprint { display: none; }
+            .terminal-solution { display: block !important; background: white; color: black; border: 1px solid #ccc; }
+        }
+    </style>
+</head>
+<body>
+
+    <div class="header-main">
+        <h1>SdA: CSI - Unidad de Casos Abiertos</h1>
+        <p>Investigación, Equilibrio y Resolución Matemática | 2º ESO</p>
+        <p><em>Región de Murcia (LOMLOE) - Bloque: Ecuaciones de 1º y 2º Grado</em></p>
+    </div>
+
+    <!-- SECCIÓN 01: MARCO CURRICULAR Y TÉCNICO -->
+    <section id="seccion-01">
+        <h2>Sección 01: Arquitectura Curricular (LOMLOE)</h2>
+        <p><strong>Contextualización Narrativa:</strong> Los alumnos forman parte de la Unidad de Casos Abiertos del CSI Matemático. Cada ecuación es una "escena del crimen" que debe mantenerse en perfecto equilibrio (la balanza del signo igual =). Su objetivo es despejar la escena para aislar al "sospechoso" (la incógnita $x$) y descubrir su identidad. Los delitos menores se resuelven con ecuaciones de 1º grado; los atracos a gran escala involucran ecuaciones cuadráticas (2º grado), donde a menudo hay dos sospechosos posibles.</p>
+        
+        <h3>Elementos Curriculares Estructurales (Murcia - 2º ESO)</h3>
+        <table>
+            <thead>
+                <tr>
+                    <th>Competencias Específicas (CE)</th>
+                    <th>Criterios de Evaluación</th>
+                    <th>Saberes Básicos (D. Sentido Algebraico)</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr>
+                    <td><strong>CE 1. Resolución:</strong> Interpretar problemas organizando los datos.</td>
+                    <td>1.1. Interpretar problemas matemáticos.<br>1.2. Aplicar herramientas (algoritmos de ecuaciones).</td>
+                    <td><strong>Modelo matemático:</strong> Modelización de situaciones de la vida cotidiana usando representaciones y lenguaje algebraico.</td>
+                </tr>
+                <tr>
+                    <td><strong>CE 2. Análisis Crítico:</strong> Comprobar la validez de soluciones en el contexto.</td>
+                    <td>2.1. Comprobar la corrección matemática.<br>2.2. Comprobar validez (ej. descartar edad negativa en 2º grado).</td>
+                    <td><strong>Igualdad y desigualdad:</strong> Estrategias de búsqueda e interpretación de soluciones en ecuaciones y sistemas.</td>
+                </tr>
+                <tr>
+                    <td><strong>CE 7. Representación:</strong> Representar información visualizando ideas.</td>
+                    <td>7.1. Representar conceptos de modos distintos.<br>7.2. Elaborar representaciones para buscar estrategias.</td>
+                    <td><strong>Igualdad y desigualdad:</strong> Ecuaciones de primer y segundo grado con una incógnita: resolución (lápiz/tecnología).</td>
+                </tr>
+                <tr>
+                    <td><strong>CE 8. Comunicación:</strong> Utilizar lenguaje matemático apropiado.</td>
+                    <td>8.1. Comunicar describiendo procedimientos (pasos para despejar).</td>
+                    <td><strong>Igualdad y desigualdad:</strong> Equivalencia de expresiones (fórmulas, identidades).</td>
+                </tr>
+            </tbody>
+        </table>
+
+        <h3>Competencias Clave Vinculadas</h3>
+        <div>
+            <span class="tag tag-stem">STEM 1, 2, 4</span>
+            <span class="tag tag-cpsaa">CPSAA 4, 5 (Pensamiento Crítico y Estratégico)</span>
+            <span class="tag tag-ccl">CCL 2 (Comprensión Lectora de Problemas)</span>
+            <span class="tag tag-cd">CC 2 (Resolución de Conflictos/Debate)</span>
+        </div>
+    </section>
+
+    <!-- MANUAL DE SESIONES -->
+    <section id="sesiones">
+        <h2>Manual de Sesiones (Archivo Policial)</h2>
+        <p>Secuencia formativa de 10 sesiones. Desglose analítico de cada intervención en el aula, incluyendo modelado directo (Paso a Paso) y trabajo de campo (Casa).</p>
+
+        <!-- SESIÓN 1 -->
+        <hr style="border-top: 3px solid var(--azul); margin: 30px 0;">
+        <h3>Sesión 1: La Escena del Crimen (Concepto de Ecuación y Balanza)</h3>
+        
+        <div class="card teacher-card">
+            <h4>🎙️ Teacher Card: El Comisario Habla</h4>
+            <p>"Detectives, una ecuación no es un cálculo, es un estado de equilibrio perfecto. El signo igual (=) es el centro de nuestra balanza forense. Si quitamos 5 kilos de evidencia del lado izquierdo, debemos quitar 5 kilos del derecho, o la escena se contaminará. Hoy aprenderemos a despejar (aislar) a la incógnita utilizando operaciones inversas."</p>
+        </div>
+
+        <div class="card roadmap-card">
+            <h4>⏱️ Roadmap Card</h4>
+            <ul>
+                <li><strong>00'-15':</strong> Presentación de la "Balanza". Demostración física en clase donde $x$ es una caja cerrada y los números son pesas.</li>
+                <li><strong>15'-30':</strong> Transposición de términos: Lo que suma pasa restando, lo que multiplica pasa dividiendo.</li>
+                <li><strong>30'-45':</strong> Resolución de delitos menores: Ecuaciones de 1º grado de un paso.</li>
+                <li><strong>45'-55':</strong> La regla de oro: Comprobar la solución sustituyendo la $x$.</li>
+            </ul>
+        </div>
+
+        <div class="card solved-card">
+            <h4>💡 Ejercicio Resuelto Paso a Paso (Modelado)</h4>
+            <p><strong>Caso a resolver:</strong> $2x + 5 = 15$</p>
+            <ol>
+                <li><strong>Aislar el término con $x$:</strong> El $+5$ pasa al otro lado de la frontera (=) con la operación inversa (restando).<br> $2x = 15 - 5$</li>
+                <li><strong>Simplificar:</strong> Resolvemos la resta.<br> $2x = 10$</li>
+                <li><strong>Despejar $x$:</strong> El $2$ que multiplica a la $x$ pasa dividiendo.<br> $x = \frac{10}{2}$</li>
+                <li><strong>Solución final y Comprobación:</strong> $x = 5$. (Comprobamos: $2(5) + 5 = 10 + 5 = 15$. ¡Correcto!).</li>
+            </ol>
+        </div>
+
+        <div class="card dua-card">
+            <h4>🟣 DUA Card (Medidas de Inclusión)</h4>
+            <ul>
+                <li><strong>Codificación Visual:</strong> Entregar a los alumnos TDAH/Dislexia subrayadores. Pintar de AMARILLO todos los términos con $x$ y de VERDE los números sueltos. "Al cruzar la frontera del =, cambian de equipo (signo)".</li>
+            </ul>
+        </div>
+
+        <div class="card homework-card">
+            <h4>🏠 Tarea para Casa (Trabajo de Campo)</h4>
+            <p><strong>Despejes rápidos:</strong> Resuelve en tu cuaderno de bitácora manteniendo el equilibrio de la balanza: <br>a) $x + 8 = 20$ <br>b) $3x = 12$ <br>c) $x - 4 = 10$</p>
+        </div>
+
+        <!-- SESIÓN 2 -->
+        <hr style="border-top: 3px solid var(--azul); margin: 30px 0;">
+        <h3>Sesión 2: Rompiendo Puertas (Ecuaciones con Paréntesis)</h3>
+
+        <div class="card teacher-card">
+            <h4>🎙️ Teacher Card: El Atrincheramiento</h4>
+            <p>"A veces el sospechoso se atrinchera dentro de un paréntesis. No podemos arrestarlo directamente. Necesitamos usar la Propiedad Distributiva, nuestra 'orden de registro', para multiplicar el agente exterior por todo lo que hay dentro de la guarida antes de poder despejar."</p>
+        </div>
+
+        <div class="card solved-card">
+            <h4>💡 Ejercicio Resuelto Paso a Paso (Modelado)</h4>
+            <p><strong>Caso a resolver:</strong> $3(x - 2) = 9$</p>
+            <ol>
+                <li><strong>Orden de registro (Distributiva):</strong> Multiplicamos el $3$ por la $x$ y por el $-2$.<br> $3 \cdot x - 3 \cdot 2 = 9 \rightarrow 3x - 6 = 9$</li>
+                <li><strong>Transposición:</strong> Pasamos el $-6$ sumando a la derecha.<br> $3x = 9 + 6$</li>
+                <li><strong>Simplificar y despejar:</strong><br> $3x = 15 \rightarrow x = \frac{15}{3}$</li>
+                <li><strong>Solución:</strong> $x = 5$.</li>
+            </ol>
+        </div>
+
+        <div class="card roadmap-card">
+            <h4>⏱️ Roadmap Card</h4>
+            <ul>
+                <li><strong>00'-10':</strong> Rutina de pensamiento "Veo, Pienso, Me pregunto" con la expresión $3(x - 2)$.</li>
+                <li><strong>10'-25':</strong> Explicación de la propiedad distributiva. Cuidado especial con los signos negativos delante del paréntesis.</li>
+                <li><strong>25'-45':</strong> Práctica por parejas: Ecuaciones con 1 y 2 paréntesis.</li>
+                <li><strong>45'-55':</strong> Corrección cruzada entre parejas.</li>
+            </ul>
+        </div>
+
+        <div class="card homework-card">
+            <h4>🏠 Tarea para Casa (Trabajo de Campo)</h4>
+            <p><strong>Desarticulando escondites:</strong> Resuelve aplicando la propiedad distributiva: <br>a) $4(x + 1) = 20$ <br>b) $2(x - 5) = x + 2$</p>
+        </div>
+
+        <!-- SESIÓN 3 -->
+        <hr style="border-top: 3px solid var(--azul); margin: 30px 0;">
+        <h3>Sesión 3: Limpiando el Subsuelo (Ecuaciones con Denominadores)</h3>
+
+        <div class="card teacher-card">
+            <h4>🎙️ Teacher Card: El Multiplicador Universal</h4>
+            <p>"Los fraccionarios y denominadores ocultan a los sospechosos en el subsuelo. Para sacarlos a la superficie de un solo golpe, usaremos nuestra mejor herramienta táctica: el M.C.M. (Mínimo Común Múltiplo). Al multiplicar toda la escena por este número, destruiremos los denominadores."</p>
+        </div>
+
+        <div class="card solved-card">
+            <h4>💡 Ejercicio Resuelto Paso a Paso (Modelado)</h4>
+            <p><strong>Caso a resolver:</strong> $\frac{x}{2} + 3 = 7$</p>
+            <ol>
+                <li><strong>Identificar M.C.M.:</strong> El único denominador es 2, así que el m.c.m. es $2$.</li>
+                <li><strong>Multiplicador Universal:</strong> Multiplicamos <em>todos</em> los términos por $2$.<br> $2 \cdot (\frac{x}{2}) + 2 \cdot (3) = 2 \cdot (7)$</li>
+                <li><strong>Destruir el subsuelo:</strong> Al multiplicar y dividir por 2, la fracción desaparece.<br> $x + 6 = 14$</li>
+                <li><strong>Despejar:</strong><br> $x = 14 - 6 \rightarrow x = 8$.</li>
+            </ol>
+        </div>
+
+        <div class="card practice-card">
+            <h4>📝 Practice Card</h4>
+            <ol>
+                <li><strong>Operación Subterránea 1:</strong> $\frac{x}{2} + \frac{x}{3} = 5$</li>
+                <li><strong>Operación Subterránea 2:</strong> $\frac{2x - 1}{4} = \frac{x + 2}{3}$</li>
+            </ol>
+        </div>
+
+        <div class="card homework-card">
+            <h4>🏠 Tarea para Casa (Trabajo de Campo)</h4>
+            <p><strong>Limpieza de túneles:</strong> Halla el m.c.m. y resuelve: <br> $\frac{x}{3} - 1 = 4$</p>
+        </div>
+
+        <!-- SESIÓN 4 -->
+        <hr style="border-top: 3px solid var(--azul); margin: 30px 0;">
+        <h3>Sesión 4: Testigos Oculares (Problemas de 1º Grado)</h3>
+
+        <div class="card roadmap-card">
+            <h4>⏱️ Roadmap Card</h4>
+            <ul>
+                <li><strong>00'-20':</strong> Taller de traducción simultánea (Castellano -> Álgebra). Identificar palabras clave ("el doble", "consecutivo", "excede").</li>
+                <li><strong>20'-45':</strong> Resolución de problemas clásicos (Edades, números consecutivos, repartos de dinero).</li>
+                <li><strong>45'-55':</strong> Cierre reflexivo: ¿Tiene sentido el resultado?</li>
+            </ul>
+        </div>
+
+        <div class="card solved-card">
+            <h4>💡 Ejercicio Resuelto Paso a Paso (Modelado)</h4>
+            <p><strong>Testimonio:</strong> "El doble de la edad de un sospechoso más 5 años es igual a 25 años. ¿Qué edad tiene?"</p>
+            <ol>
+                <li><strong>Identificar la incógnita:</strong> Edad del sospechoso = $x$.</li>
+                <li><strong>Traducir (El modelo):</strong> "El doble" ($2x$), "más 5" ($+5$), "es igual a 25" ($=25$).<br> Ecuación: $2x + 5 = 25$</li>
+                <li><strong>Resolver:</strong> $2x = 25 - 5 \rightarrow 2x = 20 \rightarrow x = 10$.</li>
+                <li><strong>Veredicto:</strong> El sospechoso tiene 10 años.</li>
+            </ol>
+        </div>
+
+        <div class="card homework-card">
+            <h4>🏠 Tarea para Casa (Trabajo de Campo)</h4>
+            <p><strong>Interrogatorio escrito:</strong> Plantea la ecuación y resuelve: "La suma de dos números consecutivos es 21. ¿Cuáles son los números?" <em>(Pista: Llama $x$ a uno y $x+1$ al siguiente).</em></p>
+        </div>
+
+        <!-- SESIÓN 5 -->
+        <hr style="border-top: 3px solid var(--azul); margin: 30px 0;">
+        <h3>Sesión 5: Múltiples Identidades (2º Grado Incompletas)</h3>
+
+        <div class="card teacher-card">
+            <h4>🎙️ Teacher Card: El Sospechoso Cuadrático</h4>
+            <p>"La Incógnita Cuadrática ($x^2$) es un criminal de alto perfil. Cuando lo elevamos al cuadrado, genera dos realidades. Si $x^2 = 36$, el culpable puede ser el $6$ o el $-6$. Hoy cazaremos a las variantes 'Incompletas' (cuando falta la b o la c)."</p>
+        </div>
+
+        <div class="card solved-card">
+            <h4>💡 Ejercicio Resuelto Paso a Paso (Modelado)</h4>
+            <p><strong>Caso a resolver (Falta la $b$):</strong> $2x^2 - 18 = 0$</p>
+            <ol>
+                <li><strong>Despejar $x^2$:</strong> Como si fuera una ecuación normal, pasamos el 18 sumando.<br> $2x^2 = 18$</li>
+                <li><strong>Aislar el cuadrado:</strong> El 2 pasa dividiendo.<br> $x^2 = \frac{18}{2} \rightarrow x^2 = 9$</li>
+                <li><strong>Desdoblar la realidad (Raíz cuadrada):</strong><br> $x = \pm \sqrt{9}$</li>
+                <li><strong>Soluciones:</strong> Hay dos sospechosos. $x_1 = 3$ y $x_2 = -3$.</li>
+            </ol>
+        </div>
+
+        <div class="card practice-card">
+            <h4>📝 Practice Card</h4>
+            <ol>
+                <li><strong>Falta la evidencia B:</strong> $3x^2 - 27 = 0$ (Despejar y raíz).</li>
+                <li><strong>Falta la evidencia C:</strong> $5x^2 - 10x = 0$ (Sacar factor común $x$).</li>
+            </ol>
+        </div>
+
+        <div class="card homework-card">
+            <h4>🏠 Tarea para Casa (Trabajo de Campo)</h4>
+            <p><strong>Capturas nocturnas:</strong> Resuelve estas dos ecuaciones incompletas: <br>a) $x^2 - 25 = 0$ <br>b) $x^2 - 7x = 0$</p>
+        </div>
+
+        <!-- SESIÓN 6 -->
+        <hr style="border-top: 3px solid var(--azul); margin: 30px 0;">
+        <h3>Sesión 6: El Escáner de ADN (2º Grado Completas)</h3>
+
+        <div class="card roadmap-card">
+            <h4>⏱️ Roadmap Card</h4>
+            <ul>
+                <li><strong>00'-15':</strong> Presentación de la Fórmula Resolvente. Identificación de coeficientes a, b y c en $ax^2 + bx + c = 0$.</li>
+                <li><strong>15'-40':</strong> Práctica guiada. Aplicación metódica de la fórmula.</li>
+                <li><strong>40'-55':</strong> Análisis del discriminante: ¿Cuántos sospechosos hay? (2, 1 o ninguno).</li>
+            </ul>
+        </div>
+
+        <div class="card solved-card">
+            <h4>💡 Ejercicio Resuelto Paso a Paso (Modelado)</h4>
+            <p><strong>Caso a resolver:</strong> $x^2 - 5x + 6 = 0$</p>
+            <ol>
+                <li><strong>Extraer ADN (Coeficientes):</strong> $a = 1$, $b = -5$, $c = 6$.</li>
+                <li><strong>Aplicar Fórmula:</strong> $x = \frac{-b \pm \sqrt{b^2 - 4ac}}{2a}$ <br>
+                Sustituimos: $x = \frac{-(-5) \pm \sqrt{(-5)^2 - 4 \cdot 1 \cdot 6}}{2 \cdot 1}$</li>
+                <li><strong>Resolver interior de la raíz (Discriminante):</strong> <br>
+                $x = \frac{5 \pm \sqrt{25 - 24}}{2} \rightarrow x = \frac{5 \pm \sqrt{1}}{2} \rightarrow x = \frac{5 \pm 1}{2}$</li>
+                <li><strong>Bifurcación:</strong> <br> $x_1 = \frac{5 + 1}{2} = \frac{6}{2} = 3$<br> $x_2 = \frac{5 - 1}{2} = \frac{4}{2} = 2$</li>
+            </ol>
+        </div>
+
+        <div class="card homework-card">
+            <h4>🏠 Tarea para Casa (Trabajo de Campo)</h4>
+            <p><strong>Procesamiento de muestras:</strong> Utiliza la fórmula resolvente para encontrar las dos soluciones de: <br>$x^2 - 7x + 10 = 0$</p>
+        </div>
+
+        <!-- ========================================================== -->
+        <!-- PROYECTO SdA DENTRO DE SdA: SESIONES 7 y 8                 -->
+        <!-- ========================================================== -->
+        <div style="background: linear-gradient(135deg, #111, #2c3e50); padding: 5px; border-radius: 10px; margin: 40px 0;">
+            <h2 style="color: #00ff00; text-align: center; font-family: 'Courier New', monospace; margin: 10px 0;">[PROYECTO DIGITAL]: OPERACIÓN CIBER-RESCATE</h2>
+            <p style="color: white; text-align: center; font-size: 0.9em; margin-bottom: 20px;">Mini-SdA de 2 sesiones | Enfoque TIC y DUA</p>
+            
+            <div style="background: white; border-radius: 8px; padding: 20px;">
+                
+                <!-- SESIÓN 7 -->
+                <h3 style="color: var(--azul); margin-top: 0;">Sesión 7: Fase de Reconocimiento Visual (GeoGebra)</h3>
+                
+                <div class="card roadmap-card">
+                    <h4>⏱️ Roadmap S7</h4>
+                    <ul>
+                        <li><strong>00'-10':</strong> Asignación de Roles: Hacker, Criptógrafo, Portavoz, Supervisor.</li>
+                        <li><strong>10'-45':</strong> Taller con GeoGebra. Los alumnos introducen ecuaciones y descubren visualmente que las soluciones son los cortes con el eje X.</li>
+                        <li><strong>45'-55':</strong> Recopilación de Claves de Acceso.</li>
+                    </ul>
+                </div>
+
+                <div class="card solved-card">
+                    <h4>💡 Guía Resuelta Paso a Paso (Uso de Software)</h4>
+                    <p><strong>Objetivo:</strong> Resolver visualmente $x^2 - 4 = 0$ usando GeoGebra.</p>
+                    <ol>
+                        <li><strong>Input:</strong> El Hacker teclea en la barra de entrada de GeoGebra: <code>y = x^2 - 4</code> y pulsa Enter.</li>
+                        <li><strong>Análisis visual:</strong> Aparece una curva en forma de U (parábola).</li>
+                        <li><strong>Intersección:</strong> Buscamos visualmente los puntos donde la línea verde de la parábola choca contra el suelo (Eje X o línea horizontal del 0).</li>
+                        <li><strong>Resolución:</strong> Observamos que choca exactamente en el número $2$ y en el número $-2$. ¡Esas son las dos soluciones sin hacer cálculos!</li>
+                    </ol>
+                </div>
+
+                <div class="card homework-card">
+                    <h4>🏠 Tarea para Casa (Trabajo de Campo)</h4>
+                    <p><strong>Vigilancia remota:</strong> Entra en la calculadora web de GeoGebra desde casa o móvil. Dibuja $y = x^2 - 9$. Haz una captura de pantalla marcando con un círculo rojo dónde están los dos "sospechosos" (los cortes con el eje X).</p>
+                </div>
+
+                <!-- SESIÓN 8 -->
+                <h3 style="color: var(--azul); margin-top: 30px;">Sesión 8: Fase de Incursión (Escape Room Digital)</h3>
+                
+                <div class="card roadmap-card">
+                    <h4>⏱️ Roadmap S8</h4>
+                    <ul>
+                        <li><strong>00'-05':</strong> Los equipos abren el Genially interactivo ("El Servidor Central").</li>
+                        <li><strong>05'-45':</strong> Escape Room: Resolver problemas contextualizados para avanzar de sala. Google Forms sirve de candado numérico.</li>
+                        <li><strong>45'-55':</strong> Desactivación del virus y coevaluación del grupo.</li>
+                    </ul>
+                </div>
+
+                <div class="card solved-card">
+                    <h4>💡 Ejercicio Resuelto (Análisis de Código de Escape)</h4>
+                    <p><strong>Acertijo de la Sala 2:</strong> "Para abrir la puerta pesada de titanio, debes introducir la raíz positiva de la ecuación del tiempo de impacto: $t^2 - 3t = 0$".</p>
+                    <ol>
+                        <li><strong>Factorizamos (Ecuación incompleta sin c):</strong> $t(t - 3) = 0$.</li>
+                        <li><strong>Posibilidades:</strong> $t_1 = 0$ (momento del lanzamiento) o $t_2 = 3$ (momento del impacto).</li>
+                        <li><strong>Clave de Escape:</strong> Nos piden la raíz <em>positiva</em>. Introducimos el código `3` en el candado digital.</li>
+                    </ol>
+                </div>
+
+                <div class="card homework-card">
+                    <h4>🏠 Tarea para Casa (Trabajo de Campo)</h4>
+                    <p><strong>Reflexión del Agente Ciber:</strong> Escribe un párrafo breve de 4 líneas resumiendo cuál fue tu rol en el equipo hoy y si lograsteis salvar los datos a tiempo.</p>
+                </div>
+            </div>
+        </div>
+        <!-- ========================================================== -->
+
+        <!-- SESIÓN 9 -->
+        <hr style="border-top: 3px solid var(--azul); margin: 30px 0;">
+        <h3>Sesión 9: Peritaje Geométrico (Problemas de 2º Grado)</h3>
+
+        <div class="card teacher-card">
+            <h4>🎙️ Teacher Card: Las Dimensiones del Delito</h4>
+            <p>"Nos acercamos al juicio final. Hoy analizaremos escenas del crimen reales: terrenos, habitaciones, áreas rectangulares. Aprenderemos que las matemáticas nos dan respuestas, pero nosotros debemos aplicar la lógica forense. Si la ecuación dice que la pared mide -5 metros... descartamos esa evidencia por imposible."</p>
+        </div>
+
+        <div class="card solved-card">
+            <h4>💡 Ejercicio Resuelto Paso a Paso (Modelado)</h4>
+            <p><strong>Caso a resolver:</strong> "Una celda rectangular tiene un área de $50 m^2$. Sabemos que la base mide 5 metros más que la altura. Halla sus dimensiones."</p>
+            <ol>
+                <li><strong>Modelizar:</strong> Altura = $x$. Base = $x + 5$. Área = Base por Altura. <br> $x(x + 5) = 50$</li>
+                <li><strong>Operar (Distributiva):</strong> $x^2 + 5x = 50 \rightarrow x^2 + 5x - 50 = 0$.</li>
+                <li><strong>Fórmula 2º grado:</strong> $x = \frac{-5 \pm \sqrt{25 - 4(1)(-50)}}{2} = \frac{-5 \pm \sqrt{225}}{2} = \frac{-5 \pm 15}{2}$ <br>
+                Raíces: $x_1 = 5$, $x_2 = -10$.</li>
+                <li><strong>Lógica Forense (Validación):</strong> Una pared no puede medir $-10$ metros. Descartamos la opción negativa. La altura es $5m$ y la base $10m$ ($5+5$).</li>
+            </ol>
+        </div>
+
+        <div class="card roadmap-card">
+            <h4>⏱️ Roadmap Card</h4>
+            <ul>
+                <li><strong>00'-20':</strong> Modelización de áreas ($Base \cdot Altura = Área$).</li>
+                <li><strong>20'-40':</strong> Resolución de las ecuaciones cuadráticas resultantes.</li>
+                <li><strong>40'-55':</strong> Debate Crítico: Selección de la solución válida y descarte de la raíz negativa.</li>
+            </ul>
+        </div>
+
+        <div class="card homework-card">
+            <h4>🏠 Tarea para Casa (Trabajo de Campo)</h4>
+            <p><strong>Recreación de la escena:</strong> El área de una caja de seguridad cuadrada es de $64 cm^2$. Si el lado del cuadrado es $x$, plantea la ecuación cuadrática y descubre cuánto mide su lado.</p>
+        </div>
+
+        <!-- SESIÓN 10 -->
+        <hr style="border-top: 3px solid var(--azul); margin: 30px 0;">
+        <h3>Sesión 10: El Juicio Final (Examen / Auditoría)</h3>
+
+        <div class="card roadmap-card">
+            <h4>⏱️ Roadmap Card</h4>
+            <ul>
+                <li><strong>00'-10':</strong> Relajación, respiración táctica y reparto de actas.</li>
+                <li><strong>10'-50':</strong> Desarrollo del "Juicio Final" (Prueba Escrita Individual, Anexo).</li>
+                <li><strong>50'-55':</strong> Cumplimentación de la Diana de Autoevaluación del Detective.</li>
+            </ul>
+        </div>
+
+        <div class="card solved-card">
+            <h4>💡 Caso de Estudio: Criterios de Corrección (Para Tribunal)</h4>
+            <p><strong>Ejemplo de respuesta excelente (4 Puntos de Rúbrica):</strong><br>
+            Ante el problema "$4x = 12$", un alumno excelente no solo escribe "x=3". Escribe:<br>
+            1. $x = \frac{12}{4}$ (Demuestra transposición correcta).<br>
+            2. $x = 3$ (Cálculo exacto).<br>
+            3. Comprobación: $4(3) = 12$ (Demuestra metacognición y CE2).
+            </p>
+        </div>
+
+        <div class="card homework-card">
+            <h4>🏠 Tarea para Casa (Trabajo de Campo)</h4>
+            <p><strong>Firma del Expediente:</strong> ¡Enhorabuena, el caso está cerrado! Muestra el acta de resolución (el examen evaluado y tu diana) a tus familiares para que la firmen.</p>
+        </div>
+
+    </section>
+
+    <!-- SECCIÓN DE CALIFICACIÓN -->
+    <section id="evaluacion">
+        <h2>Matriz de Calificación del CSI</h2>
+        
+        <div class="grid-2">
+            <div>
+                <h3>Ponderaciones del Expediente (LOMLOE)</h3>
+                <table>
+                    <tr><th>Instrumento</th><th>Peso (%)</th><th>CE Evaluadas</th></tr>
+                    <tr><td>El Juicio Final (Prueba Escrita - S10)</td><td>40%</td><td>CE 1, CE 2, CE 7</td></tr>
+                    <tr><td>Proyecto TIC "Ciber-Rescate" (S7 y S8)</td><td>25%</td><td>CE 1, CE 7, CE 8, CE 10</td></tr>
+                    <tr><td>Dossier de Casos (Trabajo Diario)</td><td>25%</td><td>CE 1, CE 2</td></tr>
+                    <tr><td>Diana de Evaluación y Roles</td><td>10%</td><td>CE 9, CE 10</td></tr>
+                </table>
+            </div>
+            <div>
+                <h3>Diana de Autoevaluación del Detective</h3>
+                <ul style="list-style-type: none; padding: 0;">
+                    <li>🎯 1. Despejo la x correctamente en 1º grado. (1-4)</li>
+                    <li>🎯 2. Utilizo bien el m.c.m. con fracciones. (1-4)</li>
+                    <li>🎯 3. Me sé y aplico la fórmula de 2º grado. (1-4)</li>
+                    <li>🎯 4. Planteo ecuaciones a partir de problemas de texto. (1-4)</li>
+                    <li>🎯 5. He cumplido mi rol en el Proyecto Digital (Escape Room). (1-4)</li>
+                </ul>
+            </div>
+        </div>
+
+        <h3>Rúbrica Específica: Competencia Resolutiva y Digital</h3>
+        <table>
+            <tr>
+                <th>Criterio</th>
+                <th>Avanzado (4)</th>
+                <th>Intermedio (3)</th>
+                <th>Básico (2)</th>
+                <th>En desarrollo (1)</th>
+            </tr>
+            <tr>
+                <td><strong>Modelización de Casos (CE1)</strong></td>
+                <td>Identifica las incógnitas ($x, x+1$) y plantea la igualdad perfectamente a partir del texto.</td>
+                <td>Plantea ecuaciones de 1º grado simples bien, pero falla en las de geometría o edades.</td>
+                <td>Entiende de qué va el problema pero intenta resolverlo "por tanteo".</td>
+                <td>No es capaz de plantear una ecuación a partir de un enunciado.</td>
+            </tr>
+            <tr>
+                <td><strong>Algoritmos de Resolución (CE7)</strong></td>
+                <td>Aplica todos los pasos (paréntesis, m.c.m., fórmula) sin errores de signo.</td>
+                <td>Aplica los pasos bien, pero comete algún error de cálculo al pasar términos.</td>
+                <td>Se pierde en ecuaciones largas o aplica mal la fórmula (ej. error en el discriminante).</td>
+                <td>Desconoce la jerarquía de despeje o la fórmula de 2º grado.</td>
+            </tr>
+            <tr>
+                <td><strong>Uso de TIC y DUA (CE7, CE10)</strong></td>
+                <td>Usa GeoGebra y Genially fluidamente. Ejerce su rol cooperativo como líder/apoyo excelente.</td>
+                <td>Usa las herramientas digitales bien, aunque necesita ayuda puntual del profesor.</td>
+                <td>Participa en el Escape Room pero aporta poco al grupo o le cuesta usar el software.</td>
+                <td>Actitud pasiva en el entorno digital. No respeta su rol en el equipo táctico.</td>
+            </tr>
+        </table>
+    </section>
+
+    <!-- SALA DE SIMULACIÓN -->
+    <section id="simulacion">
+        <h2>Laboratorio Forense: Simulador de Casos Abiertos</h2>
+        <p>Analiza las evidencias. Haz clic en "🔍 Analizar Evidencia" para comprobar tus resultados con la base de datos de Interpol.</p>
+
+        <!-- NIVEL CADETE -->
+        <div class="sim-level">
+            <h3>🛡️ Nivel Novato - Transposición y Paréntesis Básicos (1º Grado)</h3>
+            
+            <div class="ejercicio">
+                <p><strong>C-01. El Carterista:</strong> Resuelve el caso básico: $5x - 8 = 3x + 12$</p>
+                <button class="btn-blueprint" onclick="toggleSolution('sol-c01')">🔍 Analizar Evidencia</button>
+                <div id="sol-c01" class="terminal-solution">
+                    > Agrupando sospechosos (x) a la izquierda:<br>
+                    > $5x - 3x = 12 + 8$<br>
+                    > $2x = 20$<br>
+                    > $x = 20 / 2 = 10$<br>
+                    > Culpable identificado: $x = 10$
+                </div>
+            </div>
+
+            <div class="ejercicio">
+                <p><strong>C-02. El Atrincherado:</strong> Despeja los paréntesis: $4(x - 3) = 2x + 8$</p>
+                <button class="btn-blueprint" onclick="toggleSolution('sol-c02')">🔍 Analizar Evidencia</button>
+                <div id="sol-c02" class="terminal-solution">
+                    > Aplicando orden de registro (Distributiva):<br>
+                    > $4x - 12 = 2x + 8$<br>
+                    > $4x - 2x = 8 + 12$<br>
+                    > $2x = 20 \rightarrow x = 10$
+                </div>
+            </div>
+
+            <div class="ejercicio">
+                <p><strong>C-03. Fraude de doble identidad:</strong> $2 - 3(x + 4) = 5 - x$</p>
+                <button class="btn-blueprint" onclick="toggleSolution('sol-c03')">🔍 Analizar Evidencia</button>
+                <div id="sol-c03" class="terminal-solution">
+                    > Ojo al signo negativo delante del paréntesis:<br>
+                    > $2 - 3x - 12 = 5 - x$<br>
+                    > $-3x + x = 5 - 2 + 12$<br>
+                    > $-2x = 15$<br>
+                    > $x = -15/2$ (o $-7.5$)
+                </div>
+            </div>
+
+            <div class="ejercicio">
+                <p><strong>C-04. Interrogatorio:</strong> El doble de un número más su mitad es igual a 15. ¿Cuál es el número?</p>
+                <button class="btn-blueprint" onclick="toggleSolution('sol-c04')">🔍 Analizar Evidencia</button>
+                <div id="sol-c04" class="terminal-solution">
+                    > Ecuación: $2x + \frac{x}{2} = 15$<br>
+                    > m.c.m. = 2. Multiplicamos todo por 2:<br>
+                    > $4x + x = 30$<br>
+                    > $5x = 30 \rightarrow x = 6$<br>
+                    > Verificación: 12 + 3 = 15. Correcto.
+                </div>
+            </div>
+
+            <div class="ejercicio">
+                <p><strong>C-05. La herencia robada:</strong> Juan tiene el triple de dinero que María. Entre los dos suman 600€. Plantea la ecuación y resuelve.</p>
+                <button class="btn-blueprint" onclick="toggleSolution('sol-c05')">🔍 Analizar Evidencia</button>
+                <div id="sol-c05" class="terminal-solution">
+                    > Dinero de María = $x$<br>
+                    > Dinero de Juan = $3x$<br>
+                    > Ecuación: $x + 3x = 600$<br>
+                    > $4x = 600 \rightarrow x = 150$<br>
+                    > María tiene 150€ y Juan tiene 450€.
+                </div>
+            </div>
+        </div>
+
+        <!-- NIVEL OFICIAL -->
+        <div class="sim-level">
+            <h3 style="background-color: var(--naranja);">⚓ Nivel Detective - Denominadores y Cuadráticas Incompletas</h3>
+            
+            <div class="ejercicio">
+                <p><strong>O-06. Subterfugio:</strong> Resuelve con denominadores: $\frac{2x - 1}{3} = \frac{x + 4}{5}$</p>
+                <button class="btn-blueprint" onclick="toggleSolution('sol-o06')">🔍 Analizar Evidencia</button>
+                <div id="sol-o06" class="terminal-solution">
+                    > Multiplicación en cruz (o m.c.m.=15):<br>
+                    > $5(2x - 1) = 3(x + 4)$<br>
+                    > $10x - 5 = 3x + 12$<br>
+                    > $7x = 17$<br>
+                    > $x = 17/7$
+                </div>
+            </div>
+
+            <div class="ejercicio">
+                <p><strong>O-07. Múltiples coartadas:</strong> $\frac{x}{2} - \frac{x-3}{4} = 1$</p>
+                <button class="btn-blueprint" onclick="toggleSolution('sol-o07')">🔍 Analizar Evidencia</button>
+                <div id="sol-o07" class="terminal-solution">
+                    > m.c.m.(2,4) = 4. Multiplicamos todos los términos por 4:<br>
+                    > $2x - (x - 3) = 4$<br>
+                    > Cuidado con el signo negativo frente a la fracción:<br>
+                    > $2x - x + 3 = 4$<br>
+                    > $x + 3 = 4 \rightarrow x = 1$
+                </div>
+            </div>
+
+            <div class="ejercicio">
+                <p><strong>O-08. Gemelos Idénticos (2º Grado Incompleta):</strong> $2x^2 - 18 = 0$</p>
+                <button class="btn-blueprint" onclick="toggleSolution('sol-o08')">🔍 Analizar Evidencia</button>
+                <div id="sol-o08" class="terminal-solution">
+                    > Falta la 'b'. Despejamos $x^2$:<br>
+                    > $2x^2 = 18$<br>
+                    > $x^2 = 9$<br>
+                    > $x = \pm \sqrt{9}$<br>
+                    > Dos sospechosos: $x_1 = 3$ ; $x_2 = -3$
+                </div>
+            </div>
+
+            <div class="ejercicio">
+                <p><strong>O-09. El cómplice invisible (2º Grado Incompleta):</strong> $3x^2 - 15x = 0$</p>
+                <button class="btn-blueprint" onclick="toggleSolution('sol-o09')">🔍 Analizar Evidencia</button>
+                <div id="sol-o09" class="terminal-solution">
+                    > Falta la 'c'. Sacamos factor común $x$:<br>
+                    > $x (3x - 15) = 0$<br>
+                    > Sospechoso 1: $x = 0$<br>
+                    > Sospechoso 2: $3x - 15 = 0 \rightarrow 3x = 15 \rightarrow x = 5$
+                </div>
+            </div>
+
+            <div class="ejercicio">
+                <p><strong>O-10. Problema de Edades:</strong> La edad de Ana es el triple que la de su hermano Carlos. Hace 4 años, la suma de sus edades era 20. ¿Qué edad tienen ahora?</p>
+                <button class="btn-blueprint" onclick="toggleSolution('sol-o10')">🔍 Analizar Evidencia</button>
+                <div id="sol-o10" class="terminal-solution">
+                    > Edades actuales: Carlos = $x$ ; Ana = $3x$<br>
+                    > Edades hace 4 años: Carlos = $x - 4$ ; Ana = $3x - 4$<br>
+                    > Ecuación: $(x - 4) + (3x - 4) = 20$<br>
+                    > $4x - 8 = 20 \rightarrow 4x = 28 \rightarrow x = 7$<br>
+                    > Carlos tiene 7 años y Ana tiene 21.
+                </div>
+            </div>
+        </div>
+
+        <!-- NIVEL COMANDANTE -->
+        <div class="sim-level">
+            <h3 style="background-color: var(--gris-oscuro);">🚀 Nivel Inspector Jefe - Fórmulas y Modelización Cuadrática</h3>
+            
+            <div class="ejercicio">
+                <p><strong>CM-11. El Escáner de ADN (Fórmula completa):</strong> $x^2 - 5x + 6 = 0$</p>
+                <button class="btn-blueprint" onclick="toggleSolution('sol-cm11')">🔍 Analizar Evidencia</button>
+                <div id="sol-cm11" class="terminal-solution">
+                    > $a = 1$, $b = -5$, $c = 6$<br>
+                    > $x = \frac{-(-5) \pm \sqrt{(-5)^2 - 4 \cdot 1 \cdot 6}}{2 \cdot 1}$<br>
+                    > $x = \frac{5 \pm \sqrt{25 - 24}}{2} = \frac{5 \pm 1}{2}$<br>
+                    > Sospechosos: $x_1 = 6/2 = 3$ ; $x_2 = 4/2 = 2$
+                </div>
+            </div>
+
+            <div class="ejercicio">
+                <p><strong>CM-12. El Asesino Oculto:</strong> $-2x^2 + 8x + 10 = 0$</p>
+                <button class="btn-blueprint" onclick="toggleSolution('sol-cm12')">🔍 Analizar Evidencia</button>
+                <div id="sol-cm12" class="terminal-solution">
+                    > Truco CSI: Simplificar dividiendo todo entre -2 primero.<br>
+                    > $x^2 - 4x - 5 = 0$<br>
+                    > $x = \frac{4 \pm \sqrt{16 - 4(1)(-5)}}{2} = \frac{4 \pm \sqrt{36}}{2}$<br>
+                    > $x = \frac{4 \pm 6}{2}$<br>
+                    > Sospechosos: $x_1 = 5$ ; $x_2 = -1$
+                </div>
+            </div>
+
+            <div class="ejercicio">
+                <p><strong>CM-13. Crimen Geométrico:</strong> Un almacén rectangular donde se ocultó la mercancía tiene un área de $40 m^2$. Sabemos que la base mide 3 metros más que la altura. Plantea la ecuación y calcula sus dimensiones.</p>
+                <button class="btn-blueprint" onclick="toggleSolution('sol-cm13')">🔍 Analizar Evidencia</button>
+                <div id="sol-cm13" class="terminal-solution">
+                    > Altura = $x$<br>
+                    > Base = $x + 3$<br>
+                    > Área: $x(x + 3) = 40 \rightarrow x^2 + 3x - 40 = 0$<br>
+                    > $x = \frac{-3 \pm \sqrt{9 - 4(1)(-40)}}{2} = \frac{-3 \pm \sqrt{169}}{2} = \frac{-3 \pm 13}{2}$<br>
+                    > $x_1 = 5$ ; $x_2 = -8$<br>
+                    > Análisis Crítico (CE2): Descartamos -8 porque una longitud no puede ser negativa.<br>
+                    > La altura es 5m y la base es 8m.
+                </div>
+            </div>
+
+            <div class="ejercicio">
+                <p><strong>CM-14. Desencriptación Previa:</strong> $(x + 1)(x - 4) = 0$</p>
+                <button class="btn-blueprint" onclick="toggleSolution('sol-cm14')">🔍 Analizar Evidencia</button>
+                <div id="sol-cm14" class="terminal-solution">
+                    > Nivel Experto: Si la multiplicación de dos paréntesis es 0, uno de los dos debe ser 0.<br>
+                    > No hace falta aplicar la fórmula. Razonamos:<br>
+                    > Opción A: $x + 1 = 0 \rightarrow x_1 = -1$<br>
+                    > Opción B: $x - 4 = 0 \rightarrow x_2 = 4$
+                </div>
+            </div>
+
+            <div class="ejercicio">
+                <p><strong>CM-15. Reto del Arquitecto DUA:</strong> El cuadrado de un número, menos el propio número, es igual a 12. ¿De qué número hablamos?</p>
+                <button class="btn-blueprint" onclick="toggleSolution('sol-cm15')">🔍 Analizar Evidencia</button>
+                <div id="sol-cm15" class="terminal-solution">
+                    > Ecuación: $x^2 - x = 12 \rightarrow x^2 - x - 12 = 0$<br>
+                    > Resolviendo: $x = \frac{1 \pm \sqrt{1 - 4(1)(-12)}}{2} = \frac{1 \pm \sqrt{49}}{2}$<br>
+                    > $x_1 = 4$ ; $x_2 = -3$<br>
+                    > Respuesta: Hay dos posibles números que cumplen la condición: el 4 y el -3.
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ANEXO: EXAMEN FINAL (LISTO PARA IMPRESIÓN) -->
+    <section id="examen" style="border: 2px solid #000; padding: 40px; background-color: #fff;">
+        <h2 style="text-align: center; color: black; border-bottom: 2px solid #000; padding-bottom: 10px; font-family: 'Courier New', Courier, monospace;">EL JUICIO FINAL: DEPARTAMENTO DE CASOS ABIERTOS</h2>
+        <div style="display: flex; justify-content: space-between; margin-bottom: 30px; font-weight: bold; font-family: sans-serif;">
+            <span>Detective (Nombre): _____________________________________</span>
+            <span>Fecha: ___/___/20__</span>
+            <span>Unidad: 2º ESO ___</span>
+        </div>
+
+        <p style="font-family: sans-serif;"><em>INSTRUCCIONES CLASIFICADAS: Justifica cada paso forense. El tribunal descartará los resultados correctos que no incluyan el procedimiento de despeje (cadena de custodia de la evidencia).</em></p>
+
+        <div style="margin-top: 30px;">
+            <p><strong>1. (2 Ptos) Delitos Menores (Ecuaciones de 1º grado básicas).</strong> Resuelve y despeja $x$:</p>
+            <p style="margin-left: 20px;">a) $4x - 5 = 2x + 11$</p>
+            <br><br>
+            <p style="margin-left: 20px;">b) $3(x - 2) + 4 = x + 8$</p>
+            <br><br>
+        </div>
+
+        <div style="margin-top: 30px;">
+            <p><strong>2. (2 Ptos) Atrincheramiento con Denominadores.</strong> Calcula utilizando el m.c.m.:</p>
+            <p style="margin-left: 20px;">$\frac{x + 1}{2} - \frac{3x - 1}{4} = 1$</p>
+            <br><br><br><br>
+        </div>
+
+        <div style="margin-top: 30px;">
+            <p><strong>3. (2.5 Ptos) Crímenes Cuadráticos (Ecuaciones de 2º Grado).</strong> Halla TODAS las soluciones posibles:</p>
+            <p style="margin-left: 20px;">a) Incompleta: $2x^2 - 50 = 0$</p>
+            <br><br>
+            <p style="margin-left: 20px;">b) Completa: $x^2 + 2x - 15 = 0$</p>
+            <br><br><br><br>
+        </div>
+
+        <div style="margin-top: 30px;">
+            <p><strong>4. (1.5 Ptos) Problema de Testigos Oculares (1º Grado).</strong></p>
+            <p>En el robo al banco de la ciudad, se interrogaron a 3 sospechosos. Sabemos que entre los tres robaron 150.000€. El sospechoso B robó el doble que el sospechoso A. El sospechoso C robó la misma cantidad que el sospechoso A más 30.000€. Plantea una ecuación de primer grado y averigua cuánto robó cada uno.</p>
+            <br><br><br><br>
+        </div>
+
+        <div style="margin-top: 30px;">
+            <p><strong>5. (2 Ptos) Problema Forense Cuadrático.</strong></p>
+            <p>Para delimitar una fosa clandestina rectangular de $60 m^2$ de área, los forenses midieron la base y se dieron cuenta de que era 7 metros más larga que la altura. Plantea la ecuación, resuélvela y explica de forma razonada cuáles son las dimensiones de la fosa y por qué descartas una de las soluciones matemáticas.</p>
+            <br><br><br><br><br>
+        </div>
+        
+        <div style="text-align: center; margin-top: 40px; border-top: 1px dashed #ccc; padding-top: 10px;">
+            <small>Firma del Juez de Instrucción: _____________________ | Calificación Final: _____ / 10</small>
+        </div>
+    </section>
+
+    <script>
+        // Función para mostrar/ocultar las soluciones Terminales CSI
+        function toggleSolution(id) {
+            const el = document.getElementById(id);
+            if (el.style.display === "none" || el.style.display === "") {
+                el.style.display = "block";
+                // Efecto "typing" rápido o scan policial
+                el.style.animation = "hackerScan 0.4s ease-out";
+            } else {
+                el.style.display = "none";
+            }
+        }
+    </script>
+    <style>
+        @keyframes hackerScan {
+            0% { opacity: 0; text-shadow: 0 0 20px #f1c40f; transform: scale(0.98); }
+            100% { opacity: 1; text-shadow: none; transform: scale(1); }
+        }
+    </style>
+</body>
+</html>

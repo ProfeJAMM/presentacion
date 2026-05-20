@@ -1,0 +1,936 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SdA Matemáticas 2º ESO - Operación Oráculo (Región de Murcia)</title>
+    
+    <!-- Configuración MathJax para LaTeX -->
+    <script src="https://polyfill.io/v3/polyfill.min.js?features=es6"></script>
+    <script id="MathJax-script" async src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
+    <script>
+        window.MathJax = {
+            tex: {
+                inlineMath: [['$', '$'], ['\\(', '\\)']],
+                displayMath: [['$$', '$$'], ['\\[', '\\]']]
+            }
+        };
+    </script>
+
+    <style>
+        :root {
+            --azul: #2c3e50;
+            --azul-claro: #ebf5fb;
+            --naranja: #e67e22;
+            --naranja-claro: #fef5e7;
+            --verde: #27ae60;
+            --verde-claro: #e9f7ef; 
+            --morado: #8e44ad;
+            --morado-claro: #f4ecf7;
+            --gris-oscuro: #34495e;
+            --oracle-bg: #140b1c; /* Fondo terminal de datos (morado muy oscuro) */
+            --oracle-text: #d7bde2; /* Morado claro / neón para datos */
+            --cyan-solved: #2980b9;
+            --cyan-bg: #eaf2f8;
+        }
+
+        body {
+            font-family: 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+            line-height: 1.6;
+            color: #333;
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 20px;
+            background-color: #f4f6f7;
+        }
+
+        h1, h2, h3 { color: var(--azul); }
+        
+        .header-main {
+            text-align: center;
+            padding: 40px 20px;
+            background: linear-gradient(135deg, #140b1c, #4a235a);
+            color: white;
+            border-radius: 10px;
+            margin-bottom: 30px;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.3);
+            border-bottom: 5px solid #a569bd;
+            background-image: 
+                linear-gradient(rgba(165, 105, 189, 0.15) 1px, transparent 1px),
+                linear-gradient(90deg, rgba(165, 105, 189, 0.15) 1px, transparent 1px);
+            background-size: 20px 20px; /* Efecto grid de datos */
+        }
+        .header-main h1 { color: #d7bde2; margin: 0; font-size: 2.5em; text-transform: uppercase; letter-spacing: 3px; text-shadow: 0 0 10px rgba(215, 189, 226, 0.5);}
+        .header-main p { font-size: 1.2em; opacity: 0.9; color: #ecf0f1; }
+
+        section {
+            background: white;
+            padding: 30px;
+            border-radius: 10px;
+            margin-bottom: 30px;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.05);
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin: 20px 0;
+            font-size: 0.95em;
+        }
+        th, td { border: 1px solid #ddd; padding: 12px; text-align: left; }
+        th { background-color: var(--azul); color: white; }
+        tr:nth-child(even) { background-color: #f9f9f9; }
+
+        /* Estilos de las Tarjetas (Cards) */
+        .card {
+            padding: 20px;
+            margin-bottom: 20px;
+            border-radius: 8px;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.05);
+            page-break-inside: avoid;
+        }
+        
+        .teacher-card { border-left: 6px solid var(--naranja); background-color: var(--naranja-claro); }
+        .teacher-card h4 { color: var(--naranja); margin-top: 0; display: flex; align-items: center; }
+        
+        .roadmap-card { border-left: 6px solid var(--azul); background-color: var(--azul-claro); }
+        .roadmap-card h4 { color: var(--azul); margin-top: 0; }
+        
+        .practice-card { border-left: 6px solid var(--verde); background-color: var(--verde-claro); }
+        .practice-card h4 { color: var(--verde); margin-top: 0; }
+        
+        .dua-card { border-left: 6px solid var(--morado); background-color: var(--morado-claro); }
+        .dua-card h4 { color: var(--morado); margin-top: 0; }
+
+        .solved-card { border-left: 6px solid var(--cyan-solved); background-color: var(--cyan-bg); }
+        .solved-card h4 { color: var(--cyan-solved); margin-top: 0; display: flex; align-items: center; }
+
+        .homework-card { border-left: 6px solid var(--gris-oscuro); background-color: #f2f3f4; }
+        .homework-card h4 { color: var(--gris-oscuro); margin-top: 0; }
+
+        /* Sala de Simulación */
+        .sim-level {
+            border: 2px solid var(--azul);
+            border-radius: 8px;
+            padding: 20px;
+            margin-bottom: 30px;
+        }
+        .sim-level h3 {
+            margin-top: 0;
+            background: var(--azul);
+            color: white;
+            display: inline-block;
+            padding: 5px 15px;
+            border-radius: 4px;
+        }
+        
+        .ejercicio { margin-bottom: 20px; border-bottom: 1px dashed #ccc; padding-bottom: 15px; }
+        .ejercicio:last-child { border-bottom: none; }
+
+        /* Estilo Blueprint/Terminal para Soluciones */
+        .btn-blueprint {
+            background-color: #2c3e50;
+            color: #d7bde2;
+            border: 1px solid #9b59b6;
+            padding: 8px 15px;
+            border-radius: 4px;
+            cursor: pointer;
+            font-family: 'Courier New', Courier, monospace;
+            font-weight: bold;
+            transition: all 0.3s;
+            margin-top: 10px;
+        }
+        .btn-blueprint:hover {
+            background-color: var(--oracle-bg);
+            box-shadow: 0 0 12px rgba(165, 105, 189, 0.6);
+        }
+        
+        .terminal-solution {
+            background-color: var(--oracle-bg);
+            color: var(--oracle-text);
+            font-family: 'Courier New', Courier, monospace;
+            padding: 20px;
+            border-radius: 5px;
+            margin-top: 15px;
+            display: none;
+            border: 1px solid #76448a;
+            box-shadow: inset 0 0 15px rgba(0,0,0,0.8);
+        }
+
+        /* Utilidades */
+        .grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; }
+        .tag { display: inline-block; padding: 4px 10px; border-radius: 12px; font-size: 0.85em; font-weight: bold; margin-right: 5px; margin-bottom: 5px;}
+        .tag-stem { background-color: #3498db; color: white; }
+        .tag-cd { background-color: #e67e22; color: white; }
+        .tag-cpsaa { background-color: #9b59b6; color: white; }
+        .tag-ccl { background-color: #f1c40f; color: black; }
+
+        @media print {
+            body { background: white; padding: 0; }
+            section { box-shadow: none; border: 1px solid #ddd; margin-bottom: 20px; page-break-inside: avoid;}
+            .btn-blueprint { display: none; }
+            .terminal-solution { display: block !important; background: white; color: black; border: 1px solid #ccc; }
+        }
+    </style>
+</head>
+<body>
+
+    <div class="header-main">
+        <h1>SdA: Operación Oráculo</h1>
+        <p>Agencia de Análisis de Datos y Predicción de Riesgos | 2º ESO</p>
+        <p><em>Región de Murcia (LOMLOE) - Bloque: Sentido Estocástico</em></p>
+    </div>
+
+    <!-- SECCIÓN 01: MARCO CURRICULAR Y TÉCNICO -->
+    <section id="seccion-01">
+        <h2>Sección 01: Arquitectura Curricular (LOMLOE)</h2>
+        <p><strong>Contextualización Narrativa:</strong> Los alumnos forman parte de la "Agencia Oráculo". Su misión es recoger datos caóticos de la población, ordenarlos en bases de datos (tablas de frecuencias) y traducirlos a informes visuales (gráficos) para que los líderes mundiales tomen decisiones. En la segunda parte de la misión, se convertirán en predictores de riesgos: analizarán fenómenos aleatorios (dados, ruletas, urnas) para predecir si una misión tiene una probabilidad de éxito "imposible", "posible" o "segura" utilizando la Ley de Laplace.</p>
+        
+        <h3>Elementos Curriculares Estructurales (Murcia - 2º ESO)</h3>
+        <table>
+            <thead>
+                <tr>
+                    <th>Competencias Específicas (CE)</th>
+                    <th>Criterios de Evaluación</th>
+                    <th>Saberes Básicos (E. Sentido Estocástico)</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr>
+                    <td><strong>CE 1. Resolución:</strong> Interpretar problemas de datos estadísticos.</td>
+                    <td>1.1. Interpretar problemas matemáticos.<br>1.2. Aplicar algoritmos (Laplace, cálculo de Medias).</td>
+                    <td><strong>E.1 Organización de datos:</strong> Estrategias de recogida y organización de datos en tablas. Variables cualitativas y cuantitativas.</td>
+                </tr>
+                <tr>
+                    <td><strong>CE 2. Análisis Crítico:</strong> Validar conclusiones basadas en el azar y los datos.</td>
+                    <td>2.1. Comprobar la corrección matemática.<br>2.2. Evaluar repercusiones de consumo y falsos mitos.</td>
+                    <td><strong>E.1 Análisis de datos:</strong> Medidas de localización (Media, Moda, Mediana) y dispersión básica.</td>
+                </tr>
+                <tr>
+                    <td><strong>CE 7. Representación:</strong> Representar e interpretar gráficos estadísticos.</td>
+                    <td>7.1. Representar gráficas a partir de tablas.<br>7.2. Trazar y elegir gráficos adecuados (sectores, barras).</td>
+                    <td><strong>E.1 Organización de datos:</strong> Gráficos estadísticos con tecnologías (hoja de cálculo).</td>
+                </tr>
+                <tr>
+                    <td><strong>CE 8. Comunicación:</strong> Justificar predicciones y probabilidades.</td>
+                    <td>8.1. Comunicar el riesgo de un fenómeno aleatorio.</td>
+                    <td><strong>E.2 Incertidumbre:</strong> Probabilidad mediante la regla de Laplace y técnicas de recuento (diagramas de árbol).</td>
+                </tr>
+            </tbody>
+        </table>
+
+        <h3>Competencias Clave Vinculadas</h3>
+        <div>
+            <span class="tag tag-stem">STEM 1, 2, 4</span>
+            <span class="tag tag-cpsaa">CPSAA 4, 5 (Pensamiento Crítico y Análisis Múltiple)</span>
+            <span class="tag tag-ccl">CCL 2 (Lectura de Informes y Prensa)</span>
+            <span class="tag tag-cd">CD 1, 2, 3 (Creación de Dashboards en Hojas de Cálculo)</span>
+        </div>
+    </section>
+
+    <!-- MANUAL DE SESIONES -->
+    <section id="sesiones">
+        <h2>Manual de Sesiones (Bitácora de Predicción)</h2>
+        <p>Secuencia formativa de 10 sesiones. Incluye modelado explícito paso a paso y tareas de análisis para la Agencia.</p>
+
+        <!-- SESIÓN 1 -->
+        <hr style="border-top: 3px solid var(--azul); margin: 30px 0;">
+        <h3>Sesión 1: Minería de Datos (Variables y Tablas de Frecuencias)</h3>
+        
+        <div class="card teacher-card">
+            <h4>🎙️ Teacher Card: El Analista Jefe</h4>
+            <p>"Agentes, los datos sueltos son ruido. Si preguntamos el color de pelo a 100 personas, tendremos 100 palabras inútiles. Nuestra primera labor es clasificar la variable: ¿Es una cualidad (Cualitativa) o un número (Cuantitativa)? Después, ordenaremos el caos en una Tabla de Frecuencias. Contaremos cuántas veces se repite cada dato (Frecuencia Absoluta) y qué porcentaje del total representa (Frecuencia Relativa)."</p>
+        </div>
+
+        <div class="card roadmap-card">
+            <h4>⏱️ Roadmap Card</h4>
+            <ul>
+                <li><strong>00'-15':</strong> Población vs Muestra. Tipos de Variables: Cualitativa (color), Cuantitativa Discreta (nº hermanos) y Continua (altura, peso).</li>
+                <li><strong>15'-35':</strong> Estructura de la tabla: Dato ($x_i$), Frecuencia Absoluta ($f_i$), Frecuencia Relativa ($h_i$) y Porcentaje ($\%$).</li>
+                <li><strong>35'-45':</strong> Taller: Recuento de un set de datos desordenados usando "palitos" (marcas de conteo).</li>
+                <li><strong>45'-55':</strong> Comprobación de integridad: La suma de todas las $f_i$ debe dar el total de la muestra ($N$). La suma de las $h_i$ debe dar $1$.</li>
+            </ul>
+        </div>
+
+        <div class="card solved-card">
+            <h4>💡 Ejercicio Resuelto Paso a Paso (Modelado)</h4>
+            <p><strong>Misión:</strong> Hemos preguntado a 20 agentes su número de misiones completadas. Los datos son: 1, 2, 1, 3, 2, 1, 1, 2, 3, 1. (Muestra reducida de $N=10$). Construye la tabla.</p>
+            <ol>
+                <li><strong>Columna Dato ($x_i$):</strong> Los valores distintos son 1, 2 y 3.</li>
+                <li><strong>Columna Frecuencia Absoluta ($f_i$):</strong> Contamos. Hay cinco '1', tres '2' y dos '3'. (Comprobamos: $5+3+2 = 10$).</li>
+                <li><strong>Columna Frecuencia Relativa ($h_i$):</strong> Dividimos cada $f_i$ entre $N=10$. <br> Para el dato 1: $h_1 = 5/10 = 0.5$.<br> Para el dato 2: $h_2 = 3/10 = 0.3$.<br> Para el dato 3: $h_3 = 2/10 = 0.2$.</li>
+                <li><strong>Columna Porcentaje ($\%$):</strong> Multiplicamos $h_i$ por 100. (50%, 30%, 20%).</li>
+            </ol>
+        </div>
+
+        <div class="card dua-card">
+            <h4>🟣 DUA Card (Medidas de Inclusión)</h4>
+            <ul>
+                <li><strong>Minimizar errores visuales:</strong> En la fase de conteo, obligar a los alumnos a ir tachando los números de la lista original a medida que los cuentan en la tabla. Usar diferentes colores para cada número reduce significativamente la ansiedad y el error por omisión en alumnos con TDAH.</li>
+            </ul>
+        </div>
+
+        <div class="card homework-card">
+            <h4>🏠 Tarea para Casa (Trabajo de Campo)</h4>
+            <p><strong>Censo de la Base:</strong> Pregunta (o inventa) el color favorito de 15 personas. Crea una tabla de frecuencias completa ($x_i, f_i, h_i, \%$). Al final, indica si la variable es cualitativa o cuantitativa.</p>
+        </div>
+
+        <!-- SESIÓN 2 -->
+        <hr style="border-top: 3px solid var(--azul); margin: 30px 0;">
+        <h3>Sesión 2: Paneles Holográficos (Gráficos Estadísticos)</h3>
+
+        <div class="card teacher-card">
+            <h4>🎙️ Teacher Card: Visualización de Riesgos</h4>
+            <p>"Nadie en la agencia tiene tiempo de leer una tabla llena de números. El cerebro humano procesa imágenes 60.000 veces más rápido que el texto. Transformaremos nuestras tablas en Gráficos de Barras (para variables discretas) y en Gráficos de Sectores (los 'quesitos', perfectos para porcentajes). Para el quesito, la circunferencia tiene 360 grados, que habrá que repartir justamente."</p>
+        </div>
+
+        <div class="card solved-card">
+            <h4>💡 Ejercicio Resuelto Paso a Paso (Modelado)</h4>
+            <p><strong>Misión:</strong> Tienes un dato que representa el 30% de las respuestas ($h_i = 0.30$). ¿Cuántos grados ($\alpha$) ocupará en un gráfico de sectores circulares?</p>
+            <ol>
+                <li><strong>El principio de proporcionalidad:</strong> Todo el círculo ($360^\circ$) representa el Total ($N$, o el $1$ en frecuencia relativa).</li>
+                <li><strong>Fórmula directa:</strong> $\alpha_i = h_i \cdot 360^\circ$.</li>
+                <li><strong>Cálculo:</strong> $\alpha = 0.30 \cdot 360 = 108^\circ$.</li>
+                <li><strong>Trazado:</strong> Con un transportador de ángulos, se dibujará un 'quesito' de $108^\circ$ de apertura.</li>
+            </ol>
+        </div>
+
+        <div class="card roadmap-card">
+            <h4>⏱️ Roadmap Card</h4>
+            <ul>
+                <li><strong>00'-15':</strong> Repaso rápido: Eje X (Datos), Eje Y (Frecuencia Absoluta).</li>
+                <li><strong>15'-35':</strong> Trazado guiado de un Gráfico de Barras y un Polígono de Frecuencias.</li>
+                <li><strong>35'-50':</strong> El Gráfico de Sectores. Explicar el uso del transportador de ángulos y la fórmula $\alpha = f_i \cdot 360 / N$.</li>
+                <li><strong>50'-55':</strong> Cuándo usar cada uno (Sectores para encuestas/cualitativas, Barras para números).</li>
+            </ul>
+        </div>
+
+        <div class="card homework-card">
+            <h4>🏠 Tarea para Casa (Trabajo de Campo)</h4>
+            <p><strong>Informe Visual:</strong> Con la tabla que creaste ayer (colores favoritos), dibuja un gráfico de barras utilizando una regla. Pon colores a cada barra.</p>
+        </div>
+
+        <!-- SESIÓN 3 -->
+        <hr style="border-top: 3px solid var(--azul); margin: 30px 0;">
+        <h3>Sesión 3: El Centro de Gravedad (Media, Moda y Mediana)</h3>
+
+        <div class="card teacher-card">
+            <h4>🎙️ Teacher Card: Resumiendo a la Población</h4>
+            <p>"Si el General nos pregunta '¿Cuál es la nota general de la tropa?', no podemos recitarle 500 notas. Necesitamos 'Parámetros de Centralización'. Le daremos la <em>Moda</em> (la nota que más se repite), la <em>Media</em> (el promedio aritmético de toda la clase) y la <em>Mediana</em> (la nota que deja exactamente al 50% de la tropa por debajo y al 50% por encima)."</p>
+        </div>
+
+        <div class="card solved-card">
+            <h4>💡 Ejercicio Resuelto Paso a Paso (Modelado)</h4>
+            <p><strong>Misión:</strong> Analizar las siguientes notas de un escuadrón: 4, 7, 7, 2, 9.</p>
+            <ol>
+                <li><strong>Moda (Mo):</strong> El número que más se repite. En este caso, el $7$ aparece dos veces. $\rightarrow Mo = 7$.</li>
+                <li><strong>Media ($\bar{x}$):</strong> Sumar todo y dividir entre el total ($N=5$).<br> $\bar{x} = \frac{4+7+7+2+9}{5} = \frac{29}{5} = 5.8$.</li>
+                <li><strong>Mediana (Me) - CUIDADO:</strong> ¡No se puede coger el del medio tal cual! Hay que ordenarlos de menor a mayor primero: 2, 4, <strong>7</strong>, 7, 9.</li>
+                <li>El número que queda exactamente en el centro es el $7$. $\rightarrow Me = 7$.</li>
+            </ol>
+        </div>
+
+        <div class="card roadmap-card">
+            <h4>⏱️ Roadmap Card</h4>
+            <ul>
+                <li><strong>00'-15':</strong> Definición formal de Moda, Media y Mediana.</li>
+                <li><strong>15'-30':</strong> Cálculo directo con listas de datos sin agrupar. La trampa de la mediana (olvidar ordenarlos).</li>
+                <li><strong>30'-45':</strong> Cálculo de la Media desde una Tabla de Frecuencias. (Añadir columna $x_i \cdot f_i$). Fórmula: $\bar{x} = \frac{\sum (x_i \cdot f_i)}{N}$.</li>
+                <li><strong>45'-55':</strong> Qué pasa con la mediana si la lista es par (se hace la media de los dos centrales).</li>
+            </ul>
+        </div>
+
+        <div class="card homework-card">
+            <h4>🏠 Tarea para Casa (Trabajo de Campo)</h4>
+            <p><strong>Evaluación de Rendimiento:</strong> Tienes la siguiente lista de pulsaciones en reposo: 60, 65, 80, 60, 75, 70. Calcula la Moda, la Media y la Mediana.</p>
+        </div>
+
+        <!-- SESIÓN 4 -->
+        <hr style="border-top: 3px solid var(--azul); margin: 30px 0;">
+        <h3>Sesión 4: El Nivel de Caos (Dispersión y Rango)</h3>
+
+        <div class="card roadmap-card">
+            <h4>⏱️ Roadmap Card</h4>
+            <ul>
+                <li><strong>00'-15':</strong> El problema de la Media: "Si tú te comes dos pollos y yo ninguno, la estadística dice que nos hemos comido un pollo cada uno, pero yo estoy muerto de hambre". La media engaña si los datos están muy dispersos.</li>
+                <li><strong>15'-30':</strong> Concepto de Rango o Amplitud: $Dato_{Max} - Dato_{Min}$.</li>
+                <li><strong>30'-45':</strong> Mención a variables continuas (Agrupación en Intervalos). Concepto de Marca de Clase (el punto medio del intervalo).</li>
+                <li><strong>45'-55':</strong> Ejercicios comparativos: dos grupos con la misma media pero distinto rango.</li>
+            </ul>
+        </div>
+
+        <div class="card solved-card">
+            <h4>💡 Ejercicio Resuelto Paso a Paso (Modelado)</h4>
+            <p><strong>Misión:</strong> El Escuadrón A tiene notas: 5, 5, 5, 5, 5. El Escuadrón B tiene notas: 0, 0, 5, 10, 10. Compara ambos.</p>
+            <ol>
+                <li><strong>Media Escuadrón A:</strong> $25/5 = 5$. <strong>Media B:</strong> $25/5 = 5$. (Tienen la misma media).</li>
+                <li><strong>Rango A:</strong> $Max - Min = 5 - 5 = 0$. (Cero dispersión, grupo ultra-homogéneo).</li>
+                <li><strong>Rango B:</strong> $Max - Min = 10 - 0 = 10$. (Dispersión máxima, grupo heterogéneo y caótico).</li>
+                <li><strong>Veredicto:</strong> La media no sirve para definir al Escuadrón B. Es necesario informar siempre del nivel de "caos" (Rango).</li>
+            </ol>
+        </div>
+
+        <div class="card homework-card">
+            <h4>🏠 Tarea para Casa (Trabajo de Campo)</h4>
+            <p><strong>Temperaturas Planetarias:</strong> En el planeta Alfa la temperatura varía entre -10ºC y 40ºC. En el planeta Beta, entre 15ºC y 25ºC. Calcula el Rango de temperaturas de cada planeta. ¿Cuál es más extremo?</p>
+        </div>
+
+        <!-- SESIÓN 5 -->
+        <hr style="border-top: 3px solid var(--azul); margin: 30px 0;">
+        <h3>Sesión 5: Entrando en la Matriz (Experimentos Aleatorios y Sucesos)</h3>
+
+        <div class="card teacher-card">
+            <h4>🎙️ Teacher Card: Prediciendo el Futuro</h4>
+            <p>"Agentes, la estadística estudia el pasado. La Probabilidad estudia el FUTURO. Al tirar un dado, ¿podemos saber qué va a salir? No, es un fenómeno <em>Aleatorio</em>. Hoy cartografiaremos todos los futuros posibles. A la lista de todos los resultados posibles la llamaremos 'Espacio Muestral (E)'. Y a lo que queremos que ocurra (ej: sacar un número par), lo llamaremos 'Suceso'."</p>
+        </div>
+
+        <div class="card solved-card">
+            <h4>💡 Ejercicio Resuelto Paso a Paso (Modelado)</h4>
+            <p><strong>Misión:</strong> Lanzamos un dado cúbico de 6 caras normal. Define el Espacio Muestral, un suceso Seguro, un suceso Imposible y el suceso $A =$ "sacar más de 4".</p>
+            <ol>
+                <li><strong>Espacio Muestral (E):</strong> Todos los futuros posibles. $E = \{1, 2, 3, 4, 5, 6\}$.</li>
+                <li><strong>Suceso Seguro:</strong> Algo que pasará al 100%. Ej: "Sacar un número menor que 10".</li>
+                <li><strong>Suceso Imposible:</strong> Algo que jamás pasará. Ej: "Sacar un 8".</li>
+                <li><strong>Suceso A ("más de 4"):</strong> Elementos del espacio muestral que cumplen la condición. ¡Ojo, "más de 4" no incluye al 4!<br> $A = \{5, 6\}$.</li>
+            </ol>
+        </div>
+
+        <div class="card roadmap-card">
+            <h4>⏱️ Roadmap Card</h4>
+            <ul>
+                <li><strong>00'-15':</strong> Experimento Determinista (soltar una piedra -> cae) vs Aleatorio (tirar un dado).</li>
+                <li><strong>15'-30':</strong> Nomenclatura matemática: Espacio Muestral ($E$) y Llaves para conjuntos $\{ ... \}$.</li>
+                <li><strong>30'-45':</strong> Tipos de Sucesos: Elementales (un solo resultado), Compuestos (varios resultados), Seguros e Imposibles.</li>
+                <li><strong>45'-55':</strong> Juego de inventar sucesos raros con barajas de cartas españolas.</li>
+            </ul>
+        </div>
+
+        <div class="card homework-card">
+            <h4>🏠 Tarea para Casa (Trabajo de Campo)</h4>
+            <p><strong>Extracción Ciega:</strong> Tenemos una urna con 3 bolas rojas, 2 azules y 1 verde. Escribe el Espacio Muestral ($E$). Inventa un suceso que sea Imposible.</p>
+        </div>
+
+        <!-- SESIÓN 6 -->
+        <hr style="border-top: 3px solid var(--azul); margin: 30px 0;">
+        <h3>Sesión 6: La Ley del Oráculo (Regla de Laplace)</h3>
+
+        <div class="card roadmap-card">
+            <h4>⏱️ Roadmap Card</h4>
+            <ul>
+                <li><strong>00'-15':</strong> Enunciado de la Ley de Laplace: Probabilidad = (Casos Favorables) / (Casos Posibles). *Solo válida si todos los sucesos son equiprobables (misma posibilidad de salir)*.</li>
+                <li><strong>15'-30':</strong> Formas de expresar la probabilidad: Fracción (1/2), Decimal (0.5) o Porcentaje (50%). Cero es imposible, Uno es seguro.</li>
+                <li><strong>30'-45':</strong> Problemas clásicos de urnas, dados y cartas.</li>
+                <li><strong>45'-55':</strong> El Suceso Contrario ($\bar{A}$). La probabilidad de que llueva + la probabilidad de que NO llueva siempre suma 1 (o 100%). $P(\bar{A}) = 1 - P(A)$.</li>
+            </ul>
+        </div>
+
+        <div class="card solved-card">
+            <h4>💡 Ejercicio Resuelto Paso a Paso (Modelado)</h4>
+            <p><strong>Misión:</strong> En una baraja española de 40 cartas, calculamos la probabilidad de extraer un Rey, y la probabilidad de extraer una carta de Copas.</p>
+            <ol>
+                <li><strong>Casos Posibles (Total de futuros):</strong> Hay 40 cartas en total en la baraja. $N = 40$.</li>
+                <li><strong>Probabilidad de sacar Rey, P(Rey):</strong> ¿Cuántos reyes hay (casos favorables)? Hay 4.<br> $P = \frac{4}{40}$. Simplificando la fracción: $\frac{1}{10}$. En decimal: $0.1$ (o $10\%$).</li>
+                <li><strong>Probabilidad de sacar Copas, P(Copas):</strong> ¿Cuántas copas hay? Hay 10 cartas de copas.<br> $P = \frac{10}{40}$. Simplificando: $\frac{1}{4}$. En decimal: $0.25$ (o $25\%$).</li>
+            </ol>
+        </div>
+
+        <div class="card homework-card">
+            <h4>🏠 Tarea para Casa (Trabajo de Campo)</h4>
+            <p><strong>Ruleta de Casino:</strong> Una ruleta tiene números del 1 al 10. Calcula la fracción de probabilidad de sacar un número IMPAR. ¿Y la probabilidad de sacar un número MAYOR que 8?</p>
+        </div>
+
+        <!-- ========================================================== -->
+        <!-- PROYECTO SdA DENTRO DE SdA: SESIONES 7 y 8                 -->
+        <!-- ========================================================== -->
+        <div style="background: linear-gradient(135deg, #140b1c, #4a235a); padding: 5px; border-radius: 10px; margin: 40px 0; border: 1px solid var(--oracle-text);">
+            <h2 style="color: var(--oracle-text); text-align: center; font-family: 'Courier New', monospace; margin: 10px 0;">[PROYECTO TIC]: EL DASHBOARD DEL ORÁCULO</h2>
+            <p style="color: white; text-align: center; font-size: 0.9em; margin-bottom: 20px;">Mini-SdA de 2 sesiones | Enfoque TIC (Hojas de Cálculo y Escape Room) / DUA</p>
+            
+            <div style="background: white; border-radius: 8px; padding: 20px;">
+                
+                <!-- SESIÓN 7 -->
+                <h3 style="color: var(--azul); margin-top: 0;">Sesión 7: Automatización Estadística (Laboratorio TIC)</h3>
+                
+                <div class="card roadmap-card">
+                    <h4>⏱️ Roadmap S7</h4>
+                    <ul>
+                        <li><strong>00'-10':</strong> Asignación de Roles de Agencia: <em>Data Scientist</em> (Chromebook), <em>Controlador de Fórmulas</em>, <em>Diseñador Visual</em>, <em>Supervisor</em>.</li>
+                        <li><strong>10'-45':</strong> Taller en <strong>Google Sheets / Excel</strong>. Los alumnos reciben un Excel sucio con datos de "Edad de 30 personas infectadas por un virus". Deben usar la función "Ordenar" y programar celdas para que calculen automáticamente el Total (<code>=SUMA()</code>), la Media (<code>=PROMEDIO()</code>) y la Moda (<code>=MODA()</code>). Luego generarán un "Gráfico Circular" dinámico.</li>
+                        <li><strong>45'-55':</strong> Extraer el "Dashboard" y enviarlo al Cuartel General.</li>
+                    </ul>
+                </div>
+
+                <div class="card solved-card">
+                    <h4>💡 Guía Resuelta Paso a Paso (Comandos de Hoja de Cálculo)</h4>
+                    <p><strong>Misión:</strong> Calcular automáticamente la suma total de una columna de datos.</p>
+                    <ol>
+                        <li><strong>Selección:</strong> El Data Scientist sitúa el cursor en la celda vacía al final de la columna de 'Frecuencias Absolutas' (ej: celda B12).</li>
+                        <li><strong>El Código Fuente:</strong> Teclea el signo de igual para avisar al ordenador de que viene un algoritmo matemático: <code>=SUMA(</code></li>
+                        <li><strong>El Rango:</strong> Con el ratón, arrastra desde el primer dato (B2) hasta el último (B11). El código quedará <code>=SUMA(B2:B11)</code>.</li>
+                        <li><strong>Ejecución:</strong> Pulsa Enter. La celda suma 100. Si cambias un dato arriba, la suma se actualiza sola. ¡Magia estadística!</li>
+                    </ol>
+                </div>
+
+                <div class="card dua-card">
+                    <h4>🟣 DUA Card (Múltiples formas de representación y acción)</h4>
+                    <ul>
+                        <li><strong>Pauta 5 (Tecnologías de apoyo ejecutivo):</strong> El cálculo tedioso de la Media ($\sum f_i \cdot x_i / N$) a mano genera errores de suma sistemáticos en alumnos NEAE, frustrando el objetivo real. Usar hojas de cálculo desplaza el esfuerzo de la aritmética básica hacia el <em>razonamiento y análisis de datos</em>, evaluando verdaderamente la CE2 y CE7 (Competencia Digital).</li>
+                    </ul>
+                </div>
+
+                <div class="card homework-card">
+                    <h4>🏠 Tarea para Casa (Trabajo de Campo)</h4>
+                    <p><strong>Investigación de Dashboards:</strong> Busca en los periódicos digitales una noticia que incluya un Gráfico Estadístico. Indica qué tipo de gráfico es y qué información pretende transmitir de un vistazo.</p>
+                </div>
+
+                <!-- SESIÓN 8 -->
+                <h3 style="color: var(--azul); margin-top: 30px;">Sesión 8: "Escape Room: Desactivación de Riesgo"</h3>
+                
+                <div class="card roadmap-card">
+                    <h4>⏱️ Roadmap S8</h4>
+                    <ul>
+                        <li><strong>00'-05':</strong> Briefing. "Una anomalía ha bloqueado las puertas de la Agencia. Para salir, debemos superar los firewalls de seguridad resolviendo enigmas de probabilidad bajo presión de tiempo."</li>
+                        <li><strong>05'-45':</strong> <strong>Escape Room (Genially + Forms):</strong> 
+                            <br>Reto 1: Extraer la moda de un gráfico de barras distorsionado.
+                            <br>Reto 2: Calcular Laplace de extraer una bola concreta para cortar el cable correcto.
+                            <br>Reto 3: Ley de los contrarios (Probabilidad de que el sistema NO falle).</li>
+                        <li><strong>45'-55':</strong> Puertas desbloqueadas. Coevaluación del trabajo en equipo (CE10).</li>
+                    </ul>
+                </div>
+
+                <div class="card solved-card">
+                    <h4>💡 Ejercicio Resuelto (Decodificación del Escape)</h4>
+                    <p><strong>Caja Fuerte (Reto 2):</strong> "Para abrir, introduce en porcentaje la probabilidad de sacar una bola ROJA de una caja fuerte que tiene 4 rojas, 5 azules y 1 negra."</p>
+                    <ol>
+                        <li><strong>Casos Posibles (Total):</strong> $4 + 5 + 1 = 10$ bolas en total.</li>
+                        <li><strong>Laplace (Rojas):</strong> $P = \frac{Casos Favorables}{Casos Totales} = \frac{4}{10}$.</li>
+                        <li><strong>Decimal y Porcentaje:</strong> $\frac{4}{10} = 0.4$. En porcentaje: $0.4 \cdot 100 = 40\%$.</li>
+                        <li><strong>Código candado:</strong> `40`. ¡Firewall superado!</li>
+                    </ol>
+                </div>
+
+                <div class="card homework-card">
+                    <h4>🏠 Tarea para Casa (Trabajo de Campo)</h4>
+                    <p><strong>Registro Operativo:</strong> Valora del 1 al 10 tu participación en el escape room. ¿Fuiste tú quien dio con la clave en algún momento o seguiste las directrices del equipo?</p>
+                </div>
+            </div>
+        </div>
+        <!-- ========================================================== -->
+
+        <!-- SESIÓN 9 -->
+        <hr style="border-top: 3px solid var(--azul); margin: 30px 0;">
+        <h3>Sesión 9: Líneas Temporales Alternas (Diagramas de Árbol y Probabilidad Compuesta)</h3>
+
+        <div class="card teacher-card">
+            <h4>🎙️ Teacher Card: El Multiverso de Sucesos</h4>
+            <p>"Hasta ahora tirábamos un solo dado o sacábamos una sola bola. Pero, ¿qué ocurre si lanzamos DOS monedas a la vez? Las posibilidades se multiplican. Para no perdernos en el multiverso, usaremos el <em>Diagrama de Árbol</em>. Cada rama es un suceso, y si seguimos el camino de la rama multiplicaremos sus probabilidades."</p>
+        </div>
+
+        <div class="card solved-card">
+            <h4>💡 Ejercicio Resuelto Paso a Paso (Modelado)</h4>
+            <p><strong>Misión:</strong> Lanzas dos monedas al aire. Haz el árbol y calcula la probabilidad de sacar dos CARAS.</p>
+            <ol>
+                <li><strong>Primer nivel (Moneda 1):</strong> Dibujamos un punto y sacamos 2 ramas. Una para CARA (C) con probabilidad $1/2$, y otra para CRUZ (X) con prob. $1/2$.</li>
+                <li><strong>Segundo nivel (Moneda 2):</strong> Desde el final de la rama de CARA, sacamos otras 2 ramas (C y X, también con $1/2$ y $1/2$). Lo mismo desde la rama de CRUZ inferior.</li>
+                <li><strong>Cálculo:</strong> Queremos la ruta que va por la rama "CARA" y luego otra vez por la rama "CARA". Multiplicamos los valores de esa ruta matemática.<br> $P(C, C) = \frac{1}{2} \cdot \frac{1}{2} = \frac{1}{4}$.</li>
+                <li><strong>Solución:</strong> Hay un $25\%$ de probabilidad de sacar dos caras ($0.25$).</li>
+            </ol>
+        </div>
+
+        <div class="card roadmap-card">
+            <h4>⏱️ Roadmap Card</h4>
+            <ul>
+                <li><strong>00'-20':</strong> Demostración en pizarra del diagrama de árbol. El truco de multiplicar en horizontal (y sumar en vertical si hay varias opciones válidas).</li>
+                <li><strong>20'-40':</strong> Práctica: Urna de bolas extrayendo 2 bolas CON REEMPLAZAMIENTO (la devuelves) y SIN REEMPLAZAMIENTO (si te llevas una bola roja, en la urna ahora hay una bola menos y afecta a la segunda rama).</li>
+                <li><strong>40'-55':</strong> Repaso general para la Auditoría Final de mañana.</li>
+            </ul>
+        </div>
+
+        <div class="card homework-card">
+            <h4>🏠 Tarea para Casa (Trabajo de Campo)</h4>
+            <p><strong>Cruce de Datos:</strong> Dibuja el diagrama de árbol de tener 3 hijos (niño/niña asumiendo 50% de prob). ¿Cuántas rutas posibles salen al final del árbol?</p>
+        </div>
+
+        <!-- SESIÓN 10 -->
+        <hr style="border-top: 3px solid var(--azul); margin: 30px 0;">
+        <h3>Sesión 10: Auditoría de Riesgos (Examen Final)</h3>
+
+        <div class="card roadmap-card">
+            <h4>⏱️ Roadmap Card</h4>
+            <ul>
+                <li><strong>00'-10':</strong> Disposición en protocolo de máxima seguridad. Reparto de las calculadoras y los cuestionarios de evaluación.</li>
+                <li><strong>10'-50':</strong> Desarrollo de la "Auditoría de Riesgos" (Prueba Escrita Individual, Anexo).</li>
+                <li><strong>50'-55':</strong> Entrega de la prueba y cumplimentación de la Diana de Autoevaluación del Analista.</li>
+            </ul>
+        </div>
+
+        <div class="card solved-card">
+            <h4>💡 Caso de Estudio: Criterios de Corrección (Para Tribunal)</h4>
+            <p><strong>Ejemplo de respuesta excelente (4 Puntos CE8 Comunicación):</strong><br>
+            A la hora de aplicar Laplace, un alumno básico pondrá directamente "3/10". Un alumno de excelencia escribirá: "Espacio Muestral E={...}, Casos Favorables = 3, Casos Totales = 10. $P(Suceso) = 3/10 = 0.3 = 30\%$". Además, si es imposible, redactará: "Probabilidad 0% ya que es un suceso imposible". Este rigor comunica el sentido estocástico de manera impecable.
+            </p>
+        </div>
+
+        <div class="card homework-card">
+            <h4>🏠 Tarea para Casa (Trabajo de Campo)</h4>
+            <p><strong>Fin de Transmisión:</strong> La Agencia Oráculo cierra operaciones. Tu capacidad analítica ha salvado a la ciudad. ¡Buen trabajo, agente!</p>
+        </div>
+
+    </section>
+
+    <!-- SECCIÓN DE CALIFICACIÓN -->
+    <section id="evaluacion">
+        <h2>Matriz de Calificación de Oráculo</h2>
+        
+        <div class="grid-2">
+            <div>
+                <h3>Ponderaciones del Expediente (LOMLOE)</h3>
+                <table>
+                    <tr><th>Instrumento</th><th>Peso (%)</th><th>CE Evaluadas</th></tr>
+                    <tr><td>Auditoría Final (Examen - S10)</td><td>40%</td><td>CE 1, CE 2, CE 7, CE 8</td></tr>
+                    <tr><td>Proyecto TIC "Dashboard / Escape"</td><td>25%</td><td>CE 1, CE 7, CE 8, CE 10</td></tr>
+                    <tr><td>Dossier Analítico (Tareas Cuaderno)</td><td>25%</td><td>CE 1, CE 7</td></tr>
+                    <tr><td>Diana de Evaluación (Actitud/DUA)</td><td>10%</td><td>CE 9, CE 10</td></tr>
+                </table>
+            </div>
+            <div>
+                <h3>Diana de Autoevaluación del Analista</h3>
+                <ul style="list-style-type: none; padding: 0;">
+                    <li>🎯 1. Construyo tablas de frecuencias y entiendo sus columnas. (1-4)</li>
+                    <li>🎯 2. Sé calcular la Media, Moda y Mediana de una lista de datos. (1-4)</li>
+                    <li>🎯 3. Aplico la Regla de Laplace ($Favorables/Posibles$) correctamente. (1-4)</li>
+                    <li>🎯 4. Entiendo la diferencia entre suceso Seguro e Imposible. (1-4)</li>
+                    <li>🎯 5. Doy las probabilidades en forma de Porcentaje ($\%$) o decimal. (1-4)</li>
+                </ul>
+            </div>
+        </div>
+
+        <h3>Rúbrica Específica: Sentido Estocástico y Datos</h3>
+        <table>
+            <tr>
+                <th>Criterio</th>
+                <th>Avanzado (4)</th>
+                <th>Intermedio (3)</th>
+                <th>Básico (2)</th>
+                <th>En desarrollo (1)</th>
+            </tr>
+            <tr>
+                <td><strong>Análisis de Datos (CE1, CE2)</strong></td>
+                <td>Calcula Media, Moda, Mediana y Rango sin fallos. Organiza datos en tablas perfectas, comprobando que las sumas de $f_i$ y $h_i$ cuadren.</td>
+                <td>Calcula bien la moda y media, pero a veces olvida ordenar los datos de menor a mayor antes de buscar la Mediana.</td>
+                <td>Solo sabe calcular la Media sumando todo. Se pierde si los datos vienen agrupados en una tabla de frecuencias.</td>
+                <td>Confunde media con moda. No logra hacer el recuento de un conjunto de datos desordenado.</td>
+            </tr>
+            <tr>
+                <td><strong>Probabilidad e Incertidumbre (CE7, CE8)</strong></td>
+                <td>Define espacios muestrales complejos (2 dados, monedas). Aplica Laplace y la ley del contrario expresando en $\%$. Construye árboles de decisión.</td>
+                <td>Aplica Laplace bien en sucesos simples (un dado o una urna). Falla ocasionalmente al plantear un diagrama de árbol de 2 ramas.</td>
+                <td>Reconoce los casos totales, pero se lía contando los favorables (ej: no sabe cuántas cartas de copas hay en la baraja).</td>
+                <td>Pone probabilidades mayores que 1 (ej: 4/3). No comprende que la probabilidad es una fracción del total.</td>
+            </tr>
+            <tr>
+                <td><strong>Uso de TIC y Equipo (CE7, CE10)</strong></td>
+                <td>Programa fórmulas en Hojas de Cálculo de forma autónoma. Lidera con empatía la resolución de enigmas en el Escape Room.</td>
+                <td>Sigue los pasos en el software de hojas de cálculo con guía. Participa activamente en el trabajo grupal.</td>
+                <td>Se bloquea ante la hoja de cálculo. En el escape room toma un papel secundario sin opinar en las decisiones.</td>
+                <td>Ignora las directrices informáticas y muestra actitudes conflictivas o nula aportación al equipo.</td>
+            </tr>
+        </table>
+    </section>
+
+    <!-- SALA DE SIMULACIÓN -->
+    <section id="simulacion">
+        <h2>Simulador de Predicción (Terminal Oráculo)</h2>
+        <p>Valida tus informes estocásticos con estos 20 retos. Haz clic en "Desencriptar Dato" para revisar la respuesta de la IA.</p>
+
+        <!-- NIVEL CADETE -->
+        <div class="sim-level">
+            <h3>🛡️ Nivel Analista Base - Parámetros Simples y Sucesos</h3>
+            
+            <div class="ejercicio">
+                <p><strong>BAS-01. Clasificación:</strong> ¿Qué tipo de variable estadística es "El número de calzado que usan los soldados"?</p>
+                <button class="btn-blueprint" onclick="toggleSolution('sol-bas01')">>> Desencriptar Dato</button>
+                <div id="sol-bas01" class="terminal-solution">
+                    > Es un número, por lo tanto Cuantitativa.<br>
+                    > Como solo toma números aislados (38, 39, 40) y no hay talla "39.1415", es Cuantitativa Discreta.
+                </div>
+            </div>
+
+            <div class="ejercicio">
+                <p><strong>BAS-02. Frecuencias:</strong> En una muestra de 50 coches, 15 son blancos. ¿Cuál es su Frecuencia Absoluta ($f_i$) y su Frecuencia Relativa ($h_i$)?</p>
+                <button class="btn-blueprint" onclick="toggleSolution('sol-bas02')">>> Desencriptar Dato</button>
+                <div id="sol-bas02" class="terminal-solution">
+                    > Frec. Absoluta ($f_i$) = El conteo real = 15.<br>
+                    > Frec. Relativa ($h_i$) = $15 / 50 = 0.3$. (Representa un 30%).
+                </div>
+            </div>
+
+            <div class="ejercicio">
+                <p><strong>BAS-03. La Moda Rápida:</strong> Edades de un grupo: 12, 13, 12, 14, 12, 15. ¿Cuál es la Moda?</p>
+                <button class="btn-blueprint" onclick="toggleSolution('sol-bas03')">>> Desencriptar Dato</button>
+                <div id="sol-bas03" class="terminal-solution">
+                    > La moda es el dato con mayor frecuencia absoluta.<br>
+                    > El 12 aparece tres veces. Moda = 12.
+                </div>
+            </div>
+
+            <div class="ejercicio">
+                <p><strong>BAS-04. La Media Básica:</strong> Halla la Media de goles marcados: 2, 0, 4, 2.</p>
+                <button class="btn-blueprint" onclick="toggleSolution('sol-bas04')">>> Desencriptar Dato</button>
+                <div id="sol-bas04" class="terminal-solution">
+                    > Media ($\bar{x}$) = Suma / N<br>
+                    > $\bar{x} = \frac{2+0+4+2}{4} = \frac{8}{4} = 2$ goles por partido.
+                </div>
+            </div>
+
+            <div class="ejercicio">
+                <p><strong>BAS-05. Espacio Muestral:</strong> Se lanza una moneda ordinaria. Escribe el Espacio Muestral (E).</p>
+                <button class="btn-blueprint" onclick="toggleSolution('sol-bas05')">>> Desencriptar Dato</button>
+                <div id="sol-bas05" class="terminal-solution">
+                    > Conjunto de todos los resultados posibles.<br>
+                    > E = { Cara, Cruz }.
+                </div>
+            </div>
+
+            <div class="ejercicio">
+                <p><strong>BAS-06. Laplace Nivel 1:</strong> Al tirar un dado de 6 caras, ¿cuál es la probabilidad de sacar un 5?</p>
+                <button class="btn-blueprint" onclick="toggleSolution('sol-bas06')">>> Desencriptar Dato</button>
+                <div id="sol-bas06" class="terminal-solution">
+                    > Casos Totales = 6.<br>
+                    > Casos Favorables = 1 (solo hay un cinco en el dado).<br>
+                    > P(sacar 5) = $1 / 6$.
+                </div>
+            </div>
+
+            <div class="ejercicio">
+                <p><strong>BAS-07. Sucesos Extremos:</strong> En una urna con 4 bolas rojas, di un Suceso Seguro y un Suceso Imposible.</p>
+                <button class="btn-blueprint" onclick="toggleSolution('sol-bas07')">>> Desencriptar Dato</button>
+                <div id="sol-bas07" class="terminal-solution">
+                    > Suceso Seguro: "Sacar una bola roja". (Probabilidad 1).<br>
+                    > Suceso Imposible: "Sacar una bola verde". (Probabilidad 0).
+                </div>
+            </div>
+        </div>
+
+        <!-- NIVEL OFICIAL -->
+        <div class="sim-level">
+            <h3 style="background-color: var(--naranja);">⚓ Nivel Especialista - Gráficos, Dispersión y Laplace Combinado</h3>
+            
+            <div class="ejercicio">
+                <p><strong>ESP-08. El Gráfico de Sectores:</strong> Una variable tiene frecuencia relativa $h_i = 0.25$. ¿Cuántos grados ($\alpha$) de amplitud tendrá su "quesito" en el diagrama de sectores?</p>
+                <button class="btn-blueprint" onclick="toggleSolution('sol-esp08')">>> Desencriptar Dato</button>
+                <div id="sol-esp08" class="terminal-solution">
+                    > Fórmula: $\alpha = h_i \cdot 360^\circ$<br>
+                    > $\alpha = 0.25 \cdot 360 = 90^\circ$. (Es exactamente un cuarto de círculo, ángulo recto).
+                </div>
+            </div>
+
+            <div class="ejercicio">
+                <p><strong>ESP-09. La Trampa de la Mediana:</strong> Calcula la Mediana de las notas: 8, 2, 5, 9, 3.</p>
+                <button class="btn-blueprint" onclick="toggleSolution('sol-esp09')">>> Desencriptar Dato</button>
+                <div id="sol-esp09" class="terminal-solution">
+                    > Paso 1 CRÍTICO: Ordenar de menor a mayor. $\rightarrow$ 2, 3, 5, 8, 9.<br>
+                    > Paso 2: Coger el del centro exacto. <br>
+                    > Mediana (Me) = 5.
+                </div>
+            </div>
+
+            <div class="ejercicio">
+                <p><strong>ESP-10. Mediana Par:</strong> Calcula la mediana de: 1, 3, 6, 8, 9, 10.</p>
+                <button class="btn-blueprint" onclick="toggleSolution('sol-esp10')">>> Desencriptar Dato</button>
+                <div id="sol-esp10" class="terminal-solution">
+                    > Ya están ordenados. Pero hay $N=6$ datos (par).<br>
+                    > Los dos del centro son el 6 y el 8.<br>
+                    > Hacemos su media: $(6+8)/2 = 7$.<br>
+                    > Mediana (Me) = 7.
+                </div>
+            </div>
+
+            <div class="ejercicio">
+                <p><strong>ESP-11. Rango de Dispersión:</strong> Se han medido los saltos de un atleta: 4.5m, 4.2m, 4.8m, 4.1m. Calcula el Rango.</p>
+                <button class="btn-blueprint" onclick="toggleSolution('sol-esp11')">>> Desencriptar Dato</button>
+                <div id="sol-esp11" class="terminal-solution">
+                    > Fórmula: Dato Mayor - Dato Menor.<br>
+                    > $4.8 - 4.1 = 0.7$ m.<br>
+                    > El Rango de dispersión es de $0.7$ metros.
+                </div>
+            </div>
+
+            <div class="ejercicio">
+                <p><strong>ESP-12. Extracción de Urnas:</strong> Una urna tiene 5 bolas blancas, 3 negras y 2 verdes. ¿Probabilidad de sacar una bola Negra?</p>
+                <button class="btn-blueprint" onclick="toggleSolution('sol-esp12')">>> Desencriptar Dato</button>
+                <div id="sol-esp12" class="terminal-solution">
+                    > Casos Totales = $5 + 3 + 2 = 10$ bolas.<br>
+                    > Casos Favorables = 3 negras.<br>
+                    > P(Negra) = $3 / 10 = 0.3 = 30\%$.
+                </div>
+            </div>
+
+            <div class="ejercicio">
+                <p><strong>ESP-13. Riesgo de Baraja:</strong> En la baraja española de 40 cartas, hay 4 palos (Oros, Copas, Espadas, Bastos) y 3 figuras por palo (Sota, Caballo, Rey). Calcula la Probabilidad de extraer un "Oros".</p>
+                <button class="btn-blueprint" onclick="toggleSolution('sol-esp13')">>> Desencriptar Dato</button>
+                <div id="sol-esp13" class="terminal-solution">
+                    > Casos Totales = 40 cartas.<br>
+                    > Cada palo tiene 10 cartas (del 1 al 7 + 3 figuras). Luego hay 10 cartas de Oros.<br>
+                    > P(Oros) = $10 / 40 = 1/4 = 0.25 = 25\%$.
+                </div>
+            </div>
+
+            <div class="ejercicio">
+                <p><strong>ESP-14. Probabilidad Combinada (O):</strong> Con la misma baraja de 40. Probabilidad de sacar "Un As o una Figura".</p>
+                <button class="btn-blueprint" onclick="toggleSolution('sol-esp14')">>> Desencriptar Dato</button>
+                <div id="sol-esp14" class="terminal-solution">
+                    > Casos favorables de AS = 4 (uno por cada palo).<br>
+                    > Casos favorables de FIGURAS = $3 \cdot 4$ palos = 12.<br>
+                    > Como sirven ambos (letra "O" matemática, suma), los sumamos: $4 + 12 = 16$ cartas ganadoras.<br>
+                    > P(As o Figura) = $16 / 40$. Simplificando entre 8: $2 / 5 = 40\%$.
+                </div>
+            </div>
+        </div>
+
+        <!-- NIVEL COMANDANTE -->
+        <div class="sim-level">
+            <h3 style="background-color: var(--gris-oscuro);">🚀 Nivel Director Oráculo - Árboles, Contrarios y Agrupados</h3>
+            
+            <div class="ejercicio">
+                <p><strong>DIR-15. Media Ponderada:</strong> En una tabla de frecuencias el dato $x=2$ se repite 5 veces ($f=5$), y el dato $x=4$ se repite 10 veces ($f=10$). Calcula la Media Global.</p>
+                <button class="btn-blueprint" onclick="toggleSolution('sol-dir15')">>> Desencriptar Dato</button>
+                <div id="sol-dir15" class="terminal-solution">
+                    > N = Total de datos = $5 + 10 = 15$.<br>
+                    > Multiplicamos $x_i \cdot f_i$ y lo sumamos:<br>
+                    > $(2 \cdot 5) + (4 \cdot 10) = 10 + 40 = 50$.<br>
+                    > Media ($\bar{x}$) = $\frac{50}{15} \approx 3.33$.
+                </div>
+            </div>
+
+            <div class="ejercicio">
+                <p><strong>DIR-16. Ingeniería Inversa (Media con incógnita):</strong> La media de las notas de Pedro es 6. Sus notas son: 4, 8, 7 y $x$ (nota perdida). ¿Cuál era la nota perdida?</p>
+                <button class="btn-blueprint" onclick="toggleSolution('sol-dir16')">>> Desencriptar Dato</button>
+                <div id="sol-dir16" class="terminal-solution">
+                    > Planteamos la ecuación de la media con N=4 datos:<br>
+                    > $\frac{4+8+7+x}{4} = 6$<br>
+                    > $\frac{19+x}{4} = 6 \rightarrow 19+x = 24 \rightarrow x = 24-19 \rightarrow x = 5$.<br>
+                    > La nota perdida era un 5.
+                </div>
+            </div>
+
+            <div class="ejercicio">
+                <p><strong>DIR-17. La Ley del Contrario ($\bar{A}$):</strong> Sabemos que la probabilidad de que una misión de rescate fracase es de $0.15$ ($15\%$). ¿Cuál es la probabilidad matemática de que tenga ÉXITO, sin hacer cálculos raros?</p>
+                <button class="btn-blueprint" onclick="toggleSolution('sol-dir17')">>> Desencriptar Dato</button>
+                <div id="sol-dir17" class="terminal-solution">
+                    > El Éxito es el "Suceso Contrario" al Fracaso. Siempre suman 1 (o 100%).<br>
+                    > $P(\text{Exito}) = 1 - P(\text{Fracaso}) = 1 - 0.15 = 0.85$.<br>
+                    > La probabilidad de éxito es del $85\%$.
+                </div>
+            </div>
+
+            <div class="ejercicio">
+                <p><strong>DIR-18. El Multiverso Básico (Árbol):</strong> Se lanzan dos dados cúbicos (del 1 al 6). ¿Cuántas combinaciones (Casos Totales) se forman en el árbol de decisión conjunto?</p>
+                <button class="btn-blueprint" onclick="toggleSolution('sol-dir18')">>> Desencriptar Dato</button>
+                <div id="sol-dir18" class="terminal-solution">
+                    > Regla de la Multiplicación de Ramas.<br>
+                    > El dado 1 aporta 6 ramas. Cada una de esas 6 ramas se abre en otras 6 ramas por el dado 2.<br>
+                    > Casos Totales = $6 \cdot 6 = 36$ combinaciones diferentes posibles.
+                </div>
+            </div>
+
+            <div class="ejercicio">
+                <p><strong>DIR-19. Extracción SIN Reemplazamiento:</strong> Urna con 3 bolas Rojas y 2 Blancas. Sacamos una bola, ES ROJA. No la devolvemos. Sacamos otra bola. ¿Cuál es la probabilidad de que la segunda bola sea Blanca?</p>
+                <button class="btn-blueprint" onclick="toggleSolution('sol-dir19')">>> Desencriptar Dato</button>
+                <div id="sol-dir19" class="terminal-solution">
+                    > Situación Inicial (N=5). Pero al sacar una Roja y no devolverla, la realidad cambia.<br>
+                    > Situación Nueva Urna: Quedan 2 Rojas y 2 Blancas. (N=4 bolas en total).<br>
+                    > Casos Favorables (Blancas) = 2.<br>
+                    > P(Segunda Blanca) = $2 / 4 = 1/2 = 50\%$.
+                </div>
+            </div>
+
+            <div class="ejercicio">
+                <p><strong>DIR-20. Reto del Arquitecto DUA:</strong> (Metacognición Analítica) En la lotería nacional (bolas del 00000 al 99999), ¿es más probable que salga el número 33333 o el 84729? Razona matemáticamente tu respuesta.</p>
+                <button class="btn-blueprint" onclick="toggleSolution('sol-dir20')">>> Desencriptar Dato</button>
+                <div id="sol-dir20" class="terminal-solution">
+                    > El cerebro humano percibe el 33333 como "un patrón raro", pero a nivel de Laplace:<br>
+                    > Hay un único boleto con 33333. $P = 1 / 100.000$<br>
+                    > Hay un único boleto con 84729. $P = 1 / 100.000$<br>
+                    > Tienen EXACTAMENTE la misma probabilidad de salir. La aversión psicológica a los patrones es un sesgo cognitivo, no una ley matemática.
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ANEXO: EXAMEN FINAL (LISTO PARA IMPRESIÓN) -->
+    <section id="examen" style="border: 2px solid #000; padding: 40px; background-color: #fff;">
+        <h2 style="text-align: center; color: black; border-bottom: 2px solid #000; padding-bottom: 10px; font-family: 'Courier New', Courier, monospace;">AUDITORÍA DE RIESGOS (ESTADÍSTICA Y PROBABILIDAD)</h2>
+        <div style="display: flex; justify-content: space-between; margin-bottom: 30px; font-weight: bold; font-family: sans-serif;">
+            <span>Nombre del Analista: _____________________________________</span>
+            <span>Fecha: ___/___/20__</span>
+            <span>Unidad: 2º ESO ___</span>
+        </div>
+
+        <p style="font-family: sans-serif; color: #555;"><em>INSTRUCCIONES DEL ORÁCULO: Para la evaluación de Laplace, escribe siempre la fracción de Favorables/Posibles antes de pasar a porcentaje. El uso de calculadora está autorizado.</em></p>
+
+        <div style="margin-top: 30px;">
+            <p><strong>1. (2 Ptos) Clasificación y Tabulación de Datos.</strong></p>
+            <p>Se ha preguntado a 20 agentes el número de horas que han dormido durante la misión de vigilancia. Las respuestas han sido:</p>
+            <p>7, 8, 8, 6, 7, 7, 5, 8, 7, 6, 8, 7, 6, 5, 8, 7, 6, 7, 8, 7</p>
+            <p style="margin-left: 20px;">a) Construye una tabla estadística ordenando los datos de menor a mayor y calculando las columnas de Frecuencia Absoluta ($f_i$) y Frecuencia Relativa ($h_i$).</p>
+            <br><br><br><br><br>
+        </div>
+
+        <div style="margin-top: 30px;">
+            <p><strong>2. (2 Ptos) Parámetros Estadísticos.</strong> Utilizando los datos del ejercicio anterior (Horas de sueño):</p>
+            <p style="margin-left: 20px;">a) Indica razonadamente cuál es la Moda (Mo) y calcula el Rango de dispersión.</p>
+            <br><br>
+            <p style="margin-left: 20px;">b) Calcula la Media aritmética ($\bar{x}$) de horas dormidas por la tropa.</p>
+            <br><br><br>
+        </div>
+
+        <div style="margin-top: 30px;">
+            <p><strong>3. (2 Ptos) Gráficos y Porcentajes.</strong></p>
+            <p style="margin-left: 20px;">En un cuartel hay 30 agentes europeos, 50 asiáticos y 20 americanos. (Total N = 100).</p>
+            <p style="margin-left: 20px;">Si tuvieras que representar estos datos en un Gráfico de Sectores circulares, calcula cuántos GRADOS ($^\circ$) de amplitud le correspondería al "quesito" de los agentes europeos. Expresa la fórmula que has usado.</p>
+            <br><br><br><br>
+        </div>
+
+        <div style="margin-top: 30px;">
+            <p><strong>4. (2 Ptos) Evaluación de Probabilidad (Laplace Básico).</strong></p>
+            <p>De un mazo de 40 cartas (baraja española) se extrae una carta al azar.</p>
+            <p style="margin-left: 20px;">a) ¿Cuál es la probabilidad de que la carta sea una "Figura" (Sota, Caballo o Rey de cualquier palo)? Exprésalo en Porcentaje.</p>
+            <br><br>
+            <p style="margin-left: 20px;">b) Escribe un suceso que sea IMPOSIBLE en este experimento.</p>
+            <br><br><br>
+        </div>
+
+        <div style="margin-top: 30px;">
+            <p><strong>5. (2 Ptos) Nivel Experto: Sucesos Combinados (Árbol).</strong></p>
+            <p>En el armario de munición de emergencia hay una caja cerrada que contiene: 3 bengalas Rojas y 2 bengalas Azules.</p>
+            <p style="margin-left: 20px;">Un agente asustado en la oscuridad saca una bengala (no ve de qué color es) y se la guarda en el bolsillo. Acto seguido, saca una segunda bengala. Construye el diagrama de árbol de este experimento SIN reemplazamiento, y calcula la probabilidad de que ambas bengalas hayan sido ROJAS.</p>
+            <br><br><br><br><br><br>
+        </div>
+        
+        <div style="text-align: center; margin-top: 40px; border-top: 1px dashed #ccc; padding-top: 10px;">
+            <small>Sello de Visado de Agencia Oráculo: _____________________ | Evaluación de Predicción: _____ / 10</small>
+        </div>
+    </section>
+
+    <script>
+        // Función para mostrar/ocultar las soluciones del Terminal de Datos
+        function toggleSolution(id) {
+            const el = document.getElementById(id);
+            if (el.style.display === "none" || el.style.display === "") {
+                el.style.display = "block";
+                // Efecto "Flash Púrpura Hacker"
+                el.style.animation = "oracleScan 0.4s ease-out";
+            } else {
+                el.style.display = "none";
+            }
+        }
+    </script>
+    <style>
+        @keyframes oracleScan {
+            0% { opacity: 0; text-shadow: 0 0 20px #d7bde2; transform: scale(0.98); }
+            100% { opacity: 1; text-shadow: none; transform: scale(1); }
+        }
+    </style>
+</body>
+</html>

@@ -1,0 +1,663 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SdA Matemáticas 2º ESO - Misión Terra Nova (Región de Murcia)</title>
+    
+    <!-- Configuración MathJax para LaTeX -->
+    <script src="https://polyfill.io/v3/polyfill.min.js?features=es6"></script>
+    <script id="MathJax-script" async src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
+    <script>
+        window.MathJax = {
+            tex: {
+                inlineMath: [['\\(', '\\)']],
+                displayMath: [['\\[', '\\]']]
+            }
+        };
+    </script>
+
+    <style>
+        :root {
+            --azul: #1a5276;
+            --azul-claro: #ebf5fb;
+            --naranja: #d35400;
+            --naranja-claro: #fdf2e9;
+            --verde: #27ae60;
+            --verde-claro: #eaeded; 
+            --morado: #8e44ad;
+            --morado-claro: #f4ecf7;
+            --gris-oscuro: #2c3e50;
+            --blueprint-bg: #091c15; /* Tono radar verde oscuro */
+            --blueprint-text: #2ecc71; /* Texto radar verde brillante */
+        }
+
+        body {
+            font-family: 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+            line-height: 1.6;
+            color: #333;
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 20px;
+            background-color: #f4f6f7;
+        }
+
+        h1, h2, h3 { color: var(--azul); }
+        
+        .header-main {
+            text-align: center;
+            padding: 40px 20px;
+            background: linear-gradient(135deg, #2c3e50, #000000);
+            color: white;
+            border-radius: 10px;
+            margin-bottom: 30px;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.2);
+            border-bottom: 5px solid var(--verde);
+        }
+        .header-main h1 { color: var(--verde); margin: 0; font-size: 2.5em; text-transform: uppercase; letter-spacing: 2px;}
+        .header-main p { font-size: 1.2em; opacity: 0.9; }
+
+        section {
+            background: white;
+            padding: 30px;
+            border-radius: 10px;
+            margin-bottom: 30px;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.05);
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin: 20px 0;
+            font-size: 0.95em;
+        }
+        th, td { border: 1px solid #ddd; padding: 12px; text-align: left; }
+        th { background-color: var(--azul); color: white; }
+        tr:nth-child(even) { background-color: #f9f9f9; }
+
+        /* Estilos de las Tarjetas (Cards) */
+        .card {
+            padding: 20px;
+            margin-bottom: 20px;
+            border-radius: 8px;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.05);
+            page-break-inside: avoid;
+        }
+        
+        .teacher-card { border-left: 6px solid var(--naranja); background-color: var(--naranja-claro); }
+        .teacher-card h4 { color: var(--naranja); margin-top: 0; display: flex; align-items: center; }
+        
+        .roadmap-card { border-left: 6px solid var(--azul); background-color: var(--azul-claro); }
+        .roadmap-card h4 { color: var(--azul); margin-top: 0; }
+        
+        .practice-card { border-left: 6px solid var(--verde); background-color: #eafaf1; }
+        .practice-card h4 { color: var(--verde); margin-top: 0; }
+        
+        .dua-card { border-left: 6px solid var(--morado); background-color: var(--morado-claro); }
+        .dua-card h4 { color: var(--morado); margin-top: 0; }
+
+        .homework-card { border-left: 6px solid var(--gris-oscuro); background-color: #f2f3f4; }
+        .homework-card h4 { color: var(--gris-oscuro); margin-top: 0; }
+
+        /* Sala de Simulación */
+        .sim-level {
+            border: 2px solid var(--azul);
+            border-radius: 8px;
+            padding: 20px;
+            margin-bottom: 30px;
+        }
+        .sim-level h3 {
+            margin-top: 0;
+            background: var(--azul);
+            color: white;
+            display: inline-block;
+            padding: 5px 15px;
+            border-radius: 4px;
+        }
+        
+        .ejercicio { margin-bottom: 20px; border-bottom: 1px dashed #ccc; padding-bottom: 15px; }
+        .ejercicio:last-child { border-bottom: none; }
+
+        /* Estilo Blueprint/Terminal para Soluciones */
+        .btn-blueprint {
+            background-color: var(--gris-oscuro);
+            color: var(--blueprint-text);
+            border: 1px solid var(--blueprint-text);
+            padding: 8px 15px;
+            border-radius: 4px;
+            cursor: pointer;
+            font-family: 'Courier New', Courier, monospace;
+            font-weight: bold;
+            transition: all 0.3s;
+            margin-top: 10px;
+        }
+        .btn-blueprint:hover {
+            background-color: var(--blueprint-bg);
+            box-shadow: 0 0 12px var(--blueprint-text);
+        }
+        
+        .terminal-solution {
+            background-color: var(--blueprint-bg);
+            color: var(--blueprint-text);
+            font-family: 'Courier New', Courier, monospace;
+            padding: 20px;
+            border-radius: 5px;
+            margin-top: 15px;
+            display: none;
+            border: 1px solid #1f4056;
+            box-shadow: inset 0 0 10px rgba(0,0,0,0.8);
+        }
+
+        /* Utilidades */
+        .grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; }
+        .tag { display: inline-block; padding: 4px 10px; border-radius: 12px; font-size: 0.85em; font-weight: bold; margin-right: 5px; margin-bottom: 5px;}
+        .tag-stem { background-color: #3498db; color: white; }
+        .tag-cd { background-color: #e67e22; color: white; }
+        .tag-cpsaa { background-color: #9b59b6; color: white; }
+        .tag-ccl { background-color: #f1c40f; color: black; }
+
+        @media print {
+            body { background: white; padding: 0; }
+            section { box-shadow: none; border: 1px solid #ddd; margin-bottom: 20px; page-break-inside: avoid;}
+            .btn-blueprint { display: none; }
+            .terminal-solution { display: block !important; background: white; color: black; border: 1px solid #ccc; }
+        }
+    </style>
+</head>
+<body>
+
+    <div class="header-main">
+        <h1>SdA: Misión Terra Nova</h1>
+        <p>Gestión de Recursos y Supervivencia Espacial | Matemáticas 2º ESO</p>
+        <p><em>Región de Murcia (LOMLOE - Real Decreto 217/2022) - Bloque: Fracciones</em></p>
+    </div>
+
+    <!-- SECCIÓN 01: MARCO CURRICULAR Y TÉCNICO -->
+    <section id="seccion-01">
+        <h2>Sección 01: Arquitectura Curricular (LOMLOE)</h2>
+        <p><strong>Contextualización Narrativa:</strong> El planeta Tierra ha agotado sus recursos. Los alumnos forman parte de la tripulación de logística y soporte vital de la nave colonizadora <em>Terra Nova</em>. A lo largo de su viaje, deberán enfrentarse a problemas reales de la nave: fraccionar raciones de agua, comprobar equivalencias en los módulos de energía, y reparar los escudos sumando piezas fraccionarias de diferentes tamaños (denominadores). El éxito de la colonización depende de su precisión matemática.</p>
+        
+        <h3>Elementos Curriculares Estructurales</h3>
+        <table>
+            <thead>
+                <tr>
+                    <th>Competencias Específicas (CE)</th>
+                    <th>Criterios de Evaluación (Murcia)</th>
+                    <th>Saberes Básicos (A. Sentido Numérico)</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr>
+                    <td><strong>CE 1. Resolución de Problemas:</strong> Interpretar problemas organizando datos y aplicar herramientas.</td>
+                    <td>1.1. Interpretar problemas matemáticos...<br>1.2. Aplicar herramientas (algoritmos en Q).</td>
+                    <td>Números racionales en la expresión de cantidades en contextos de la vida cotidiana.</td>
+                </tr>
+                <tr>
+                    <td><strong>CE 2. Análisis y Pensamiento Crítico:</strong> Comprobar la corrección matemática.</td>
+                    <td>2.1. Comprobar la corrección matemática.<br>2.2. Validar soluciones en el contexto (ej. no puedo gastar más combustible del que tengo).</td>
+                    <td>Propiedades de las operaciones. Relaciones inversas (simplificación/amplificación).</td>
+                </tr>
+                <tr>
+                    <td><strong>CE 7. Representación:</strong> Representar conceptos y resultados visualizando ideas.</td>
+                    <td>7.1. Representar visualmente (esquemas de depósitos).<br>7.2. Seleccionar herramientas analógicas/digitales.</td>
+                    <td>Diferentes formas de representación de números racionales (recta, áreas). Comparación y ordenación.</td>
+                </tr>
+                <tr>
+                    <td><strong>CE 8. Comunicación:</strong> Comunicar con lenguaje matemático apropiado.</td>
+                    <td>8.1. Comunicar describiendo procedimientos.<br>8.2. Emplear el lenguaje matemático cotidiano ("la mitad de un tercio").</td>
+                    <td>Realización de operaciones combinadas respetando la jerarquía de las operaciones.</td>
+                </tr>
+            </tbody>
+        </table>
+
+        <h3>Competencias Clave Vinculadas</h3>
+        <div>
+            <span class="tag tag-stem">STEM 1, 2, 4</span>
+            <span class="tag tag-cd">CD 1, 3 (Creación Digital)</span>
+            <span class="tag tag-cpsaa">CPSAA 1, 5 (Aprender a Aprender / Resiliencia)</span>
+            <span class="tag tag-ccl">CCL 2, 3 (Comprensión Lectora en Problemas)</span>
+        </div>
+    </section>
+
+    <!-- MANUAL DE SESIONES -->
+    <section id="sesiones">
+        <h2>Manual de Sesiones (Bitácora de Vuelo)</h2>
+        <p>Desarrollo secuenciado de 8 sesiones de 55 minutos. El diseño promueve la transición progresiva del concepto visual al algoritmo simbólico.</p>
+
+        <!-- SESIÓN 1 -->
+        <hr style="border-top: 3px solid var(--azul); margin: 30px 0;">
+        <h3>Sesión 1: Auditoría de Carga (Concepto, Equivalencia y Simplificación)</h3>
+        
+        <div class="card teacher-card">
+            <h4>🎙️ Teacher Card: Guion del Capitán</h4>
+            <p>"Bienvenidos a la <em>Terra Nova</em>, oficiales. Hemos despegado, pero los registros de carga están dañados. Algunos sensores marcan que el depósito de agua está a \( \frac{4}{8} \), otros dicen que a \( \frac{12}{24} \), y la IA afirma que está a \( \frac{1}{2} \). ¿Quién miente? Hoy aprenderemos que el universo tiene múltiples formas de decir lo mismo. Vuestra misión es simplificar estos datos a su forma irreducible para no colapsar los ordenadores."</p>
+        </div>
+
+        <div class="card roadmap-card">
+            <h4>⏱️ Roadmap Card</h4>
+            <ul>
+                <li><strong>00'-15':</strong> Presentación narrativa. Lluvia de ideas: ¿Qué es una fracción? (Parte/Todo, Cociente, Operador).</li>
+                <li><strong>15'-30':</strong> Manipulación visual. Uso de regletas o dibujos para ver que \( 1/2 = 2/4 = 4/8 \).</li>
+                <li><strong>30'-45':</strong> Procedimiento analítico: Amplificar (multiplicar) y Simplificar (dividir). Concepto de Fracción Irreducible.</li>
+                <li><strong>45'-55':</strong> Reto rápido por equipos: Encontrar la fracción intrusa.</li>
+            </ul>
+        </div>
+
+        <div class="card practice-card">
+            <h4>📝 Practice Card</h4>
+            <ol>
+                <li><strong>Calibración:</strong> Representa gráficamente (dibujando los tanques) las fracciones \( \frac{2}{3} \), \( \frac{4}{6} \) y \( \frac{8}{12} \). ¿Qué observas?</li>
+                <li><strong>Optimización de memoria:</strong> Los sensores envían estas lecturas pesadas. Simplifícalas hasta la fracción irreducible: <br>a) \( \frac{24}{36} \) &nbsp;&nbsp; b) \( \frac{150}{200} \) &nbsp;&nbsp; c) \( \frac{42}{70} \)</li>
+                <li><strong>El Impostor:</strong> De las siguientes fracciones, una no representa la misma cantidad de combustible. Búscala y justifica matemáticamente tu respuesta: \( \frac{3}{5}, \frac{12}{20}, \frac{15}{25}, \frac{18}{32} \).</li>
+            </ol>
+        </div>
+
+        <div class="card dua-card">
+            <h4>🟣 DUA Card (Medidas de Inclusión)</h4>
+            <ul>
+                <li><strong>Percepción:</strong> Utilizar "Muros de Fracciones" impresos en colores para que el alumnado TEA/TDAH pueda solapar piezas y comprobar visualmente la equivalencia sin requerir cálculo mental abstracto inicial.</li>
+            </ul>
+        </div>
+
+        <div class="card homework-card">
+            <h4>🏠 Homework Card</h4>
+            <p><strong>Inventario de cabina:</strong> Haz una lista de 3 cosas en tu casa que puedan expresarse como fracción (ej. "Me queda \( \frac{1}{4} \) de cartón de leche", "He leído \( \frac{45}{200} \) páginas de mi libro"). Simplifícalas si es posible.</p>
+        </div>
+
+        <!-- SESIÓN 2 -->
+        <hr style="border-top: 3px solid var(--azul); margin: 30px 0;">
+        <h3>Sesión 2: Reensamblando los Escudos (Suma y Resta con m.c.m.)</h3>
+
+        <div class="card teacher-card">
+            <h4>🎙️ Teacher Card: Alerta de Micrometeoritos</h4>
+            <p>"¡Alarma en el sector 4! Hemos perdido parte del escudo térmico. El equipo A ha reparado \( \frac{1}{3} \) del panel, y el equipo B ha reparado \( \frac{1}{4} \). El ordenador central no sabe sumar "tercios" con "cuartos". ¡Son piezas de distinto tamaño! Necesitamos encontrar un tamaño de pieza común (Denominador Común) para saber cuánto escudo tenemos operativo."</p>
+        </div>
+
+        <div class="card roadmap-card">
+            <h4>⏱️ Roadmap Card</h4>
+            <ul>
+                <li><strong>00'-10':</strong> Corrección de tarea. Introducción al problema: No se pueden sumar peras con manzanas, ni tercios con quintos.</li>
+                <li><strong>10'-25':</strong> Repaso rápido de m.c.m. (Mínimo Común Múltiplo) como herramienta para crear un "idioma común".</li>
+                <li><strong>25'-45':</strong> Algoritmo de reducción a común denominador y ejecución de sumas/restas.</li>
+                <li><strong>45'-55':</strong> Problemas aplicados a la narrativa.</li>
+            </ul>
+        </div>
+
+        <div class="card practice-card">
+            <h4>📝 Practice Card</h4>
+            <ol>
+                <li><strong>Traductor Universal:</strong> Reduce a común denominador para saber qué depósito tiene más oxígeno: El depósito Norte tiene \( \frac{5}{8} \) y el Sur \( \frac{7}{12} \).</li>
+                <li><strong>Fusión de núcleos:</strong> Calcula y simplifica el resultado final:<br> a) \( \frac{3}{4} + \frac{1}{6} \) &nbsp;&nbsp; b) \( \frac{4}{5} - \frac{3}{10} \) &nbsp;&nbsp; c) \( \frac{1}{2} + \frac{1}{3} - \frac{1}{4} \)</li>
+                <li><strong>Control de daños:</strong> Si un panel solar entero es "1", y los micrometeoritos destruyen \( \frac{2}{5} \) y luego \( \frac{1}{3} \) del panel... ¿Qué fracción de panel nos queda intacta para generar energía? (Pista: \( 1 - (...) \)).</li>
+            </ol>
+        </div>
+
+        <!-- SESIÓN 3 y 4: MULTIPLICACIÓN Y DIVISIÓN -->
+        <div style="background: #fdfefe; border: 1px dashed #bdc3c7; padding: 15px; border-radius: 8px; margin-bottom: 20px;">
+            <h3 style="color: #7f8c8d; margin-top:0;">Arcos Narrativos Complementarios (Sesiones 3 a 5)</h3>
+            <p><em>(Nota para el tribunal: Progresión hacia la abstracción funcional).</em></p>
+            <ul>
+                <li><strong>Sesión 3 (Multiplicando la Eficiencia):</strong> Multiplicación de fracciones. Concepto de "fracción de una fracción" (ej. "Gastamos \( \frac{3}{4} \) de los \( \frac{2}{5} \) de las reservas de titanio"). Demostración visual cruzando cuadrículas. Algoritmo lineal (numerador por numerador).</li>
+                <li><strong>Sesión 4 (Reparto de Supervivencia):</strong> División de fracciones (Multiplicación cruzada / inversa). Narrativa: "Tenemos \( \frac{15}{2} \) litros de suero médico. ¿Cuántas cápsulas de \( \frac{1}{4} \) de litro podemos rellenar?". Conexión vital entre el contexto real y por qué "dividir por una fracción" multiplica la cantidad de recipientes resultantes.</li>
+                <li><strong>Sesión 5 (El Operador Fraccionario):</strong> Calcular la fracción de un número entero (ej. \( \frac{2}{3} \) de 1500 tripulantes). Resolución de problemas directos e inversos ("Si \( \frac{3}{4} \) son 600 kg, ¿cuánto era el total?").</li>
+            </ul>
+        </div>
+
+        <!-- SESIÓN 6 y 7 -->
+        <hr style="border-top: 3px solid var(--azul); margin: 30px 0;">
+        <h3>Sesión 6 y 7: El Cifrado Alienígena (Jerarquía y Operaciones Combinadas)</h3>
+
+        <div class="card teacher-card">
+            <h4>🎙️ Teacher Card: Protocolo de Emergencia</h4>
+            <p>"Oficiales, una tormenta electromagnética ha bloqueado el sistema de navegación. Para reiniciar la ruta correcta hacia *Terra Nova*, la IA nos exige resolver secuencias numéricas complejas. Si no respetamos el Protocolo P.E.M.D.A.S (Jerarquía de Operaciones), los motores estallarán. Paréntesis, Multiplicaciones/Divisiones, y finalmente Sumas/Restas. Un paso en falso y nos perderemos en el vacío."</p>
+        </div>
+
+        <div class="card dua-card">
+            <h4>🟣 DUA Card (Andamiaje)</h4>
+            <ul>
+                <li><strong>Función Ejecutiva:</strong> Entregar a los alumnos una "Checklist de Jerarquía" laminada. Deben tachar con rotulador borrable cada paso a medida que lo ejecutan (1. ¿Hay paréntesis? Sí/No. 2. ¿Hay multiplicaciones? Sí/No). Previene el caos visual.</li>
+                <li><strong>Codificación de color:</strong> Enseñar a subrayar de rojo la operación que toca hacer en cada paso, reescribiendo el resto en negro sin tocarlo.</li>
+            </ul>
+        </div>
+
+        <!-- SESIÓN 8 -->
+        <hr style="border-top: 3px solid var(--azul); margin: 30px 0;">
+        <h3>Sesión 8: Aterrizaje en Terra Nova (Auditoría Final)</h3>
+
+        <div class="card roadmap-card">
+            <h4>⏱️ Roadmap Card</h4>
+            <ul>
+                <li><strong>00'-10':</strong> Ambientación sonora de aterrizaje. Reparto de las hojas de autorización (Examen).</li>
+                <li><strong>10'-50':</strong> Desarrollo de la prueba individual escrita (Evaluación de CE1, CE2, CE7).</li>
+                <li><strong>50'-55':</strong> Rúbrica de coevaluación del trabajo en equipo (Misión de toda la unidad) y Diana de Autoevaluación.</li>
+            </ul>
+        </div>
+    </section>
+
+    <!-- SECCIÓN DE CALIFICACIÓN -->
+    <section id="evaluacion">
+        <h2>Matriz de Calificación y Rúbricas</h2>
+        
+        <div class="grid-2">
+            <div>
+                <h3>Tabla de Ponderaciones (Instrumentos)</h3>
+                <table>
+                    <tr><th>Instrumento</th><th>Peso (%)</th><th>CE Evaluadas</th></tr>
+                    <tr><td>Prueba Escrita de Aterrizaje</td><td>40%</td><td>CE 1, CE 2, CE 7</td></tr>
+                    <tr><td>Retos "Control de Daños" (Grupo)</td><td>30%</td><td>CE 1, CE 8, CE 10</td></tr>
+                    <tr><td>Cuaderno Logístico (Portafolio)</td><td>20%</td><td>CE 7, CE 8</td></tr>
+                    <tr><td>Observación y Diana</td><td>10%</td><td>CE 9, CE 10</td></tr>
+                </table>
+            </div>
+            <div>
+                <h3>Diana de Autoevaluación del Cadete</h3>
+                <ul style="list-style-type: none; padding: 0;">
+                    <li>🎯 1. Entiendo el concepto de fracción y fracción equivalente. (1-4)</li>
+                    <li>🎯 2. Sé calcular el m.c.m. para sumar/restar. (1-4)</li>
+                    <li>🎯 3. Multiplico y divido fracciones sin confundir los métodos. (1-4)</li>
+                    <li>🎯 4. Respeto el orden (jerarquía) en operaciones largas. (1-4)</li>
+                    <li>🎯 5. Sé extraer los datos de un problema escrito. (1-4)</li>
+                </ul>
+            </div>
+        </div>
+
+        <h3>Rúbrica Específica: Resolución de Problemas (CE1, CE2)</h3>
+        <table>
+            <tr>
+                <th>Criterio</th>
+                <th>Avanzado (4)</th>
+                <th>Intermedio (3)</th>
+                <th>Básico (2)</th>
+                <th>En desarrollo (1)</th>
+            </tr>
+            <tr>
+                <td><strong>Modelización y Datos (CE1)</strong></td>
+                <td>Extrae datos, define "el total" como 1, y plantea la cadena de operaciones sin error.</td>
+                <td>Identifica los datos y plantea operaciones separadas, con alguna duda en el orden.</td>
+                <td>Extrae datos pero elige la operación incorrecta (ej. suma en lugar de fracción de fracción).</td>
+                <td>No logra comprender qué se le pide ni cómo plantearlo matemáticamente.</td>
+            </tr>
+            <tr>
+                <td><strong>Algoritmo en Q (CE1)</strong></td>
+                <td>Aplica reducción a común denominador, multiplica/divide y <strong>simplifica siempre el resultado</strong>.</td>
+                <td>Realiza bien las operaciones pero se olvida de simplificar la fracción final.</td>
+                <td>Falla frecuentemente en el m.c.m. o confunde la multiplicación con la división.</td>
+                <td>Suma numeradores con numeradores y denominadores con denominadores (Error grave).</td>
+            </tr>
+            <tr>
+                <td><strong>Validación Crítica (CE2)</strong></td>
+                <td>Verifica que su resultado tiene sentido ("no puedo gastar más de 1"). Redacta la solución en contexto.</td>
+                <td>Aporta el resultado matemático y responde a la pregunta de forma breve.</td>
+                <td>Deja la fracción "desnuda" sin explicar qué significa en el contexto del problema.</td>
+                <td>Da resultados absurdos (ej. le quedan negativos de tarta) y no lo cuestiona.</td>
+            </tr>
+        </table>
+    </section>
+
+    <!-- SALA DE SIMULACIÓN -->
+    <section id="simulacion">
+        <h2>Sala de Simulación (Terminal de Entrenamiento)</h2>
+        <p>Los ingenieros deben superar estos 15 ejercicios graduados. Utiliza la clave de encriptación para revelar el desarrollo del sistema.</p>
+
+        <!-- NIVEL CADETE -->
+        <div class="sim-level">
+            <h3>🛡️ Nivel Cadete (Básico) - Mecánica y Suministros</h3>
+            
+            <div class="ejercicio">
+                <p><strong>C-01.</strong> Simplifica los registros de la base de datos hasta la fracción irreducible:</p>
+                <p>a) \( \frac{18}{24} \) &nbsp;&nbsp; b) \( \frac{45}{60} \)</p>
+                <button class="btn-blueprint" onclick="toggleSolution('sol-c01')">🔍 Decodificar Sistema</button>
+                <div id="sol-c01" class="terminal-solution">
+                    > Analizando divisores comunes...<br>
+                    a) Div. entre 6: \( \frac{18:6}{24:6} = \frac{3}{4} \)<br>
+                    b) Div. entre 15: \( \frac{45:15}{60:15} = \frac{3}{4} \)<br>
+                    [Alerta: Ambos depósitos tienen exactamente la misma proporción].
+                </div>
+            </div>
+
+            <div class="ejercicio">
+                <p><strong>C-02.</strong> Calcula y simplifica el total de provisiones (Suma y Resta):</p>
+                <p>a) \( \frac{2}{5} + \frac{1}{4} \) &nbsp;&nbsp; b) \( \frac{7}{8} - \frac{1}{2} \)</p>
+                <button class="btn-blueprint" onclick="toggleSolution('sol-c02')">🔍 Decodificar Sistema</button>
+                <div id="sol-c02" class="terminal-solution">
+                    > a) m.c.m.(5,4) = 20<br>
+                    \( \frac{8}{20} + \frac{5}{20} = \frac{13}{20} \)<br><br>
+                    > b) m.c.m.(8,2) = 8<br>
+                    \( \frac{7}{8} - \frac{4}{8} = \frac{3}{8} \)
+                </div>
+            </div>
+
+            <div class="ejercicio">
+                <p><strong>C-03.</strong> Operaciones de síntesis de combustible (Producto y División):</p>
+                <p>a) \( \frac{3}{4} \cdot \frac{2}{9} \) &nbsp;&nbsp; b) \( \frac{5}{6} : \frac{2}{3} \)</p>
+                <button class="btn-blueprint" onclick="toggleSolution('sol-c03')">🔍 Decodificar Sistema</button>
+                <div id="sol-c03" class="terminal-solution">
+                    > a) Numerador x Num, Denom x Denom:<br>
+                    \( \frac{3 \cdot 2}{4 \cdot 9} = \frac{6}{36} = \frac{1}{6} \) (Simplificado)<br><br>
+                    > b) Multiplicación cruzada:<br>
+                    \( \frac{5 \cdot 3}{6 \cdot 2} = \frac{15}{12} = \frac{5}{4} \)
+                </div>
+            </div>
+
+            <div class="ejercicio">
+                <p><strong>C-04.</strong> En una tripulación de 120 personas, \( \frac{2}{3} \) son ingenieros. ¿Cuántos ingenieros hay a bordo?</p>
+                <button class="btn-blueprint" onclick="toggleSolution('sol-c04')">🔍 Decodificar Sistema</button>
+                <div id="sol-c04" class="terminal-solution">
+                    > Operador sobre cantidad:<br>
+                    \( \frac{2}{3} \text{ de } 120 = (120 : 3) \cdot 2 = 40 \cdot 2 = 80 \)<br>
+                    Respuesta: Hay 80 ingenieros en la nave.
+                </div>
+            </div>
+
+            <div class="ejercicio">
+                <p><strong>C-05.</strong> Realiza la siguiente operación de recalibración (Prioridad básica):</p>
+                <p>\( \frac{1}{2} + \frac{1}{3} \cdot \frac{3}{4} \)</p>
+                <button class="btn-blueprint" onclick="toggleSolution('sol-c05')">🔍 Decodificar Sistema</button>
+                <div id="sol-c05" class="terminal-solution">
+                    > Prioridad: Primero la multiplicación.<br>
+                    \( \frac{1}{3} \cdot \frac{3}{4} = \frac{3}{12} = \frac{1}{4} \)<br>
+                    > Segundo: Suma.<br>
+                    \( \frac{1}{2} + \frac{1}{4} = \frac{2}{4} + \frac{1}{4} = \frac{3}{4} \)
+                </div>
+            </div>
+        </div>
+
+        <!-- NIVEL OFICIAL -->
+        <div class="sim-level">
+            <h3 style="background-color: var(--naranja);">⚓ Nivel Oficial (Intermedio) - Cifrado y Jerarquía</h3>
+            
+            <div class="ejercicio">
+                <p><strong>O-06.</strong> Resuelve el Cifrado del Núcleo 1, respetando la jerarquía:</p>
+                <p>\( \left( \frac{3}{4} - \frac{1}{2} \right) \cdot \frac{4}{5} \)</p>
+                <button class="btn-blueprint" onclick="toggleSolution('sol-o06')">🔍 Decodificar Sistema</button>
+                <div id="sol-o06" class="terminal-solution">
+                    > 1º Paréntesis: \( \frac{3}{4} - \frac{2}{4} = \frac{1}{4} \)<br>
+                    > 2º Multiplicación: \( \frac{1}{4} \cdot \frac{4}{5} = \frac{4}{20} \)<br>
+                    > 3º Simplificación: \( \frac{1}{5} \)
+                </div>
+            </div>
+
+            <div class="ejercicio">
+                <p><strong>O-07.</strong> Reparto de cápsulas: Tenemos un tanque con \( \frac{15}{2} \) litros de medicina alienígena. Queremos envasarla en viales de \( \frac{1}{4} \) de litro. ¿Cuántos viales completos obtendremos?</p>
+                <button class="btn-blueprint" onclick="toggleSolution('sol-o07')">🔍 Decodificar Sistema</button>
+                <div id="sol-o07" class="terminal-solution">
+                    > Operación: Repartir = Dividir.<br>
+                    \( \frac{15}{2} : \frac{1}{4} = \frac{15 \cdot 4}{2 \cdot 1} = \frac{60}{2} = 30 \)<br>
+                    Respuesta: Obtendremos 30 viales de medicina.
+                </div>
+            </div>
+
+            <div class="ejercicio">
+                <p><strong>O-08.</strong> Calcula y simplifica (Doble paréntesis):</p>
+                <p>\( \left( 1 - \frac{1}{3} \right) : \left( \frac{1}{2} + \frac{1}{6} \right) \)</p>
+                <button class="btn-blueprint" onclick="toggleSolution('sol-o08')">🔍 Decodificar Sistema</button>
+                <div id="sol-o08" class="terminal-solution">
+                    > Paréntesis Izq: \( \frac{3}{3} - \frac{1}{3} = \frac{2}{3} \)<br>
+                    > Paréntesis Der: \( \frac{3}{6} + \frac{1}{6} = \frac{4}{6} = \frac{2}{3} \)<br>
+                    > División final: \( \frac{2}{3} : \frac{2}{3} = 1 \)
+                </div>
+            </div>
+
+            <div class="ejercicio">
+                <p><strong>O-09.</strong> De las provisiones de la nave, \( \frac{1}{4} \) son frutas deshidratadas y \( \frac{2}{5} \) son barras proteicas. ¿Qué fracción de las provisiones representan ambas cosas juntas? ¿Qué fracción queda para agua en gel?</p>
+                <button class="btn-blueprint" onclick="toggleSolution('sol-o09')">🔍 Decodificar Sistema</button>
+                <div id="sol-o09" class="terminal-solution">
+                    > Total consumido: \( \frac{1}{4} + \frac{2}{5} = \frac{5}{20} + \frac{8}{20} = \frac{13}{20} \)<br>
+                    > Total de la nave es 1 completo (o \( \frac{20}{20} \)).<br>
+                    > Queda: \( \frac{20}{20} - \frac{13}{20} = \frac{7}{20} \)<br>
+                    Respuesta: \( \frac{7}{20} \) del espacio es para el agua en gel.
+                </div>
+            </div>
+
+            <div class="ejercicio">
+                <p><strong>O-10.</strong> Despeja la placa madre operando sumas, restas y multiplicaciones conjuntas:</p>
+                <p>\( \frac{5}{2} - \frac{1}{4} \cdot 2 + \frac{1}{3} \)</p>
+                <button class="btn-blueprint" onclick="toggleSolution('sol-o10')">🔍 Decodificar Sistema</button>
+                <div id="sol-o10" class="terminal-solution">
+                    > Nota: 2 es igual a \( \frac{2}{1} \).<br>
+                    > 1º Multiplicación: \( \frac{1}{4} \cdot \frac{2}{1} = \frac{2}{4} = \frac{1}{2} \)<br>
+                    > 2º Expresión actualizada: \( \frac{5}{2} - \frac{1}{2} + \frac{1}{3} \)<br>
+                    > 3º Resta (mismo denom): \( \frac{4}{2} = 2 \)<br>
+                    > 4º Suma final: \( 2 + \frac{1}{3} = \frac{6}{3} + \frac{1}{3} = \frac{7}{3} \)
+                </div>
+            </div>
+        </div>
+
+        <!-- NIVEL COMANDANTE -->
+        <div class="sim-level">
+            <h3 style="background-color: var(--gris-oscuro);">🚀 Nivel Comandante (Avanzado) - Modelización Compleja</h3>
+            
+            <div class="ejercicio">
+                <p><strong>CM-11. Problema de "El Resto":</strong> Durante el primer mes de viaje, la nave consume \( \frac{1}{3} \) del combustible. Durante el segundo mes, un fallo hace que se consuma <strong>la mitad de lo que quedaba</strong>. ¿Qué fracción del combustible total queda intacta para el resto del viaje?</p>
+                <button class="btn-blueprint" onclick="toggleSolution('sol-cm11')">🔍 Decodificar Sistema</button>
+                <div id="sol-cm11" class="terminal-solution">
+                    > Mes 1 gasta: \( \frac{1}{3} \). Quedan: \( \frac{2}{3} \).<br>
+                    > Mes 2 gasta la mitad del resto: \( \frac{1}{2} \text{ de } \frac{2}{3} = \frac{1}{2} \cdot \frac{2}{3} = \frac{2}{6} = \frac{1}{3} \).<br>
+                    > Gasto total = \( \frac{1}{3} \) (Mes 1) + \( \frac{1}{3} \) (Mes 2) = \( \frac{2}{3} \).<br>
+                    > Queda intacto: \( 1 - \frac{2}{3} = \frac{1}{3} \) del depósito.
+                </div>
+            </div>
+
+            <div class="ejercicio">
+                <p><strong>CM-12.</strong> Desencripta la secuencia del núcleo de antimateria (Fracciones anidadas):</p>
+                <p>\( \frac{2}{3} - \left[ \frac{1}{2} + \frac{1}{4} \cdot \left( \frac{2}{3} - \frac{1}{3} \right) \right] \)</p>
+                <button class="btn-blueprint" onclick="toggleSolution('sol-cm12')">🔍 Decodificar Sistema</button>
+                <div id="sol-cm12" class="terminal-solution">
+                    > Paréntesis interior: \( \frac{1}{3} \)<br>
+                    > Corchete: \( \frac{1}{2} + \frac{1}{4} \cdot \frac{1}{3} \)<br>
+                    > Mult en corchete: \( \frac{1}{4} \cdot \frac{1}{3} = \frac{1}{12} \)<br>
+                    > Suma en corchete: \( \frac{1}{2} + \frac{1}{12} = \frac{6}{12} + \frac{1}{12} = \frac{7}{12} \)<br>
+                    > Operación final: \( \frac{2}{3} - \frac{7}{12} = \frac{8}{12} - \frac{7}{12} = \frac{1}{12} \)
+                </div>
+            </div>
+
+            <div class="ejercicio">
+                <p><strong>CM-13. Problema Inverso:</strong> Un equipo de ingenieros ha reparado \( \frac{3}{5} \) de las luces de emergencia. Si aún quedan 24 luces rotas por arreglar, ¿cuántas luces de emergencia tiene la nave en total?</p>
+                <button class="btn-blueprint" onclick="toggleSolution('sol-cm13')">🔍 Decodificar Sistema</button>
+                <div id="sol-cm13" class="terminal-solution">
+                    > Si han reparado \( \frac{3}{5} \), entonces faltan por reparar \( \frac{2}{5} \).<br>
+                    > Sabemos que \( \frac{2}{5} \) del total son 24 luces.<br>
+                    > Si 2 partes equivalen a 24, 1 parte (es decir, \( \frac{1}{5} \)) equivale a 12 (24 : 2).<br>
+                    > El total son 5 partes ( \( \frac{5}{5} \) ): \( 12 \cdot 5 = 60 \).<br>
+                    Respuesta: La nave tiene 60 luces de emergencia en total.
+                </div>
+            </div>
+
+            <div class="ejercicio">
+                <p><strong>CM-14.</strong> Efectúa y simplifica recordando la regla de oro para la división de una suma:</p>
+                <p>\( \frac{ \frac{1}{2} + \frac{1}{4} }{ \frac{3}{4} - \frac{1}{8} } \)</p>
+                <button class="btn-blueprint" onclick="toggleSolution('sol-cm14')">🔍 Decodificar Sistema</button>
+                <div id="sol-cm14" class="terminal-solution">
+                    > Numerador general: \( \frac{2}{4} + \frac{1}{4} = \frac{3}{4} \)<br>
+                    > Denominador general: \( \frac{6}{8} - \frac{1}{8} = \frac{5}{8} \)<br>
+                    > Fracción principal como división: \( \frac{3}{4} : \frac{5}{8} \)<br>
+                    > Cruzado: \( \frac{3 \cdot 8}{4 \cdot 5} = \frac{24}{20} \)<br>
+                    > Simplificando entre 4: \( \frac{6}{5} \)
+                </div>
+            </div>
+
+            <div class="ejercicio">
+                <p><strong>CM-15. Reto del Arquitecto DUA:</strong> Plantea una expresión combinada matemática (con suma, multiplicación y paréntesis) cuyo resultado final dé exactamente 1 (la nave entera). Debe usar al menos tres fracciones distintas.</p>
+                <button class="btn-blueprint" onclick="toggleSolution('sol-cm15')">🔍 Decodificar Sistema</button>
+                <div id="sol-cm15" class="terminal-solution">
+                    > (Solución abierta. Ejemplo validado):<br>
+                    > \( \frac{1}{2} + \frac{3}{4} \cdot \left( \frac{4}{6} \right) \)<br>
+                    > Comprobación: \( \frac{1}{2} + \frac{12}{24} = \frac{1}{2} + \frac{1}{2} = 1 \).<br>
+                    > Sistema validado. ¡Misión cumplida!
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ANEXO: EXAMEN FINAL (LISTO PARA IMPRESIÓN) -->
+    <section id="examen" style="border: 2px solid #000; padding: 40px; background-color: #fff;">
+        <h2 style="text-align: center; color: black; border-bottom: 2px solid #000; padding-bottom: 10px; font-family: serif;">AUDITORÍA OFICIAL: MISIÓN TERRA NOVA (FRACCIONES)</h2>
+        <div style="display: flex; justify-content: space-between; margin-bottom: 30px; font-weight: bold; font-family: sans-serif;">
+            <span>Nombre y Apellidos: _________________________________________</span>
+            <span>Fecha: ___/___/20__</span>
+            <span>Curso: 2º ESO ___</span>
+        </div>
+
+        <p style="font-family: sans-serif;"><em>Instrucciones Reales: Es OBLIGATORIO mostrar todos los pasos intermedios y SIMPLIFICAR el resultado final hasta la fracción irreducible. Usa la hoja en sucio para el m.c.m. si lo necesitas.</em></p>
+
+        <div style="margin-top: 30px;">
+            <p><strong>1. (2 Ptos) Operaciones Básicas y Equivalencia.</strong></p>
+            <p style="margin-left: 20px;">a) Simplifica al máximo: \( \frac{48}{72} = \)</p>
+            <p style="margin-left: 20px;">b) Calcula y simplifica: \( \frac{3}{4} + \frac{5}{6} - \frac{1}{2} = \)</p>
+        </div>
+
+        <div style="margin-top: 30px;">
+            <p><strong>2. (2 Ptos) Producto y Cociente de Protocolo.</strong></p>
+            <p style="margin-left: 20px;">a) \( \frac{4}{9} \cdot \frac{3}{8} = \)</p>
+            <p style="margin-left: 20px;">b) \( \frac{5}{7} : 2 = \)</p>
+        </div>
+
+        <div style="margin-top: 30px;">
+            <p><strong>3. (2.5 Ptos) Cifrado Complejo (Jerarquía de Operaciones).</strong></p>
+            <p style="margin-left: 20px;">Demuestra el orden correcto paso a paso:</p>
+            <p style="margin-left: 20px;">\( \frac{2}{3} - \left( \frac{1}{5} + \frac{1}{2} \cdot \frac{2}{3} \right) = \)</p>
+            <br><br><br>
+        </div>
+
+        <div style="margin-top: 30px;">
+            <p><strong>4. (2 Ptos) Problema Logístico: Los Paneles Solares.</strong></p>
+            <p>La nave <em>Terra Nova</em> utiliza la energía de sus paneles solares. El Lunes se dañan \( \frac{1}{4} \) de los paneles. El Martes un campo de asteroides destruye \( \frac{2}{5} \) del total de paneles. </p>
+            <ul style="margin-left: 20px;">
+                <li>a) ¿Qué fracción del total de paneles se ha destruido entre los dos días?</li>
+                <li>b) ¿Qué fracción de paneles sobrevive intacta?</li>
+            </ul>
+            <br><br><br>
+        </div>
+
+        <div style="margin-top: 30px;">
+            <p><strong>5. (1.5 Ptos) Problema del Comandante: El Botánico.</strong></p>
+            <p>El invernadero de la nave produce oxígeno. Se sabe que \( \frac{3}{8} \) de las plantas plantadas son algas purificadoras. Si hay un total de 480 algas purificadoras, ¿cuántas plantas en total hay en el invernadero de la nave? Plantea la relación matemática.</p>
+            <br><br><br><br>
+        </div>
+        
+        <div style="text-align: center; margin-top: 40px; border-top: 1px dashed #ccc; padding-top: 10px;">
+            <small>Firma del Capitán Evaluador: _____________________ | Calificación Final: _____ / 10</small>
+        </div>
+    </section>
+
+    <script>
+        // Función para mostrar/ocultar las soluciones Terminales
+        function toggleSolution(id) {
+            const el = document.getElementById(id);
+            if (el.style.display === "none" || el.style.display === "") {
+                el.style.display = "block";
+                // Animación Cyber/Radar suave
+                el.style.animation = "scanline 0.5s ease-out";
+            } else {
+                el.style.display = "none";
+            }
+        }
+    </script>
+    <style>
+        @keyframes scanline {
+            0% { opacity: 0; transform: translateY(-5px) scaleY(0.98); }
+            100% { opacity: 1; transform: translateY(0) scaleY(1); }
+        }
+    </style>
+</body>
+</html>

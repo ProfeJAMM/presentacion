@@ -1,0 +1,894 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SdA Matemáticas 2º ESO - Operación Horizonte (Región de Murcia)</title>
+    
+    <!-- Configuración MathJax para LaTeX -->
+    <script src="https://polyfill.io/v3/polyfill.min.js?features=es6"></script>
+    <script id="MathJax-script" async src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
+    <script>
+        window.MathJax = {
+            tex: {
+                inlineMath: [['$', '$'], ['\\(', '\\)']],
+                displayMath: [['$$', '$$'], ['\\[', '\\]']]
+            }
+        };
+    </script>
+
+    <style>
+        :root {
+            --azul: #1a5276;
+            --azul-claro: #ebf5fb;
+            --naranja: #d35400;
+            --naranja-claro: #fdf2e9;
+            --verde: #27ae60;
+            --verde-claro: #eaeded; 
+            --morado: #8e44ad;
+            --morado-claro: #f4ecf7;
+            --gris-oscuro: #2c3e50;
+            --transit-bg: #212121; /* Asfalto oscuro */
+            --transit-text: #f39c12; /* Amarillo tráfico/señalización */
+            --cyan-solved: #2980b9;
+            --cyan-bg: #eaf2f8;
+        }
+
+        body {
+            font-family: 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+            line-height: 1.6;
+            color: #333;
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 20px;
+            background-color: #f4f6f7;
+        }
+
+        h1, h2, h3 { color: var(--azul); }
+        
+        .header-main {
+            text-align: center;
+            padding: 40px 20px;
+            background: linear-gradient(135deg, #111111, #333333);
+            color: white;
+            border-radius: 10px;
+            margin-bottom: 30px;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.3);
+            border-bottom: 5px solid var(--transit-text);
+            background-image: 
+                linear-gradient(45deg, transparent 45%, rgba(243, 156, 18, 0.1) 45%, rgba(243, 156, 18, 0.1) 55%, transparent 55%);
+            background-size: 30px 30px; /* Efecto rayas de peligro/tráfico */
+        }
+        .header-main h1 { color: var(--transit-text); margin: 0; font-size: 2.5em; text-transform: uppercase; letter-spacing: 3px;}
+        .header-main p { font-size: 1.2em; opacity: 0.9; color: #ecf0f1; }
+
+        section {
+            background: white;
+            padding: 30px;
+            border-radius: 10px;
+            margin-bottom: 30px;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.05);
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin: 20px 0;
+            font-size: 0.95em;
+        }
+        th, td { border: 1px solid #ddd; padding: 12px; text-align: left; }
+        th { background-color: var(--azul); color: white; }
+        tr:nth-child(even) { background-color: #f9f9f9; }
+
+        /* Estilos de las Tarjetas (Cards) */
+        .card {
+            padding: 20px;
+            margin-bottom: 20px;
+            border-radius: 8px;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.05);
+            page-break-inside: avoid;
+        }
+        
+        .teacher-card { border-left: 6px solid var(--naranja); background-color: var(--naranja-claro); }
+        .teacher-card h4 { color: var(--naranja); margin-top: 0; display: flex; align-items: center; }
+        
+        .roadmap-card { border-left: 6px solid var(--azul); background-color: var(--azul-claro); }
+        .roadmap-card h4 { color: var(--azul); margin-top: 0; }
+        
+        .practice-card { border-left: 6px solid var(--verde); background-color: #eafaf1; }
+        .practice-card h4 { color: var(--verde); margin-top: 0; }
+        
+        .dua-card { border-left: 6px solid var(--morado); background-color: var(--morado-claro); }
+        .dua-card h4 { color: var(--morado); margin-top: 0; }
+
+        .solved-card { border-left: 6px solid var(--cyan-solved); background-color: var(--cyan-bg); }
+        .solved-card h4 { color: var(--cyan-solved); margin-top: 0; display: flex; align-items: center; }
+
+        .homework-card { border-left: 6px solid var(--gris-oscuro); background-color: #f2f3f4; }
+        .homework-card h4 { color: var(--gris-oscuro); margin-top: 0; }
+
+        /* Sala de Simulación */
+        .sim-level {
+            border: 2px solid var(--azul);
+            border-radius: 8px;
+            padding: 20px;
+            margin-bottom: 30px;
+        }
+        .sim-level h3 {
+            margin-top: 0;
+            background: var(--azul);
+            color: white;
+            display: inline-block;
+            padding: 5px 15px;
+            border-radius: 4px;
+        }
+        
+        .ejercicio { margin-bottom: 20px; border-bottom: 1px dashed #ccc; padding-bottom: 15px; }
+        .ejercicio:last-child { border-bottom: none; }
+
+        /* Estilo Blueprint/Terminal para Soluciones */
+        .btn-blueprint {
+            background-color: #333;
+            color: var(--transit-text);
+            border: 1px solid var(--transit-text);
+            padding: 8px 15px;
+            border-radius: 4px;
+            cursor: pointer;
+            font-family: 'Courier New', Courier, monospace;
+            font-weight: bold;
+            transition: all 0.3s;
+            margin-top: 10px;
+        }
+        .btn-blueprint:hover {
+            background-color: var(--transit-bg);
+            box-shadow: 0 0 12px rgba(243, 156, 18, 0.6);
+        }
+        
+        .terminal-solution {
+            background-color: var(--transit-bg);
+            color: var(--transit-text);
+            font-family: 'Courier New', Courier, monospace;
+            padding: 20px;
+            border-radius: 5px;
+            margin-top: 15px;
+            display: none;
+            border: 1px solid #7f8c8d;
+            box-shadow: inset 0 0 15px rgba(0,0,0,0.8);
+        }
+
+        /* Utilidades */
+        .grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; }
+        .tag { display: inline-block; padding: 4px 10px; border-radius: 12px; font-size: 0.85em; font-weight: bold; margin-right: 5px; margin-bottom: 5px;}
+        .tag-stem { background-color: #3498db; color: white; }
+        .tag-cd { background-color: #e67e22; color: white; }
+        .tag-cpsaa { background-color: #9b59b6; color: white; }
+        .tag-ccl { background-color: #f1c40f; color: black; }
+
+        @media print {
+            body { background: white; padding: 0; }
+            section { box-shadow: none; border: 1px solid #ddd; margin-bottom: 20px; page-break-inside: avoid;}
+            .btn-blueprint { display: none; }
+            .terminal-solution { display: block !important; background: white; color: black; border: 1px solid #ccc; }
+        }
+    </style>
+</head>
+<body>
+
+    <div class="header-main">
+        <h1>SdA: Operación Horizonte</h1>
+        <p>Unidad de Tránsito y Movilidad Urbana | Funciones Lineales</p>
+        <p><em>Región de Murcia (LOMLOE) - 2º ESO - Bloque: Sentido Algebraico (Relaciones)</em></p>
+    </div>
+
+    <!-- SECCIÓN 01: MARCO CURRICULAR Y TÉCNICO -->
+    <section id="seccion-01">
+        <h2>Sección 01: Arquitectura Curricular (LOMLOE)</h2>
+        <p><strong>Contextualización Narrativa:</strong> Los alumnos ingresan en la "Unidad de Tránsito Táctico". Las ciudades modernas dependen de algoritmos matemáticos para predecir costes de transporte, planificar rutas y optimizar recursos. En esta unidad, las funciones lineales ($y = mx + n$) son la clave para calcular tarifas de taxis, consumos de combustible y alquiler de patinetes eléctricos. Entender la pendiente ($m$) y la ordenada en el origen ($n$) separará a los planificadores expertos de los novatos.</p>
+        
+        <h3>Elementos Curriculares Estructurales (Murcia - 2º ESO)</h3>
+        <table>
+            <thead>
+                <tr>
+                    <th>Competencias Específicas (CE)</th>
+                    <th>Criterios de Evaluación</th>
+                    <th>Saberes Básicos (D. Sentido Algebraico)</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr>
+                    <td><strong>CE 1. Resolución:</strong> Interpretar problemas modelizándolos con funciones.</td>
+                    <td>1.1. Interpretar gráficas organizando datos.<br>1.2. Aplicar modelos lineales para predecir valores.</td>
+                    <td><strong>Relaciones y funciones:</strong> Funciones lineales: representación gráfica y su aplicación a la vida cotidiana.</td>
+                </tr>
+                <tr>
+                    <td><strong>CE 2. Análisis Crítico:</strong> Validar ofertas comerciales analizando gráficas.</td>
+                    <td>2.1. Comprobar corrección de las lecturas.<br>2.2. Contextualizar y tomar decisiones financieras óptimas.</td>
+                    <td><strong>Modelo matemático:</strong> Modelización de situaciones (tarifas, velocidades) mediante la ecuación de la recta.</td>
+                </tr>
+                <tr>
+                    <td><strong>CE 7. Representación:</strong> Representar ecuaciones de la recta.</td>
+                    <td>7.1. Representar gráficas a partir de tablas y ecuaciones.<br>7.2. Trazar rectas dados dos puntos.</td>
+                    <td><strong>Relaciones y funciones:</strong> Concepto de pendiente y ordenada en el origen. Su significado geométrico.</td>
+                </tr>
+                <tr>
+                    <td><strong>CE 8. Comunicación:</strong> Justificar la elección de una compañía de transporte.</td>
+                    <td>8.1. Describir la pendiente como tasa de variación.</td>
+                    <td><strong>Educación financiera:</strong> Relaciones calidad-precio analizadas a través de cruces de funciones afines.</td>
+                </tr>
+            </tbody>
+        </table>
+
+        <h3>Competencias Clave Vinculadas</h3>
+        <div>
+            <span class="tag tag-stem">STEM 1, 2, 4</span>
+            <span class="tag tag-cpsaa">CPSAA 4, 5 (Razonamiento Lógico y Consumo)</span>
+            <span class="tag tag-ccl">CCL 2 (Expresión Oral de Modelos Matemáticos)</span>
+            <span class="tag tag-cd">CD 1, 2 (Análisis y Simulación de Datos en GeoGebra)</span>
+        </div>
+    </section>
+
+    <!-- MANUAL DE SESIONES -->
+    <section id="sesiones">
+        <h2>Manual de Sesiones (Bitácora de Tránsito)</h2>
+        <p>Secuencia formativa de 10 sesiones. Incluye modelado explícito paso a paso y tareas de análisis autónomo.</p>
+
+        <!-- SESIÓN 1 -->
+        <hr style="border-top: 3px solid var(--azul); margin: 30px 0;">
+        <h3>Sesión 1: Arranque desde Cero (Función de Proporcionalidad $y=mx$)</h3>
+        
+        <div class="card teacher-card">
+            <h4>🎙️ Teacher Card: El Ingeniero Jefe</h4>
+            <p>"Planificadores, si alquilamos un patinete que cuesta 2€ el minuto y no hay cuota de desbloqueo, si viajas 0 minutos pagas 0€. A esto lo llamamos Función de Proporcionalidad Directa ($y = mx$). La gráfica SIEMPRE nace en el origen $(0,0)$. Es la línea más pura y predecible del universo urbano."</p>
+        </div>
+
+        <div class="card roadmap-card">
+            <h4>⏱️ Roadmap Card</h4>
+            <ul>
+                <li><strong>00'-15':</strong> Repaso de proporcionalidad directa. Su traducción al lenguaje algebraico $y = m \cdot x$.</li>
+                <li><strong>15'-30':</strong> Construcción de tablas de valores y su representación. Comprobación de que siempre pasa por el $(0,0)$.</li>
+                <li><strong>30'-45':</strong> Definición intuitiva de "pendiente" ($m$): Lo que avanza la $Y$ por cada paso que da la $X$.</li>
+                <li><strong>45'-55':</strong> Práctica de lectura de pendientes básicas a partir de gráficas.</li>
+            </ul>
+        </div>
+
+        <div class="card solved-card">
+            <h4>💡 Ejercicio Resuelto Paso a Paso (Modelado)</h4>
+            <p><strong>Misión:</strong> El surtidor de la gasolinera bombea 3 litros por segundo. Expresa la función y halla cuántos litros hay a los 5 segundos.</p>
+            <ol>
+                <li><strong>Identificar variables:</strong> $X$ = Tiempo (segundos), $Y$ = Litros acumulados.</li>
+                <li><strong>Escribir la ecuación:</strong> Cada segundo suma 3 litros. En el segundo 0, hay 0 litros.<br> La función es $y = 3x$.</li>
+                <li><strong>Sustituir:</strong> Nos piden el valor a los 5 segundos ($x=5$).</li>
+                <li><strong>Cálculo:</strong> $y = 3 \cdot 5 = 15$. <strong>Solución:</strong> Habrá 15 litros.</li>
+            </ol>
+        </div>
+
+        <div class="card dua-card">
+            <h4>🟣 DUA Card (Medidas de Inclusión)</h4>
+            <ul>
+                <li><strong>El método de la Escalera:</strong> Para alumnos a los que les cuesta el concepto de pendiente, usar la metáfora de los escalones. Si $y = 3x$, por cada paso que doy a la derecha ($X$), subo 3 peldaños ($Y$). Dibujar los escalones encima de la recta.</li>
+            </ul>
+        </div>
+
+        <div class="card homework-card">
+            <h4>🏠 Tarea para Casa (Trabajo de Campo)</h4>
+            <p><strong>Ruta de Costes:</strong> Un coche eléctrico consume 0.15 kWh por cada kilómetro recorrido. Escribe la ecuación de la función y calcula el consumo para un viaje de 50 kilómetros.</p>
+        </div>
+
+        <!-- SESIÓN 2 -->
+        <hr style="border-top: 3px solid var(--azul); margin: 30px 0;">
+        <h3>Sesión 2: La Bajada de Bandera (Función Afín $y=mx+n$)</h3>
+
+        <div class="card teacher-card">
+            <h4>🎙️ Teacher Card: Tarifas Complejas</h4>
+            <p>"En la vida real nada es gratis. Un taxi no te cobra 0€ por subirte, te cobra 3€ de 'bajada de bandera' solo por sentarte, y luego 1€ por cada kilómetro. La gráfica ya no nace en el $(0,0)$, nace en el $(0,3)$. Ese número de arranque se llama <em>Ordenada en el Origen ($n$)</em>. Bienvenidos a la Función Afín ($y = mx + n$)."</p>
+        </div>
+
+        <div class="card solved-card">
+            <h4>💡 Ejercicio Resuelto Paso a Paso (Modelado)</h4>
+            <p><strong>Misión:</strong> Un fontanero cobra 40€ por desplazamiento y 20€ por hora de trabajo. Escribe la función y calcula el precio de una reparación de 3 horas.</p>
+            <ol>
+                <li><strong>Identificar el valor Fijo ($n$):</strong> Te cobra 40€ hagas lo que hagas. $n = 40$.</li>
+                <li><strong>Identificar el valor Variable ($m$):</strong> Cobra 20€ <em>por cada</em> hora. $m = 20$.</li>
+                <li><strong>Montar la ecuación ($y = mx + n$):</strong> $y = 20x + 40$.</li>
+                <li><strong>Cálculo para 3 horas ($x=3$):</strong> $y = 20(3) + 40 = 60 + 40 = 100€$.</li>
+            </ol>
+        </div>
+
+        <div class="card roadmap-card">
+            <h4>⏱️ Roadmap Card</h4>
+            <ul>
+                <li><strong>00'-15':</strong> Concepto de Función Afín. Separación entre "parte fija" ($n$) y "parte variable" ($m$).</li>
+                <li><strong>15'-30':</strong> Taller de traducción: Pasar de enunciado de la vida real a fórmula $y = mx + n$.</li>
+                <li><strong>30'-50':</strong> Práctica de sustitución para hallar precios o consumos.</li>
+                <li><strong>50'-55':</strong> Puesta en común analizando cómo cambia la gráfica si la "bajada de bandera" es más cara (la recta sube en paralelo).</li>
+            </ul>
+        </div>
+
+        <div class="card homework-card">
+            <h4>🏠 Tarea para Casa (Trabajo de Campo)</h4>
+            <p><strong>El Alquiler Urbano:</strong> Una app de bicis cobra 1€ por desbloquear la bici y 0.10€ por cada minuto de uso. Escribe la fórmula matemática y halla cuánto costará un paseo de 45 minutos.</p>
+        </div>
+
+        <!-- SESIÓN 3 -->
+        <hr style="border-top: 3px solid var(--azul); margin: 30px 0;">
+        <h3>Sesión 3: Analizando la Cuesta (Cálculo de la Pendiente $m$)</h3>
+
+        <div class="card teacher-card">
+            <h4>🎙️ Teacher Card: Grados de Inclinación</h4>
+            <p>"La Pendiente ($m$) es el alma de la recta. Si $m$ es positiva, subimos la cuesta. Si es negativa, caemos. Si es cero, vamos en llano. Hoy aprenderemos a mirar una gráfica sin fórmula y deducir su pendiente midiendo cuánto sube divido entre cuánto avanza."</p>
+        </div>
+
+        <div class="card solved-card">
+            <h4>💡 Ejercicio Resuelto Paso a Paso (Modelado)</h4>
+            <p><strong>Misión:</strong> Mirando una gráfica, ves que una recta pasa por el punto $A(0, 2)$ y por el punto $B(3, 8)$. Calcula su pendiente $m$.</p>
+            <ol>
+                <li><strong>Paso 1 (Visual):</strong> De la altura 2 (Punto A) a la altura 8 (Punto B), la gráfica ha <strong>subido</strong> 6 unidades ($\Delta Y = +6$).</li>
+                <li><strong>Paso 2 (Visual):</strong> Del punto 0 en el eje X al punto 3 en el eje X, la gráfica ha <strong>avanzado</strong> 3 unidades ($\Delta X = +3$).</li>
+                <li><strong>Paso 3 (Fórmula de la escalera):</strong> $m = \frac{\text{Lo que Sube}}{\text{Lo que Avanza}} = \frac{6}{3}$.</li>
+                <li><strong>Solución:</strong> $m = 2$. (La recta sube 2 escalones por cada paso que da).</li>
+            </ol>
+        </div>
+
+        <div class="card roadmap-card">
+            <h4>⏱️ Roadmap Card</h4>
+            <ul>
+                <li><strong>00'-15':</strong> Repaso visual de pendientes (positiva, negativa, cero).</li>
+                <li><strong>15'-35':</strong> Práctica de cálculo de $m$ contando cuadritos en gráficas impresas (Rise over Run / $\Delta y / \Delta x$).</li>
+                <li><strong>35'-50':</strong> Relación de la pendiente negativa con "perder dinero" o "vaciar depósitos".</li>
+                <li><strong>50'-55':</strong> Check-out ticket analítico.</li>
+            </ul>
+        </div>
+
+        <div class="card homework-card">
+            <h4>🏠 Tarea para Casa (Trabajo de Campo)</h4>
+            <p><strong>El Depósito Fugas:</strong> Un depósito tiene 100 litros de agua. Pierde 5 litros por minuto. Escribe la ecuación que dice el agua que queda ($y$) tras $x$ minutos. ¿Cuál es su pendiente? ¿Es positiva o negativa?</p>
+        </div>
+
+        <!-- SESIÓN 4 -->
+        <hr style="border-top: 3px solid var(--azul); margin: 30px 0;">
+        <h3>Sesión 4: El Delineante (Representación Gráfica desde la Ecuación)</h3>
+
+        <div class="card roadmap-card">
+            <h4>⏱️ Roadmap Card</h4>
+            <ul>
+                <li><strong>00'-10':</strong> Principio de Euclides: "Para dibujar una recta perfecta, solo necesito dos puntos". (Aunque calcularemos tres por seguridad).</li>
+                <li><strong>10'-30':</strong> Generación de Tablas de Valores eficientes. Elegir valores de X inteligentes (ej. 0, 1, 2, y algún negativo).</li>
+                <li><strong>30'-50':</strong> Taller de trazado en papel milimetrado o cuadriculado. Ecuaciones con pendientes negativas e interceptos distintos.</li>
+                <li><strong>50'-55':</strong> Truco Pro: Si la pendiente es una fracción (ej: $y = \frac{1}{2}x + 3$), dar a la $x$ valores que sean múltiplos de 2 para no tener decimales.</li>
+            </ul>
+        </div>
+
+        <div class="card solved-card">
+            <h4>💡 Ejercicio Resuelto Paso a Paso (Modelado)</h4>
+            <p><strong>Misión:</strong> Representa gráficamente la función $y = -2x + 4$.</p>
+            <ol>
+                <li><strong>Crear la Tabla de Valores:</strong> Elegimos tres valores para $x$, por ejemplo: 0, 1, y 2.</li>
+                <li><strong>Sustituir y Calcular $y$:</strong><br>
+                    Si $x = 0 \rightarrow y = -2(0) + 4 = 4$. (Punto A: 0, 4)<br>
+                    Si $x = 1 \rightarrow y = -2(1) + 4 = 2$. (Punto B: 1, 2)<br>
+                    Si $x = 2 \rightarrow y = -2(2) + 4 = 0$. (Punto C: 2, 0)
+                </li>
+                <li><strong>Dibujar:</strong> Colocamos los tres puntos en los ejes cartesianos.</li>
+                <li><strong>Trazar:</strong> Unimos los puntos con la regla. Forman una línea recta que decrece (cae).</li>
+            </ol>
+        </div>
+
+        <div class="card homework-card">
+            <h4>🏠 Tarea para Casa (Trabajo de Campo)</h4>
+            <p><strong>Trabajo de Delineante:</strong> Crea una tabla de valores con 3 puntos y dibuja en tu cuaderno la gráfica de la recta $y = 3x - 1$.</p>
+        </div>
+
+        <!-- SESIÓN 5 -->
+        <hr style="border-top: 3px solid var(--azul); margin: 30px 0;">
+        <h3>Sesión 5: Ingeniería Inversa (Ecuación a partir de la Gráfica)</h3>
+
+        <div class="card teacher-card">
+            <h4>🎙️ Teacher Card: Extracción de Datos</h4>
+            <p>"A veces la Inteligencia enemiga nos manda la gráfica pero borra la fórmula. Nuestro deber es recuperarla. Miraremos dónde la línea corta al muro vertical (Eje Y); ese número es nuestro valor fijo ($n$). Luego contaremos los escalones para hallar la pendiente ($m$). Con $m$ y $n$, reconstruimos el código fuente."</p>
+        </div>
+
+        <div class="card solved-card">
+            <h4>💡 Ejercicio Resuelto Paso a Paso (Modelado)</h4>
+            <p><strong>Misión:</strong> Te dan una gráfica. Ves que corta al eje Y en la altura $+5$. Además, observas que por cada vez que avanza 1 cuadro a la derecha, la recta sube 3 cuadros hacia arriba.</p>
+            <ol>
+                <li><strong>Hallar Ordenada en el Origen ($n$):</strong> Es el punto de corte con el eje vertical. Por tanto, $n = 5$.</li>
+                <li><strong>Hallar Pendiente ($m$):</strong> Sube 3 cuadros por cada 1 que avanza. $m = \frac{3}{1} = 3$.</li>
+                <li><strong>Ensamblar la Ecuación ($y = mx + n$):</strong> Juntamos las piezas recuperadas.</li>
+                <li><strong>Solución:</strong> La ecuación oculta era $y = 3x + 5$.</li>
+            </ol>
+        </div>
+
+        <div class="card roadmap-card">
+            <h4>⏱️ Roadmap Card</h4>
+            <ul>
+                <li><strong>00'-15':</strong> Modelado explícito de extracción de $m$ y $n$ a ojo.</li>
+                <li><strong>15'-40':</strong> Práctica intensiva. Se reparten fichas con 8 rectas dibujadas para que los alumnos escriban sus ecuaciones.</li>
+                <li><strong>40'-55':</strong> Casos especiales: Rectas que pasan por el origen ($n=0$) y rectas horizontales ($m=0$).</li>
+            </ul>
+        </div>
+
+        <div class="card homework-card">
+            <h4>🏠 Tarea para Casa (Trabajo de Campo)</h4>
+            <p><strong>Hackeo Visual:</strong> Imagina una línea que pasa por el $(0, -2)$ y que por cada 2 pasos que da a la derecha, sube 1. Escribe cuál es su ecuación $y=mx+n$.</p>
+        </div>
+
+        <!-- SESIÓN 6 -->
+        <hr style="border-top: 3px solid var(--azul); margin: 30px 0;">
+        <h3>Sesión 6: El Sistema de Coordenadas Ciego (Ecuación a partir de 2 puntos)</h3>
+
+        <div class="card roadmap-card">
+            <h4>⏱️ Roadmap Card</h4>
+            <ul>
+                <li><strong>00'-20':</strong> Transición a la abstracción. No hay gráfica, solo datos numéricos. Presentación de la fórmula analítica de la pendiente: $m = \frac{y_2 - y_1}{x_2 - x_1}$.</li>
+                <li><strong>20'-40':</strong> Práctica de cálculo de $m$ con pares de puntos. Ojo con los dobles signos negativos.</li>
+                <li><strong>40'-55':</strong> Una vez hallada la $m$, usar un punto para despejar la $n$ matemáticamente.</li>
+            </ul>
+        </div>
+
+        <div class="card solved-card">
+            <h4>💡 Ejercicio Resuelto Paso a Paso (Modelado)</h4>
+            <p><strong>Misión:</strong> Halla la ecuación de la recta que pasa por $A(1, 4)$ y $B(3, 10)$.</p>
+            <ol>
+                <li><strong>Cálculo de Pendiente ($m$):</strong> Restamos las Y arriba y las X abajo.<br> $m = \frac{10 - 4}{3 - 1} = \frac{6}{2} = 3$.<br> Nuestra ecuación va tomando forma: $y = 3x + n$.</li>
+                <li><strong>Cálculo de Ordenada ($n$):</strong> Cogemos un punto cualquiera, por ejemplo el $A(1, 4)$, y lo sustituimos en la fórmula incompleta ($x=1$, $y=4$).<br> $4 = 3(1) + n$</li>
+                <li><strong>Despejar $n$:</strong> $4 = 3 + n \rightarrow n = 4 - 3 \rightarrow n = 1$.</li>
+                <li><strong>Solución:</strong> Ensamblamos la ecuación final: $y = 3x + 1$.</li>
+            </ol>
+        </div>
+
+        <div class="card homework-card">
+            <h4>🏠 Tarea para Casa (Trabajo de Campo)</h4>
+            <p><strong>Cálculo a ciegas:</strong> Calcula matemáticamente la ecuación de la recta que pasa por los puntos $(0, 5)$ y $(2, 13)$. <em>(Pista: si ya te dan un punto cuya x es 0, ¡ya te están regalando la $n$!).</em></p>
+        </div>
+
+        <!-- ========================================================== -->
+        <!-- PROYECTO SdA DENTRO DE SdA: SESIONES 7 y 8                 -->
+        <!-- ========================================================== -->
+        <div style="background: linear-gradient(135deg, #212121, #000); padding: 5px; border-radius: 10px; margin: 40px 0; border: 1px solid var(--transit-text);">
+            <h2 style="color: var(--transit-text); text-align: center; font-family: 'Courier New', monospace; margin: 10px 0;">[PROYECTO TIC]: SIMULADOR DE TRÁFICO URBANO</h2>
+            <p style="color: white; text-align: center; font-size: 0.9em; margin-bottom: 20px;">Mini-SdA de 2 sesiones | Enfoque TIC y DUA</p>
+            
+            <div style="background: white; border-radius: 8px; padding: 20px;">
+                
+                <!-- SESIÓN 7 -->
+                <h3 style="color: var(--azul); margin-top: 0;">Sesión 7: Simulador Interactivo (GeoGebra Lab)</h3>
+                
+                <div class="card roadmap-card">
+                    <h4>⏱️ Roadmap S7</h4>
+                    <ul>
+                        <li><strong>00'-10':</strong> Asignación de Roles: <em>Controlador de Tráfico</em> (maneja Chromebook), <em>Analista</em>, <em>Supervisor</em>, <em>Portavoz</em>.</li>
+                        <li><strong>10'-45':</strong> Taller en <strong>GeoGebra</strong>. Aprenden a crear "Deslizadores" para $m$ y $n$. Al mover los deslizadores, ven en tiempo real cómo la recta gira (cambio de $m$) o cómo sube/baja en paralelo (cambio de $n$). Tienen que recrear 3 escenarios dados por el profesor igualando sus rectas a las del modelo.</li>
+                        <li><strong>45'-55':</strong> Guardado del archivo. Reflexión grupal sobre el dinamismo gráfico.</li>
+                    </ul>
+                </div>
+
+                <div class="card solved-card">
+                    <h4>💡 Guía Resuelta Paso a Paso (Uso de Software)</h4>
+                    <p><strong>Misión:</strong> Crear una recta con deslizadores interactivos en GeoGebra.</p>
+                    <ol>
+                        <li><strong>Input:</strong> El Controlador teclea en la barra: <code>m = 1</code> (Enter). Luego teclea <code>n = 2</code> (Enter). Aparecerán dos barras deslizantes.</li>
+                        <li><strong>Vincular a la recta:</strong> Teclea: <code>y = m*x + n</code> y pulsa Enter. Aparece la recta.</li>
+                        <li><strong>Interactuar:</strong> Mueve la bolita del deslizador $m$ hacia los negativos. Observa cómo la recta pasa de subir a caer (se inclina hacia abajo).</li>
+                        <li><strong>Interactuar:</strong> Pon $m$ en 2. Ahora mueve el deslizador $n$. Verás cómo la inclinación no cambia, pero la recta sube o baja como un ascensor.</li>
+                    </ol>
+                </div>
+
+                <div class="card dua-card">
+                    <h4>🟣 DUA Card (Múltiples formas de representación)</h4>
+                    <ul>
+                        <li><strong>Pauta 1 y 2:</strong> El concepto de "Tasa de Variación" (pendiente) es árido en pizarra. Al usar deslizadores en GeoGebra, el alumno recibe feedback háptico y visual inmediato. "Ah, si aumento la M, la cuesta es más empinada". Se elimina la barrera del cálculo simbólico para acceder a la pura comprensión del modelo matemático.</li>
+                    </ul>
+                </div>
+
+                <div class="card homework-card">
+                    <h4>🏠 Tarea para Casa (Trabajo de Campo)</h4>
+                    <p><strong>Predicción Virtual:</strong> Si en el simulador configuras $m = 0$ y $n = 4$, ¿cómo crees que será la recta dibujada? Intenta hacer un boceto en tu libreta.</p>
+                </div>
+
+                <!-- SESIÓN 8 -->
+                <h3 style="color: var(--azul); margin-top: 30px;">Sesión 8: Escape Room "Hackeo al Servidor de Tráfico"</h3>
+                
+                <div class="card roadmap-card">
+                    <h4>⏱️ Roadmap S8</h4>
+                    <ul>
+                        <li><strong>00'-05':</strong> Briefing. "Los semáforos de la ciudad han colapsado. Un hacker exige que resolvamos sus acertijos lineales para liberar la red. Acceded a la terminal virtual".</li>
+                        <li><strong>05'-45':</strong> <strong>Escape Room (Genially + Forms):</strong> 
+                            <br>Reto 1: Emparejar 4 ecuaciones con sus 4 gráficas (leyendo $m$ y $n$).
+                            <br>Reto 2: Calcular el coste de 20 minutos de un taxi ($y=0.5x+3$).
+                            <br>Reto 3: Hallar el intercepto ($n$) de una recta dada su tabla.</li>
+                        <li><strong>45'-55':</strong> Semáforos restaurados. Coevaluación del trabajo en equipo (CE10).</li>
+                    </ul>
+                </div>
+
+                <div class="card solved-card">
+                    <h4>💡 Ejercicio Resuelto (Decodificación del Escape)</h4>
+                    <p><strong>Acertijo de la Bóveda 2:</strong> "La compañía de patinetes te cobra $y = 0.20x + 1$ (euros/minuto). ¿Cuál es la contraseña (precio en euros) si alquilas el patinete durante media hora?"</p>
+                    <ol>
+                        <li><strong>Identificar unidades:</strong> La ecuación usa minutos. "Media hora" = 30 minutos ($x = 30$).</li>
+                        <li><strong>Sustituir:</strong> $y = 0.20 \cdot (30) + 1$.</li>
+                        <li><strong>Operar:</strong> $y = 6 + 1 = 7$.</li>
+                        <li><strong>Código candado:</strong> `7`. ¡Bóveda abierta!</li>
+                    </ol>
+                </div>
+
+                <div class="card homework-card">
+                    <h4>🏠 Tarea para Casa (Trabajo de Campo)</h4>
+                    <p><strong>Diario del Planificador:</strong> Escribe un párrafo analizando por qué el trabajo en equipo ha sido clave hoy para descifrar más rápido los candados virtuales.</p>
+                </div>
+            </div>
+        </div>
+        <!-- ========================================================== -->
+
+        <!-- SESIÓN 9 -->
+        <hr style="border-top: 3px solid var(--azul); margin: 30px 0;">
+        <h3>Sesión 9: La Decisión del Analista (Sistemas y Comparación de Tarifas)</h3>
+
+        <div class="card teacher-card">
+            <h4>🎙️ Teacher Card: El Cruce de Líneas</h4>
+            <p>"La prueba final de todo planificador urbano es elegir la mejor opción. La Compañía A te cobra barato el minuto, pero tiene una bajada de bandera cara. La Compañía B no tiene bajada de bandera, pero su minuto es muy caro. Si dibujamos ambas funciones en el mismo radar, habrá un punto exacto en el que se crucen. A partir de ese punto, la compañía que estaba 'por debajo' (más barata) pasará a estar por encima (más cara). Hoy tomaremos decisiones financieras apoyadas en gráficas."</p>
+        </div>
+
+        <div class="card solved-card">
+            <h4>💡 Ejercicio Resuelto Paso a Paso (Modelado)</h4>
+            <p><strong>Misión (Punto de Equilibrio):</strong> Tarifa A: $y = 0.10x + 5$. Tarifa B: $y = 0.20x$. ¿En qué minuto cuestan exactamente lo mismo?</p>
+            <ol>
+                <li><strong>Igualación:</strong> Si cuestan lo mismo, la $Y$ de A es igual a la $Y$ de B. Igualamos las fórmulas.<br> $0.10x + 5 = 0.20x$</li>
+                <li><strong>Despejar:</strong> Pasamos el 0.10x restando a la derecha.<br> $5 = 0.20x - 0.10x$</li>
+                <li><strong>Resolver:</strong> $5 = 0.10x \rightarrow x = \frac{5}{0.10} \rightarrow x = 50$.</li>
+                <li><strong>Veredicto Financiero:</strong> A los 50 minutos de viaje, ambas compañías te cobran exactamente lo mismo (10€). Si viajas menos de 50 minutos, elige la B (arranca de 0). Si viajas más de 50 minutos, elige la A.</li>
+            </ol>
+        </div>
+
+        <div class="card roadmap-card">
+            <h4>⏱️ Roadmap Card</h4>
+            <ul>
+                <li><strong>00'-20':</strong> Ejercicio central: Trazado en la misma gráfica (papel milimetrado) de las dos tarifas del modelo resuelto para ver físicamente el cruce.</li>
+                <li><strong>20'-40':</strong> Modelización financiera. Los alumnos reciben un problema de bonos mensuales de gimnasio y deben plantear las funciones, igualarlas y tomar la decisión óptima.</li>
+                <li><strong>40'-55':</strong> Dudas generales, repaso para la auditoría (identificación visual, tablas, ecuaciones).</li>
+            </ul>
+        </div>
+
+        <div class="card homework-card">
+            <h4>🏠 Tarea para Casa (Trabajo de Campo)</h4>
+            <p><strong>Tarifas Telefónicas:</strong> La compañía FibraX cobra 10€ fijos + 2€ el Giga. FibraY cobra 0€ fijos + 4€ el Giga. Escribe sus ecuaciones y descubre igualándolas en qué número de Gigas cuestan lo mismo.</p>
+        </div>
+
+        <!-- SESIÓN 10 -->
+        <hr style="border-top: 3px solid var(--azul); margin: 30px 0;">
+        <h3>Sesión 10: Auditoría de Movilidad (Examen Final)</h3>
+
+        <div class="card roadmap-card">
+            <h4>⏱️ Roadmap Card</h4>
+            <ul>
+                <li><strong>00'-10':</strong> Disposición del aula, reparto de hojas cuadriculadas y exámenes.</li>
+                <li><strong>10'-50':</strong> Desarrollo de la "Auditoría de Movilidad" (Prueba Escrita Individual, Anexo).</li>
+                <li><strong>50'-55':</strong> Recogida y cumplimentación de la Diana de Autoevaluación del Planificador.</li>
+            </ul>
+        </div>
+
+        <div class="card solved-card">
+            <h4>💡 Caso de Estudio: Criterios de Corrección (Para Tribunal)</h4>
+            <p><strong>Ejemplo de respuesta excelente (4 Puntos CE8/CE2):</strong><br>
+            A la pregunta de elegir tarifa (Problema 5 del examen), un alumno básico responde: "Elijo la A porque es más barata". Un alumno excelente responde argumentando con lenguaje matemático: "Depende del tiempo de uso. Hasta la hora $x=20$, la gráfica de la tarifa B está por debajo de la A, siendo más económica. A partir de $x=20$, la pendiente menor de la tarifa A hace que pase a ser la opción más rentable a largo plazo".
+            </p>
+        </div>
+
+        <div class="card homework-card">
+            <h4>🏠 Tarea para Casa (Trabajo de Campo)</h4>
+            <p><strong>Fin de Turno:</strong> Operación Horizonte clausurada. Tu análisis ha salvado miles de euros a los ciudadanos. ¡Disfruta del fin de semana!</p>
+        </div>
+
+    </section>
+
+    <!-- SECCIÓN DE CALIFICACIÓN -->
+    <section id="evaluacion">
+        <h2>Matriz de Calificación de Tránsito</h2>
+        
+        <div class="grid-2">
+            <div>
+                <h3>Ponderaciones del Expediente (LOMLOE)</h3>
+                <table>
+                    <tr><th>Instrumento</th><th>Peso (%)</th><th>CE Evaluadas</th></tr>
+                    <tr><td>Auditoría Final (Examen Gráfico S10)</td><td>40%</td><td>CE 1, CE 2, CE 7, CE 8</td></tr>
+                    <tr><td>Proyecto TIC "Simulador / Escape"</td><td>25%</td><td>CE 1, CE 7, CE 8, CE 10</td></tr>
+                    <tr><td>Dossier de Planificación (Cuaderno)</td><td>25%</td><td>CE 1, CE 7</td></tr>
+                    <tr><td>Diana de Evaluación y Roles (Actitud)</td><td>10%</td><td>CE 9, CE 10</td></tr>
+                </table>
+            </div>
+            <div>
+                <h3>Diana de Autoevaluación del Planificador</h3>
+                <ul style="list-style-type: none; padding: 0;">
+                    <li>🎯 1. Diferencio entre función afín y proporcional. (1-4)</li>
+                    <li>🎯 2. Sé trazar la gráfica a partir de la fórmula $y=mx+n$. (1-4)</li>
+                    <li>🎯 3. Calculo la pendiente $m$ viendo la gráfica. (1-4)</li>
+                    <li>🎯 4. Construyo la fórmula dados dos puntos $A$ y $B$. (1-4)</li>
+                    <li>🎯 5. Decido bien qué tarifa es mejor gracias a la gráfica. (1-4)</li>
+                </ul>
+            </div>
+        </div>
+
+        <h3>Rúbrica Específica: Modelización y Funciones Lineales</h3>
+        <table>
+            <tr>
+                <th>Criterio</th>
+                <th>Avanzado (4)</th>
+                <th>Intermedio (3)</th>
+                <th>Básico (2)</th>
+                <th>En desarrollo (1)</th>
+            </tr>
+            <tr>
+                <td><strong>Modelización de Costes (CE1, CE2)</strong></td>
+                <td>Traduce tarifas de la vida real a ecuaciones $y=mx+n$ de forma impecable y acierta el punto de equilibrio financiero.</td>
+                <td>Plantea bien la ecuación, pero tiene dificultades para resolver la igualación o calcular consumos con decimales.</td>
+                <td>Plantea tablas a mano sumando euros paso a paso, sin llegar a extraer la ecuación matemática abstracta.</td>
+                <td>No asocia el concepto de "coste fijo" y "coste por minuto" a un modelo matemático.</td>
+            </tr>
+            <tr>
+                <td><strong>Representación y Geometría (CE7)</strong></td>
+                <td>Halla la pendiente analíticamente y a ojo. Traza gráficas perfectas identificando la ordenada en el origen visualmente.</td>
+                <td>Traza bien la gráfica con una tabla, pero falla si se le pide extraer la ecuación directamente del dibujo.</td>
+                <td>Confunde la pendiente (m) con la ordenada (n). Dibuja líneas que no coinciden con su tabla de valores.</td>
+                <td>Incapacidad para plotear coordenadas y unirlas en una recta coherente.</td>
+            </tr>
+            <tr>
+                <td><strong>Uso de TIC y Equipo (CE7, CE10)</strong></td>
+                <td>Maneja deslizadores y comprende el dinamismo en GeoGebra. Aporta soluciones clave en el Escape Room colaborativo.</td>
+                <td>Sigue las instrucciones en GeoGebra. Ayuda a abrir los candados con una actitud positiva.</td>
+                <td>Necesita atención constante para colocar las ecuaciones en el software. Poco interés en la dinámica grupal.</td>
+                <td>Apropiación del dispositivo sin compartir, o abandono total de la tarea digital.</td>
+            </tr>
+        </table>
+    </section>
+
+    <!-- SALA DE SIMULACIÓN -->
+    <section id="simulacion">
+        <h2>Simulador de Tránsito (Terminal de Movilidad)</h2>
+        <p>Analiza las variables de ruta. Haz clic en "Decodificar Ruta" para verificar tus cálculos con la computadora central.</p>
+
+        <!-- NIVEL CADETE -->
+        <div class="sim-level">
+            <h3>🛡️ Nivel Operario - Conceptos Básicos y Evaluación</h3>
+            
+            <div class="ejercicio">
+                <p><strong>OP-01. Clasificación Rápida:</strong> Identifica el valor de la pendiente ($m$) y la ordenada en el origen ($n$) en la ecuación $y = -4x + 7$.</p>
+                <button class="btn-blueprint" onclick="toggleSolution('sol-op01')">>> Decodificar Ruta</button>
+                <div id="sol-op01" class="terminal-solution">
+                    > Parámetro M (El multiplicador de X): $m = -4$.<br>
+                    > Parámetro N (El término independiente): $n = 7$.
+                </div>
+            </div>
+
+            <div class="ejercicio">
+                <p><strong>OP-02. Tipo de Función:</strong> La recta $y = 5x$ ¿es de proporcionalidad directa o afín? ¿Pasa por el origen (0,0)?</p>
+                <button class="btn-blueprint" onclick="toggleSolution('sol-op02')">>> Decodificar Ruta</button>
+                <div id="sol-op02" class="terminal-solution">
+                    > No tiene "n" visible, por lo que $n = 0$.<br>
+                    > Es una función de proporcionalidad directa.<br>
+                    > Veredicto: SÍ, pasa obligatoriamente por el punto $(0,0)$.
+                </div>
+            </div>
+
+            <div class="ejercicio">
+                <p><strong>OP-03. Predicción Lineal:</strong> Dada la tarifa plana de datos $y = 3x + 12$ (donde x son los GB extra), calcula cuánto pagará alguien que consuma 4 GB extra ($x=4$).</p>
+                <button class="btn-blueprint" onclick="toggleSolution('sol-op03')">>> Decodificar Ruta</button>
+                <div id="sol-op03" class="terminal-solution">
+                    > Sustituyendo el valor en la ecuación:<br>
+                    > $y = 3(4) + 12$<br>
+                    > $y = 12 + 12 = 24$<br>
+                    > Resultado: El coste total será de 24€.
+                </div>
+            </div>
+
+            <div class="ejercicio">
+                <p><strong>OP-04. Intercepto Visual:</strong> En un gráfico, una recta cruza el eje vertical (Y) a la altura del número -3. ¿Cuánto vale $n$?</p>
+                <button class="btn-blueprint" onclick="toggleSolution('sol-op04')">>> Decodificar Ruta</button>
+                <div id="sol-op04" class="terminal-solution">
+                    > La definición geométrica de la Ordenada en el Origen ($n$) es exactamente el punto de corte con el Eje Y.<br>
+                    > Por tanto, el parámetro es $n = -3$.
+                </div>
+            </div>
+
+            <div class="ejercicio">
+                <p><strong>OP-05. La Recta Plana:</strong> Dibuja mentalmente la recta $y = 4$. ¿Cuál es su pendiente? ¿Qué forma tiene?</p>
+                <button class="btn-blueprint" onclick="toggleSolution('sol-op05')">>> Decodificar Ruta</button>
+                <div id="sol-op05" class="terminal-solution">
+                    > Como no hay X, significa que la $X$ está multiplicada por 0.<br>
+                    > Pendiente $m = 0$.<br>
+                    > Forma: Es una recta completamente horizontal que pasa por la altura 4 (como el horizonte del mar).
+                </div>
+            </div>
+        </div>
+
+        <!-- NIVEL OFICIAL -->
+        <div class="sim-level">
+            <h3 style="background-color: var(--naranja);">⚓ Nivel Planificador - Gráficas y Problemas Afines</h3>
+            
+            <div class="ejercicio">
+                <p><strong>PLA-06. Extracción Visual:</strong> Observas una gráfica que cruza el eje Y en $+2$. Además, si avanzas 1 cuadrito a la derecha, la recta sube 4 cuadritos. Escribe su ecuación completa.</p>
+                <button class="btn-blueprint" onclick="toggleSolution('sol-pla06')">>> Decodificar Ruta</button>
+                <div id="sol-pla06" class="terminal-solution">
+                    > Dato 1: Corta el eje Y en 2 $\rightarrow n = 2$.<br>
+                    > Dato 2: Sube 4 por cada 1 que avanza $\rightarrow m = \frac{4}{1} = 4$.<br>
+                    > Ecuación Ensamblada: $y = 4x + 2$.
+                </div>
+            </div>
+
+            <div class="ejercicio">
+                <p><strong>PLA-07. Pendiente Negativa:</strong> Un depósito de 500 litros pierde 20 litros cada minuto. Construye la función ($Y$=litros, $X$=minutos).</p>
+                <button class="btn-blueprint" onclick="toggleSolution('sol-pla07')">>> Decodificar Ruta</button>
+                <div id="sol-pla07" class="terminal-solution">
+                    > Valor de inicio (minuto 0): $n = 500$.<br>
+                    > Tasa de cambio (pérdida): $m = -20$.<br>
+                    > Ecuación: $y = -20x + 500$.
+                </div>
+            </div>
+
+            <div class="ejercicio">
+                <p><strong>PLA-08. Ingeniería Analítica:</strong> Calcula la pendiente ($m$) de la recta que pasa por los puntos de control $A(1, 3)$ y $B(4, 15)$.</p>
+                <button class="btn-blueprint" onclick="toggleSolution('sol-pla08')">>> Decodificar Ruta</button>
+                <div id="sol-pla08" class="terminal-solution">
+                    > Fórmula: $m = \frac{y_2 - y_1}{x_2 - x_1}$<br>
+                    > Resta de Y's: $15 - 3 = 12$<br>
+                    > Resta de X's: $4 - 1 = 3$<br>
+                    > División: $m = \frac{12}{3} = 4$. La recta tiene pendiente 4.
+                </div>
+            </div>
+
+            <div class="ejercicio">
+                <p><strong>PLA-09. Ecuación Completa (continuación):</strong> Usando el punto $A(1, 3)$ y sabiendo ya que $m = 4$, averigua el valor de $n$ y escribe la ecuación definitiva.</p>
+                <button class="btn-blueprint" onclick="toggleSolution('sol-pla09')">>> Decodificar Ruta</button>
+                <div id="sol-pla09" class="terminal-solution">
+                    > Plantilla: $y = 4x + n$.<br>
+                    > Sustituimos $X=1$, $Y=3$:<br>
+                    > $3 = 4(1) + n \rightarrow 3 = 4 + n$<br>
+                    > Despejamos $n$: $n = 3 - 4 = -1$.<br>
+                    > Ecuación Definitiva: $y = 4x - 1$.
+                </div>
+            </div>
+
+            <div class="ejercicio">
+                <p><strong>PLA-10. El Reto de Intersección:</strong> ¿En qué punto se cortan la recta $y = 2x$ y la recta $y = 10$? Resuélvelo algebraicamente.</p>
+                <button class="btn-blueprint" onclick="toggleSolution('sol-pla10')">>> Decodificar Ruta</button>
+                <div id="sol-pla10" class="terminal-solution">
+                    > Igualamos las dos fórmulas de $Y$:<br>
+                    > $2x = 10 \rightarrow x = \frac{10}{2} = 5$.<br>
+                    > El cruce ocurre cuando $X=5$. Como la altura es siempre 10, la coordenada exacta del impacto es $(5, 10)$.
+                </div>
+            </div>
+        </div>
+
+        <!-- NIVEL COMANDANTE -->
+        <div class="sim-level">
+            <h3 style="background-color: var(--gris-oscuro);">🚀 Nivel Ingeniero Jefe - Modelización Financiera</h3>
+            
+            <div class="ejercicio">
+                <p><strong>ING-11. Problema Inverso de Tarifas:</strong> Has pagado 50€ por un alquiler de un coche de carsharing. Sabes que la app cobra $y = 0.5x + 10$ (x en minutos). ¿Cuántos minutos ($x$) has conducido el coche?</p>
+                <button class="btn-blueprint" onclick="toggleSolution('sol-ing11')">>> Decodificar Ruta</button>
+                <div id="sol-ing11" class="terminal-solution">
+                    > Nos dan la Y (coste total) y nos piden la X (tiempo).<br>
+                    > $50 = 0.5x + 10$<br>
+                    > $50 - 10 = 0.5x \rightarrow 40 = 0.5x$<br>
+                    > $x = \frac{40}{0.5} = 80$.<br>
+                    > Respuesta: Has conducido durante 80 minutos.
+                </div>
+            </div>
+
+            <div class="ejercicio">
+                <p><strong>ING-12. Doble Pendiente Negativa:</strong> Calcula la ecuación que pasa por $P(0, 8)$ y $Q(4, -4)$.</p>
+                <button class="btn-blueprint" onclick="toggleSolution('sol-ing12')">>> Decodificar Ruta</button>
+                <div id="sol-ing12" class="terminal-solution">
+                    > Regalo matemático: El punto (0, 8) ya nos chiva que la Ordenada en el Origen es $n = 8$.<br>
+                    > Cálculo de m: $\frac{-4 - 8}{4 - 0} = \frac{-12}{4} = -3$.<br>
+                    > Ensamblaje: $y = -3x + 8$.
+                </div>
+            </div>
+
+            <div class="ejercicio">
+                <p><strong>ING-13. Batalla Comercial:</strong> Bono Metro: 20€ fijos al mes (viajes ilimitados). Ticket Simple: 1.50€ por viaje (0€ fijos). Escribe ambas funciones y averigua a partir de cuántos viajes sale rentable comprar el Bono.</p>
+                <button class="btn-blueprint" onclick="toggleSolution('sol-ing13')">>> Decodificar Ruta</button>
+                <div id="sol-ing13" class="terminal-solution">
+                    > Función Bono: $y = 20$ (Recta horizontal).<br>
+                    > Función Ticket: $y = 1.5x$ (Proporcional).<br>
+                    > Igualación: $1.5x = 20 \rightarrow x = \frac{20}{1.5} = 13.33$.<br>
+                    > Conclusión: A partir del viaje número 14, el Bono Mensual (que se estanca en 20€) es más barato que seguir pagando tickets sueltos.
+                </div>
+            </div>
+
+            <div class="ejercicio">
+                <p><strong>ING-14. Comprobación de Alineación:</strong> Tienes tres puntos: $A(1, 4)$, $B(2, 7)$ y $C(4, 13)$. Averigua, usando solo las matemáticas (sin dibujar), si los tres puntos están en la misma línea recta.</p>
+                <button class="btn-blueprint" onclick="toggleSolution('sol-ing14')">>> Decodificar Ruta</button>
+                <div id="sol-ing14" class="terminal-solution">
+                    > Estrategia: Calcular la pendiente ($m$) entre A y B, y luego entre B y C. Si es la misma, están alineados.<br>
+                    > Pendiente AB: $\frac{7 - 4}{2 - 1} = \frac{3}{1} = 3$.<br>
+                    > Pendiente BC: $\frac{13 - 7}{4 - 2} = \frac{6}{2} = 3$.<br>
+                    > Veredicto: Como la pendiente es idéntica (3), los puntos están perfectamente alineados en la recta $y = 3x + 1$.
+                </div>
+            </div>
+
+            <div class="ejercicio">
+                <p><strong>ING-15. Reto del Arquitecto DUA:</strong> Diseña una tarifa de telefonía móvil (con su función $y=mx+n$) cuyo coste en el minuto cero sea 5€, y que al minuto 10 haya costado exactamente 10€. ¿Qué valor le has puesto al minuto de voz?</p>
+                <button class="btn-blueprint" onclick="toggleSolution('sol-ing15')">>> Decodificar Ruta</button>
+                <div id="sol-ing15" class="terminal-solution">
+                    > Dato inicial: Coste minuto cero = 5€ $\rightarrow n = 5$.<br>
+                    > Punto clave: $X=10, Y=10$.<br>
+                    > Ecuación: $10 = m(10) + 5$<br>
+                    > Despeje: $10 - 5 = 10m \rightarrow 5 = 10m \rightarrow m = 0.5$.<br>
+                    > Solución al diseño: El minuto de voz debe costar 0.50€. La tarifa diseñada es $y = 0.5x + 5$.
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ANEXO: EXAMEN FINAL (LISTO PARA IMPRESIÓN) -->
+    <section id="examen" style="border: 2px solid #000; padding: 40px; background-color: #fff;">
+        <h2 style="text-align: center; color: black; border-bottom: 2px solid #000; padding-bottom: 10px; font-family: 'Courier New', Courier, monospace;">AUDITORÍA DE PLANIFICACIÓN URBANA (FUNCIONES LINEALES)</h2>
+        <div style="display: flex; justify-content: space-between; margin-bottom: 30px; font-weight: bold; font-family: sans-serif;">
+            <span>Nombre del Ingeniero/a: _____________________________________</span>
+            <span>Fecha: ___/___/20__</span>
+            <span>Unidad: 2º ESO ___</span>
+        </div>
+
+        <p style="font-family: sans-serif; color: #555;"><em>INSTRUCCIONES DEL DEPARTAMENTO: Usa regla para todas las representaciones gráficas. Justifica la extracción de la Pendiente y la Ordenada mostrando los cálculos de base.</em></p>
+
+        <div style="margin-top: 30px;">
+            <p><strong>1. (2 Ptos) Conceptos y Trazado Básico.</strong></p>
+            <p style="margin-left: 20px;">Dada la función $y = 2x - 3$:</p>
+            <p style="margin-left: 40px;">a) ¿Cuál es el valor de la pendiente $m$ y de la ordenada en el origen $n$? ¿Es la recta creciente o decreciente?</p>
+            <p style="margin-left: 40px;">b) Construye una tabla de valores con 3 puntos (ej: x=0, x=1, x=2) y dibuja la recta en unos ejes cartesianos (usa la parte de atrás del folio si lo necesitas).</p>
+            <br><br><br>
+        </div>
+
+        <div style="margin-top: 30px;">
+            <p><strong>2. (2 Ptos) Ingeniería Inversa Visual.</strong></p>
+            <p style="margin-left: 20px;">Imagina que observas una gráfica en la pantalla de tráfico. La recta dibuja una caída (decrece). Corta al Eje Y (vertical) exactamente a la altura del número 8. Luego te fijas y ves que, al avanzar 2 casillas hacia la derecha en horizontal, la recta cae 4 casillas hacia abajo.</p>
+            <p style="margin-left: 20px;">Calcula $m$ y $n$ razonadamente y escribe la ecuación matemática de esa recta.</p>
+            <br><br><br><br>
+        </div>
+
+        <div style="margin-top: 30px;">
+            <p><strong>3. (2 Ptos) Cálculo a Ciegas (La Fórmula de $m$).</strong></p>
+            <p style="margin-left: 20px;">Un satélite nos manda las coordenadas de dos estaciones de tren: La Estación A está en $(1, 6)$ y la Estación B está en $(3, 14)$. Calcula, usando procesos algebraicos, la ecuación de la vía recta que las une ($y = mx + n$).</p>
+            <br><br><br><br><br>
+        </div>
+
+        <div style="margin-top: 30px;">
+            <p><strong>4. (2 Ptos) Modelización de Velocidades.</strong></p>
+            <p>Una piscina vacía se está llenando con una manguera a un ritmo constante. A los 2 minutos hay 10 litros. A los 5 minutos hay 25 litros. Sabiendo que el proceso es una función lineal ($y = mx + n$):</p>
+            <p style="margin-left: 20px;">a) ¿Cuántos litros habrá a los 12 minutos?</p>
+            <p style="margin-left: 20px;">b) Si la piscina tiene una capacidad total de 1.000 litros, ¿cuánto tiempo ($x$) se tardará en llenarla por completo?</p>
+            <br><br><br><br><br>
+        </div>
+
+        <div style="margin-top: 30px;">
+            <p><strong>5. (2 Ptos) Inteligencia Financiera (Decisión de Tarifas).</strong></p>
+            <p>Para alquilar una sala de reuniones, la Empresa ALPHA cobra 20€ por abrirte la puerta más 5€ cada hora. La Empresa BETA no cobra nada por abrirte la puerta, pero te cobra 10€ por cada hora de uso.</p>
+            <p style="margin-left: 20px;">Plantea las dos ecuaciones. Iguálalas para averiguar en qué hora exacta te cuesta lo mismo. Finalmente, redacta un breve consejo financiero indicando a partir de qué hora interesa más alquilar el local de la Empresa ALPHA.</p>
+            <br><br><br><br><br><br>
+        </div>
+        
+        <div style="text-align: center; margin-top: 40px; border-top: 1px dashed #ccc; padding-top: 10px;">
+            <small>Sello de Tránsito Táctico: _____________________ | Calificación de Movilidad: _____ / 10</small>
+        </div>
+    </section>
+
+    <script>
+        // Función para mostrar/ocultar las soluciones del Terminal de Tránsito
+        function toggleSolution(id) {
+            const el = document.getElementById(id);
+            if (el.style.display === "none" || el.style.display === "") {
+                el.style.display = "block";
+                // Efecto "Destello de semáforo" ámbar
+                el.style.animation = "transitScan 0.4s ease-out";
+            } else {
+                el.style.display = "none";
+            }
+        }
+    </script>
+    <style>
+        @keyframes transitScan {
+            0% { opacity: 0; text-shadow: 0 0 20px #f39c12; transform: scale(0.98); }
+            100% { opacity: 1; text-shadow: none; transform: scale(1); }
+        }
+    </style>
+</body>
+</html>

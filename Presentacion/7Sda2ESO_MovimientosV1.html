@@ -1,0 +1,911 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SdA Matemáticas 2º ESO - Operación Pangea (Región de Murcia)</title>
+    
+    <!-- Configuración MathJax para LaTeX -->
+    <script src="https://polyfill.io/v3/polyfill.min.js?features=es6"></script>
+    <script id="MathJax-script" async src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
+    <script>
+        window.MathJax = {
+            tex: {
+                inlineMath: [['$', '$'], ['\\(', '\\)']],
+                displayMath: [['$$', '$$'], ['\\[', '\\]']]
+            }
+        };
+    </script>
+
+    <style>
+        :root {
+            --azul: #1a5276;
+            --azul-claro: #ebf5fb;
+            --naranja: #d35400;
+            --naranja-claro: #fdf2e9;
+            --verde: #27ae60;
+            --verde-claro: #eaeded; 
+            --morado: #8e44ad;
+            --morado-claro: #f4ecf7;
+            --gris-oscuro: #2c3e50;
+            --map-bg: #2c3e50; /* Fondo terminal navegador */
+            --map-text: #f1c40f; /* Texto ámbar compás/brújula */
+            --cyan-solved: #2980b9;
+            --cyan-bg: #eaf2f8;
+        }
+
+        body {
+            font-family: 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+            line-height: 1.6;
+            color: #333;
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 20px;
+            background-color: #f4f6f7;
+        }
+
+        h1, h2, h3 { color: var(--azul); }
+        
+        .header-main {
+            text-align: center;
+            padding: 40px 20px;
+            background: linear-gradient(135deg, #1e272e, #485460);
+            color: white;
+            border-radius: 10px;
+            margin-bottom: 30px;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.3);
+            border-bottom: 5px solid #f1c40f;
+            background-image: radial-gradient(rgba(255, 255, 255, 0.1) 1px, transparent 1px);
+            background-size: 20px 20px; /* Efecto cuadrícula cartográfica */
+        }
+        .header-main h1 { color: #f1c40f; margin: 0; font-size: 2.5em; text-transform: uppercase; letter-spacing: 3px;}
+        .header-main p { font-size: 1.2em; opacity: 0.9; color: #ecf0f1; }
+
+        section {
+            background: white;
+            padding: 30px;
+            border-radius: 10px;
+            margin-bottom: 30px;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.05);
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin: 20px 0;
+            font-size: 0.95em;
+        }
+        th, td { border: 1px solid #ddd; padding: 12px; text-align: left; }
+        th { background-color: var(--azul); color: white; }
+        tr:nth-child(even) { background-color: #f9f9f9; }
+
+        /* Estilos de las Tarjetas (Cards) */
+        .card {
+            padding: 20px;
+            margin-bottom: 20px;
+            border-radius: 8px;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.05);
+            page-break-inside: avoid;
+        }
+        
+        .teacher-card { border-left: 6px solid var(--naranja); background-color: var(--naranja-claro); }
+        .teacher-card h4 { color: var(--naranja); margin-top: 0; display: flex; align-items: center; }
+        
+        .roadmap-card { border-left: 6px solid var(--azul); background-color: var(--azul-claro); }
+        .roadmap-card h4 { color: var(--azul); margin-top: 0; }
+        
+        .practice-card { border-left: 6px solid var(--verde); background-color: #eafaf1; }
+        .practice-card h4 { color: var(--verde); margin-top: 0; }
+        
+        .dua-card { border-left: 6px solid var(--morado); background-color: var(--morado-claro); }
+        .dua-card h4 { color: var(--morado); margin-top: 0; }
+
+        .solved-card { border-left: 6px solid var(--cyan-solved); background-color: var(--cyan-bg); }
+        .solved-card h4 { color: var(--cyan-solved); margin-top: 0; display: flex; align-items: center; }
+
+        .homework-card { border-left: 6px solid var(--gris-oscuro); background-color: #f2f3f4; }
+        .homework-card h4 { color: var(--gris-oscuro); margin-top: 0; }
+
+        /* Sala de Simulación */
+        .sim-level {
+            border: 2px solid var(--azul);
+            border-radius: 8px;
+            padding: 20px;
+            margin-bottom: 30px;
+        }
+        .sim-level h3 {
+            margin-top: 0;
+            background: var(--azul);
+            color: white;
+            display: inline-block;
+            padding: 5px 15px;
+            border-radius: 4px;
+        }
+        
+        .ejercicio { margin-bottom: 20px; border-bottom: 1px dashed #ccc; padding-bottom: 15px; }
+        .ejercicio:last-child { border-bottom: none; }
+
+        /* Estilo Blueprint/Terminal para Soluciones */
+        .btn-blueprint {
+            background-color: #34495e;
+            color: var(--map-text);
+            border: 1px solid var(--map-text);
+            padding: 8px 15px;
+            border-radius: 4px;
+            cursor: pointer;
+            font-family: 'Courier New', Courier, monospace;
+            font-weight: bold;
+            transition: all 0.3s;
+            margin-top: 10px;
+        }
+        .btn-blueprint:hover {
+            background-color: var(--map-bg);
+            box-shadow: 0 0 12px rgba(241, 196, 15, 0.6);
+        }
+        
+        .terminal-solution {
+            background-color: var(--map-bg);
+            color: var(--map-text);
+            font-family: 'Courier New', Courier, monospace;
+            padding: 20px;
+            border-radius: 5px;
+            margin-top: 15px;
+            display: none;
+            border: 1px solid #7f8c8d;
+            box-shadow: inset 0 0 15px rgba(0,0,0,0.8);
+        }
+
+        /* Utilidades */
+        .grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; }
+        .tag { display: inline-block; padding: 4px 10px; border-radius: 12px; font-size: 0.85em; font-weight: bold; margin-right: 5px; margin-bottom: 5px;}
+        .tag-stem { background-color: #3498db; color: white; }
+        .tag-cd { background-color: #e67e22; color: white; }
+        .tag-cpsaa { background-color: #9b59b6; color: white; }
+        .tag-ccl { background-color: #f1c40f; color: black; }
+
+        @media print {
+            body { background: white; padding: 0; }
+            section { box-shadow: none; border: 1px solid #ddd; margin-bottom: 20px; page-break-inside: avoid;}
+            .btn-blueprint { display: none; }
+            .terminal-solution { display: block !important; background: white; color: black; border: 1px solid #ccc; }
+        }
+    </style>
+</head>
+<body>
+
+    <div class="header-main">
+        <h1>SdA: Operación Pangea</h1>
+        <p>Unidad de Cartografía Táctica | Semejanza y Movimientos Geométricos</p>
+        <p><em>Región de Murcia (LOMLOE) - 2º ESO - Bloque: Sentido Espacial</em></p>
+    </div>
+
+    <!-- SECCIÓN 01: MARCO CURRICULAR Y TÉCNICO -->
+    <section id="seccion-01">
+        <h2>Sección 01: Arquitectura Curricular (LOMLOE)</h2>
+        <p><strong>Contextualización Narrativa:</strong> Los alumnos son reclutados por la "Unidad de Cartografía Táctica" de una agencia de exploración global. Se les encomienda reconstruir mapas de continentes perdidos, calcular la altura de pirámides inaccesibles usando sus sombras, y alinear las piezas de una brújula milenaria aplicando vectores y giros en el plano cartesiano. La geometría se convierte en una herramienta de supervivencia y navegación.</p>
+        
+        <h3>Elementos Curriculares Estructurales (Murcia - 2º ESO)</h3>
+        <table>
+            <thead>
+                <tr>
+                    <th>Competencias Específicas (CE)</th>
+                    <th>Criterios de Evaluación</th>
+                    <th>Saberes Básicos (C. Sentido Espacial)</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr>
+                    <td><strong>CE 1. Resolución:</strong> Interpretar problemas de contextos geométricos.</td>
+                    <td>1.1. Interpretar problemas matemáticos.<br>1.2. Aplicar herramientas (Teorema de Tales).</td>
+                    <td><strong>C.1 Figuras geométricas:</strong> Relaciones geométricas como congruencia, semejanza y pitagóricas en figuras planas.</td>
+                </tr>
+                <tr>
+                    <td><strong>CE 2. Análisis Crítico:</strong> Validar soluciones físicas espaciales.</td>
+                    <td>2.1. Comprobar la corrección matemática.<br>2.2. Comprobar validez contextual de medidas.</td>
+                    <td><strong>C.4 Modelización geométrica:</strong> Relaciones numéricas y algebraicas en la resolución de problemas (escalas).</td>
+                </tr>
+                <tr>
+                    <td><strong>CE 7. Representación:</strong> Representar información espacial.</td>
+                    <td>7.1. Representar conceptos de modos distintos.<br>7.2. Dibujar figuras y transformaciones en el plano.</td>
+                    <td><strong>C.2 Localización y sistemas:</strong> Relaciones espaciales: localización y descripción mediante coordenadas.</td>
+                </tr>
+                <tr>
+                    <td><strong>CE 8. Comunicación:</strong> Utilizar lenguaje geométrico apropiado.</td>
+                    <td>8.1. Comunicar describiendo movimientos.</td>
+                    <td><strong>C.3 Movimientos y transformaciones:</strong> Giros, traslaciones y simetrías utilizando herramientas o de forma manipulativa.</td>
+                </tr>
+            </tbody>
+        </table>
+
+        <h3>Competencias Clave Vinculadas</h3>
+        <div>
+            <span class="tag tag-stem">STEM 1, 2, 4</span>
+            <span class="tag tag-cpsaa">CPSAA 4, 5 (Pensamiento Espacial)</span>
+            <span class="tag tag-ccl">CCL 2 (Instrucciones de Navegación)</span>
+            <span class="tag tag-cd">CD 1, 2 (Diseño con GeoGebra)</span>
+        </div>
+    </section>
+
+    <!-- MANUAL DE SESIONES -->
+    <section id="sesiones">
+        <h2>Manual de Sesiones (Bitácora del Cartógrafo)</h2>
+        <p>Secuencia formativa de 10 sesiones. Desglose analítico incluyendo modelado directo (Paso a Paso) y misiones de campo (Casa).</p>
+
+        <!-- SESIÓN 1 -->
+        <hr style="border-top: 3px solid var(--azul); margin: 30px 0;">
+        <h3>Sesión 1: El Radar Táctico (Coordenadas en el Plano)</h3>
+        
+        <div class="card teacher-card">
+            <h4>🎙️ Teacher Card: El Jefe de Navegación</h4>
+            <p>"Cartógrafos, el mundo no es una línea recta, tiene dos dimensiones: Latitud y Longitud. En nuestro idioma, el Eje X (Abscisas) y el Eje Y (Ordenadas). Para dar una orden de ataque o de rescate, necesitamos coordenadas exactas $(x, y)$. Siempre caminamos primero en horizontal por el pasillo ($X$), y luego subimos o bajamos en ascensor ($Y$)."</p>
+        </div>
+
+        <div class="card roadmap-card">
+            <h4>⏱️ Roadmap Card</h4>
+            <ul>
+                <li><strong>00'-15':</strong> Repaso del Plano Cartesiano. Cuadrantes I, II, III y IV. Signos (+,+) hasta (-,-).</li>
+                <li><strong>15'-30':</strong> Dinámica de pizarra: Dictado de coordenadas tácticas.</li>
+                <li><strong>30'-45':</strong> Trazado de polígonos uniendo puntos cardinales en papel cuadriculado.</li>
+                <li><strong>45'-55':</strong> Identificación rápida de puntos (coordenadas inversas).</li>
+            </ul>
+        </div>
+
+        <div class="card solved-card">
+            <h4>💡 Ejercicio Resuelto Paso a Paso (Modelado)</h4>
+            <p><strong>Misión:</strong> Localizar la base enemiga en el punto $P(-3, 4)$ y la base aliada en $Q(2, -1)$.</p>
+            <ol>
+                <li><strong>Punto P(-3, 4):</strong> 
+                    <br>- Me sitúo en el Origen $(0,0)$.
+                    <br>- El primer número es $-3$ (Eje X). Camino 3 pasos hacia la <strong>izquierda</strong>.
+                    <br>- El segundo número es $4$ (Eje Y). Subo 4 pasos hacia <strong>arriba</strong>. Dibujo el punto.
+                </li>
+                <li><strong>Punto Q(2, -1):</strong>
+                    <br>- Me sitúo en el Origen $(0,0)$.
+                    <br>- Camino 2 pasos a la <strong>derecha</strong> ($X=2$).
+                    <br>- Bajo 1 paso hacia <strong>abajo</strong> ($Y=-1$). Dibujo el punto.
+                </li>
+            </ol>
+        </div>
+
+        <div class="card dua-card">
+            <h4>🟣 DUA Card (Medidas de Inclusión)</h4>
+            <ul>
+                <li><strong>Implicación (Juego):</strong> Adaptar el clásico juego de "Hundir la Flota" para parejas. Se cambian las letras y números (A-5) por coordenadas cartesianas completas (con cuadrantes negativos). Transforma un concepto abstracto en un juego social.</li>
+            </ul>
+        </div>
+
+        <div class="card homework-card">
+            <h4>🏠 Tarea para Casa (Trabajo de Campo)</h4>
+            <p><strong>Firma Satelital:</strong> En una hoja cuadriculada, dibuja unos ejes cartesianos. Sitúa puntos de manera que, al unirlos con líneas rectas, formes la inicial de tu nombre. Escribe al lado la lista de las coordenadas de todos esos puntos.</p>
+        </div>
+
+        <!-- SESIÓN 2 -->
+        <hr style="border-top: 3px solid var(--azul); margin: 30px 0;">
+        <h3>Sesión 2: Órdenes de Movimiento (Vectores y Traslaciones)</h3>
+
+        <div class="card teacher-card">
+            <h4>🎙️ Teacher Card: Desplazamiento Cero-Gravedad</h4>
+            <p>"Si encontramos una reliquia, a veces tenemos que moverla sin rotarla ni deformarla. A este movimiento rígido lo llamamos <em>Traslación</em>. Y la orden matemática que le dice al objeto 'muévete 5 al este y 2 al sur' se llama Vector $\vec{v}(5, -2)$. Aprenderemos a empujar polígonos enteros aplicando un vector a cada uno de sus vértices."</p>
+        </div>
+
+        <div class="card solved-card">
+            <h4>💡 Ejercicio Resuelto Paso a Paso (Modelado)</h4>
+            <p><strong>Misión:</strong> Trasladar el punto $A(2, 3)$ usando el vector de movimiento $\vec{v}(-4, 1)$.</p>
+            <ol>
+                <li><strong>Entender la orden:</strong> El vector $(-4, 1)$ significa "mueve 4 casillas a la izquierda y 1 casilla hacia arriba".</li>
+                <li><strong>Aplicación gráfica:</strong> Nos ponemos en el punto $(2,3)$, saltamos 4 a la izq y 1 arriba, cayendo en $(-2, 4)$.</li>
+                <li><strong>Aplicación analítica (Matemática):</strong> Sumamos la coordenada X de $A$ con la X del vector, y la Y con la Y.<br>
+                $A'(2 + (-4), 3 + 1)$</li>
+                <li><strong>Resultado:</strong> El nuevo punto es $A'(-2, 4)$.</li>
+            </ol>
+        </div>
+
+        <div class="card roadmap-card">
+            <h4>⏱️ Roadmap Card</h4>
+            <ul>
+                <li><strong>00'-15':</strong> Concepto de Traslación y Vector guía (Módulo, dirección y sentido).</li>
+                <li><strong>15'-35':</strong> Traslación de triángulos completos en el plano (aplicar el vector a $A$, $B$ y $C$).</li>
+                <li><strong>35'-50':</strong> Práctica inversa: Dados un triángulo y su sombra trasladada, averiguar cuál ha sido el Vector $\vec{v}$ usado.</li>
+                <li><strong>50'-55':</strong> Comprobación de que las medidas de los lados no han cambiado (movimiento rígido).</li>
+            </ul>
+        </div>
+
+        <div class="card homework-card">
+            <h4>🏠 Tarea para Casa (Trabajo de Campo)</h4>
+            <p><strong>Reubicación de la Base:</strong> Dibuja un rectángulo con vértices $A(1,1)$, $B(4,1)$, $C(4,3)$ y $D(1,3)$. Aplícale una traslación con el vector $\vec{v}(-5, -2)$. Dibuja la nueva base y escribe las coordenadas de $A', B', C', D'$.</p>
+        </div>
+
+        <!-- SESIÓN 3 -->
+        <hr style="border-top: 3px solid var(--azul); margin: 30px 0;">
+        <h3>Sesión 3: El Espejo y el Compás (Simetrías y Giros)</h3>
+
+        <div class="card teacher-card">
+            <h4>🎙️ Teacher Card: Reflexiones Cartográficas</h4>
+            <p>"En la naturaleza, un lago refleja el paisaje perfecto. En geometría, la <em>Simetría Axial</em> requiere un eje, un 'espejo'. Cada punto se refleja a la misma distancia al otro lado del espejo. Y si necesitamos rotar el mapa, usaremos los <em>Giros</em>, definiendo un centro de rotación y un ángulo (ej: 90º en sentido horario). ¡Alinear el mapa es vital!"</p>
+        </div>
+
+        <div class="card solved-card">
+            <h4>💡 Ejercicio Resuelto Paso a Paso (Modelado)</h4>
+            <p><strong>Misión:</strong> Hallar la simetría del punto $P(3, 5)$ respecto al Eje Y (espejo vertical).</p>
+            <ol>
+                <li><strong>Visualizar el espejo:</strong> El Eje Y es la línea vertical que pasa por el cero.</li>
+                <li><strong>Distancia al espejo:</strong> El punto $P(3, 5)$ está a $3$ casillas a la derecha del espejo.</li>
+                <li><strong>Reflejo:</strong> El punto simétrico debe estar $3$ casillas a la <em>izquierda</em> del espejo, a la misma altura ($y=5$).</li>
+                <li><strong>Coordenadas:</strong> El nuevo punto es $P'(-3, 5)$. (Regla rápida: en simetría al eje Y, cambia el signo de la X).</li>
+            </ol>
+        </div>
+
+        <div class="card roadmap-card">
+            <h4>⏱️ Roadmap Card</h4>
+            <ul>
+                <li><strong>00'-20':</strong> Explicación de Simetría Axial (respecto a Eje X y Eje Y) y Central (respecto al Origen).</li>
+                <li><strong>20'-40':</strong> Explicación de Giros sencillos (90º, 180º). Técnicas visuales usando papel vegetal.</li>
+                <li><strong>40'-55':</strong> Práctica mezclada de movimientos rígidos en papel milimetrado.</li>
+            </ul>
+        </div>
+
+        <div class="card homework-card">
+            <h4>🏠 Tarea para Casa (Trabajo de Campo)</h4>
+            <p><strong>La Llave Giratoria:</strong> Dibuja una flecha que apunte hacia arriba desde el Origen $(0,0)$ hasta el $(0,4)$. Gírala 90º en sentido horario alrededor del Origen. ¿Cuáles son las coordenadas de la punta de la flecha ahora?</p>
+        </div>
+
+        <!-- SESIÓN 4 -->
+        <hr style="border-top: 3px solid var(--azul); margin: 30px 0;">
+        <h3>Sesión 4: El Clon Cartográfico (Semejanza y Razón k)</h3>
+
+        <div class="card roadmap-card">
+            <h4>⏱️ Roadmap Card</h4>
+            <ul>
+                <li><strong>00'-15':</strong> Romper un mito: "Semejante" en matemáticas no es "parecido", es "exactamente igual pero a otra escala". Mismos ángulos, lados proporcionales.</li>
+                <li><strong>15'-30':</strong> Cálculo de la Razón de Semejanza ($k$). Fórmula: $k = \frac{\text{Lado Copia}}{\text{Lado Original}}$.</li>
+                <li><strong>30'-45':</strong> Comprobar si dos polígonos dados son semejantes (dividiendo todos sus lados homólogos para ver si da el mismo $k$).</li>
+                <li><strong>45'-55':</strong> Si $k > 1$ es ampliación, si $k < 1$ es reducción.</li>
+            </ul>
+        </div>
+
+        <div class="card solved-card">
+            <h4>💡 Ejercicio Resuelto Paso a Paso (Modelado)</h4>
+            <p><strong>Misión:</strong> Tenemos un rectángulo Original de $4\times6$ cm y una Copia de $10\times15$ cm. ¿Son semejantes? Si lo son, ¿cuál es la razón $k$?</p>
+            <ol>
+                <li><strong>Identificar lados homólogos (parejas):</strong> Base copia con base original (15 con 6). Altura copia con altura original (10 con 4).</li>
+                <li><strong>Dividir:</strong><br> $\frac{15}{6} = 2.5$<br> $\frac{10}{4} = 2.5$</li>
+                <li><strong>Veredicto:</strong> Como las divisiones dan el mismo número constante, SÍ son semejantes.</li>
+                <li><strong>Conclusión:</strong> La razón de semejanza es $k = 2.5$. (La copia es 2.5 veces más grande).</li>
+            </ol>
+        </div>
+
+        <div class="card homework-card">
+            <h4>🏠 Tarea para Casa (Trabajo de Campo)</h4>
+            <p><strong>La Pantalla del Radar:</strong> Tienes una foto de $10\times15$ cm. Quieres ampliarla con una razón de semejanza de $k = 1.2$. ¿Cuáles serán las nuevas medidas de la foto impresa?</p>
+        </div>
+
+        <!-- SESIÓN 5 -->
+        <hr style="border-top: 3px solid var(--azul); margin: 30px 0;">
+        <h3>Sesión 5: El Sabio Griego (Teorema de Tales)</h3>
+
+        <div class="card teacher-card">
+            <h4>🎙️ Teacher Card: Midiendo lo Inalcanzable</h4>
+            <p>"Hace 2.600 años, Tales de Mileto midió la Gran Pirámide sin subirse a ella. ¿Cómo? Usando las sombras y triángulos que encajan uno dentro de otro. Hoy aprenderemos el Teorema de Tales: Si dos rectas secantes se cortan por rectas paralelas, los segmentos que se forman son directamente proporcionales. Magia antigua para cartógrafos modernos."</p>
+        </div>
+
+        <div class="card solved-card">
+            <h4>💡 Ejercicio Resuelto Paso a Paso (Modelado)</h4>
+            <p><strong>Misión (Triángulos en Posición de Tales):</strong> Un árbol de altura $x$ proyecta una sombra de $15m$. A su lado, un palo de $2m$ proyecta una sombra de $3m$. Halla la altura del árbol $x$.</p>
+            <ol>
+                <li><strong>Organizar los datos (Copia vs Original):</strong> Forman dos triángulos semejantes (el sol da con el mismo ángulo).<br> Altura Árbol ($x$) / Sombra Árbol ($15$).<br> Altura Palo ($2$) / Sombra Palo ($3$).</li>
+                <li><strong>Igualar proporciones (Regla de oro):</strong> $\frac{x}{2} = \frac{15}{3}$ (Grande entre Pequeño = Grande entre Pequeño).</li>
+                <li><strong>Despejar $x$ (Multiplicar en cruz):</strong> $3x = 15 \cdot 2 \rightarrow 3x = 30$.</li>
+                <li><strong>Solución:</strong> $x = \frac{30}{3} = 10m$. El árbol mide 10 metros.</li>
+            </ol>
+        </div>
+
+        <div class="card roadmap-card">
+            <h4>⏱️ Roadmap Card</h4>
+            <ul>
+                <li><strong>00'-15':</strong> Cuento histórico: Tales en Egipto. Formulación del teorema (líneas paralelas cortando secantes).</li>
+                <li><strong>15'-35':</strong> Práctica de cálculo de la incógnita $x$ (esquemas tipo "escalera").</li>
+                <li><strong>35'-50':</strong> Problemas de aplicación real (sombras de edificios, anchura de ríos cruzando visuales).</li>
+                <li><strong>50'-55':</strong> Corrección y dudas.</li>
+            </ul>
+        </div>
+
+        <div class="card dua-card">
+            <h4>🟣 DUA Card (Representación visual)</h4>
+            <ul>
+                <li><strong>Codificación de Color:</strong> Obligar a los alumnos a repasar las rectas paralelas con un color (rojo) y las secantes con otro (azul). Esto disocia el barullo visual de líneas cruzadas y les permite aislar los triángulos pequeños de los grandes (TDAH).</li>
+            </ul>
+        </div>
+
+        <div class="card homework-card">
+            <h4>🏠 Tarea para Casa (Trabajo de Campo)</h4>
+            <p><strong>El Cañón Ciego:</strong> Tienes dos líneas secantes cruzadas por tres paralelas. En un lado los segmentos miden $4cm$ y $x$. En el otro, sus parejas miden $10cm$ y $15cm$. Aplica Tales y encuentra $x$.</p>
+        </div>
+
+        <!-- SESIÓN 6 -->
+        <hr style="border-top: 3px solid var(--azul); margin: 30px 0;">
+        <h3>Sesión 6: Escalas Cartográficas (Lectura de Mapas)</h3>
+
+        <div class="card roadmap-card">
+            <h4>⏱️ Roadmap Card</h4>
+            <ul>
+                <li><strong>00'-15':</strong> ¿Qué es una Escala 1:50.000? Traducción: "1 cm en el mapa son 50.000 cm en la realidad".</li>
+                <li><strong>15'-35':</strong> Conversión de unidades obligatoria (cm a Metros o Km) para dar un sentido real al cálculo. Regla de los "5 ceros" para pasar de cm a km.</li>
+                <li><strong>35'-50':</strong> Problema inverso: Si en la realidad dos ciudades distan 20 km, ¿a qué distancia estarán en un mapa de escala 1:100.000?</li>
+                <li><strong>50'-55':</strong> Preparación para el uso de TIC en la sesión de mañana.</li>
+            </ul>
+        </div>
+
+        <div class="card solved-card">
+            <h4>💡 Ejercicio Resuelto Paso a Paso (Modelado)</h4>
+            <p><strong>Misión:</strong> En un mapa a escala $1:200.000$, la distancia entre la Base Alfa y Bravo es de $5 cm$. ¿Cuál es la distancia en la realidad en Kilómetros?</p>
+            <ol>
+                <li><strong>Aplicar la escala (Multiplicar):</strong> Si 1 cm son 200.000, entonces 5 cm serán: <br> $5 \cdot 200.000 = 1.000.000 cm$ reales.</li>
+                <li><strong>Conversión lógica de unidades:</strong> Un millón de centímetros es impronunciable para un navegador. Pasamos a metros (quitando 2 ceros): $10.000 m$.</li>
+                <li><strong>Pasar a Kilómetros:</strong> (Quitando 3 ceros más): $10 km$.</li>
+                <li><strong>Solución:</strong> Las bases están a 10 km de distancia en la realidad.</li>
+            </ol>
+        </div>
+
+        <div class="card homework-card">
+            <h4>🏠 Tarea para Casa (Trabajo de Campo)</h4>
+            <p><strong>El Arquitecto:</strong> Quieres dibujar en un folio el plano de tu habitación, que mide $4m \times 3m$. Si usas una escala $1:50$, ¿cuántos centímetros medirá el rectángulo en tu papel?</p>
+        </div>
+
+        <!-- ========================================================== -->
+        <!-- PROYECTO SdA DENTRO DE SdA: SESIONES 7 y 8                 -->
+        <!-- ========================================================== -->
+        <div style="background: linear-gradient(135deg, #111, #2c3e50); padding: 5px; border-radius: 10px; margin: 40px 0; border: 1px solid var(--map-text);">
+            <h2 style="color: var(--map-text); text-align: center; font-family: 'Courier New', monospace; margin: 10px 0;">[PROYECTO TIC]: SIMULADOR DE CARTOGRAFÍA GEOGEBRA</h2>
+            <p style="color: white; text-align: center; font-size: 0.9em; margin-bottom: 20px;">Mini-SdA de 2 sesiones | Enfoque Tecnológico y DUA</p>
+            
+            <div style="background: white; border-radius: 8px; padding: 20px;">
+                
+                <!-- SESIÓN 7 -->
+                <h3 style="color: var(--azul); margin-top: 0;">Sesión 7: Diseño del Plano Base (Laboratorio GeoGebra)</h3>
+                
+                <div class="card roadmap-card">
+                    <h4>⏱️ Roadmap S7</h4>
+                    <ul>
+                        <li><strong>00'-10':</strong> Agrupación en escuadrones (4 pax). Roles: <em>Operador Software</em>, <em>Topógrafo</em> (cálculos papel), <em>Verificador</em>, <em>Portavoz</em>.</li>
+                        <li><strong>10'-45':</strong> Taller en <strong>GeoGebra</strong>. Objetivo: Construir el diseño del logotipo de la "Operación Pangea". Dibujan un polígono irregular en el primer cuadrante. Deben aplicarle una <em>Simetría Central</em> (origen), luego un <em>Vector de Traslación</em> para encajarlo, y finalmente un <em>Giro</em> de 90º. Mosaico tecnológico.</li>
+                        <li><strong>45'-55':</strong> Guardado y exportación de imágenes para el Dossier.</li>
+                    </ul>
+                </div>
+
+                <div class="card solved-card">
+                    <h4>💡 Guía Resuelta Paso a Paso (Herramientas GeoGebra)</h4>
+                    <p><strong>Misión:</strong> Realizar un giro de 90º a un Triángulo.</p>
+                    <ol>
+                        <li><strong>Construir:</strong> Usar herramienta `Polígono` y clicar 3 puntos.</li>
+                        <li><strong>Centro de Giro:</strong> Herramienta `Punto`, clicar en el Origen $(0,0)$.</li>
+                        <li><strong>Comando mágico:</strong> En la barra de herramientas, buscar el apartado `Transformaciones`. Clic en `Rotación`.</li>
+                        <li><strong>Ejecutar:</strong> Hacer clic en el triángulo (objeto), luego en el punto $(0,0)$ (centro). Aparece una ventana: Escribir `90º`, marcar `Sentido Antihorario`, OK. ¡El triángulo rotado aparece instantáneamente!</li>
+                    </ol>
+                </div>
+
+                <div class="card dua-card">
+                    <h4>🟣 DUA Card (Acción y Expresión)</h4>
+                    <ul>
+                        <li><strong>Pauta 4 y 5 (Múltiples medios físicos e informáticos):</strong> El aprendizaje de los movimientos rígidos es profundamente visual. Al usar GeoGebra, los alumnos con disgrafía o falta de precisión con el compás/regla pueden experimentar el éxito de ver la geometría perfecta con un par de clics, eliminando la frustración del dibujo manual inexacto.</li>
+                    </ul>
+                </div>
+
+                <div class="card homework-card">
+                    <h4>🏠 Tarea para Casa (Trabajo de Campo)</h4>
+                    <p><strong>Exploración Digital:</strong> Abre GeoGebra 3D en tu tablet/móvil. Dibuja un cubo y trata de encontrar el botón de "Simetría Especular". (Solo experimentación libre).</p>
+                </div>
+
+                <!-- SESIÓN 8 -->
+                <h3 style="color: var(--azul); margin-top: 30px;">Sesión 8: Escape de la Isla Perdida (Escape Room Digital)</h3>
+                
+                <div class="card roadmap-card">
+                    <h4>⏱️ Roadmap S8</h4>
+                    <ul>
+                        <li><strong>00'-05':</strong> Briefing. El equipo está atrapado en una isla virtual (Entorno Genially). Para encontrar las coordenadas de extracción, deben resolver enigmas geométricos.</li>
+                        <li><strong>05'-45':</strong> <strong>Escape Room:</strong> 1) Un problema de mapa de tesoro con escalas (1:100.000). 2) Identificar qué vector se usó para mover la llave mágica. 3) Calcular la altura de un faro inaccesible usando Tales para dar la señal. Introducen las respuestas en Google Forms.</li>
+                        <li><strong>45'-55':</strong> Extracción exitosa. Coevaluación del trabajo en equipo (CE10).</li>
+                    </ul>
+                </div>
+
+                <div class="card solved-card">
+                    <h4>💡 Ejercicio Resuelto (Decodificación de Escape)</h4>
+                    <p><strong>Acertijo del Faro (Sala 3):</strong> "Para calibrar el láser de extracción, necesitamos la altura del faro. Tú mides $1.5m$ y tu sombra es de $2m$. La sombra del faro es de $40m$. ¿Qué código (altura en m) introduces en la terminal?"</p>
+                    <ol>
+                        <li><strong>Modelizar (Tales):</strong> Triángulo tuyo (1.5 alto / 2 largo). Triángulo Faro (x alto / 40 largo).</li>
+                        <li><strong>Proporción:</strong> $\frac{x}{1.5} = \frac{40}{2}$</li>
+                        <li><strong>Resolución:</strong> $2x = 60 \rightarrow x = 30$.</li>
+                        <li><strong>Código:</strong> `30`. ¡Helicóptero de extracción en camino!</li>
+                    </ol>
+                </div>
+
+                <div class="card homework-card">
+                    <h4>🏠 Tarea para Casa (Trabajo de Campo)</h4>
+                    <p><strong>Diario del Navegante:</strong> Escribe dos líneas en tu bitácora valorando si preferiste el reto de crear polígonos ayer, o el de calcular las medidas hoy. (Fomenta la autoconciencia CE9).</p>
+                </div>
+            </div>
+        </div>
+        <!-- ========================================================== -->
+
+        <!-- SESIÓN 9 -->
+        <hr style="border-top: 3px solid var(--azul); margin: 30px 0;">
+        <h3>Sesión 9: Expansión de Terrenos (Razón de Áreas)</h3>
+
+        <div class="card teacher-card">
+            <h4>🎙️ Teacher Card: La Trampa del Área</h4>
+            <p>"¡Cuidado cartógrafos! Si dibujáis un cuadrado de lado 2, su área es 4. Si multiplicáis los lados por 3 (razón $k=3$), el nuevo cuadrado tiene lado 6. ¿Su área es $4 \times 3$? ¡No! Es $6 \times 6 = 36$. El área creció 9 veces (¡$3^2$!). Hoy aprenderemos la regla de oro: Las longitudes crecen multiplicando por $k$, pero las Áreas crecen multiplicando por $k^2$."</p>
+        </div>
+
+        <div class="card solved-card">
+            <h4>💡 Ejercicio Resuelto Paso a Paso (Modelado)</h4>
+            <p><strong>Caso Complejo:</strong> Tenemos una finca de $150 m^2$. En un plano a escala $1:100$ ($k = \frac{1}{100}$), ¿qué área ocupará el dibujo de la finca en el papel (en $cm^2$)?</p>
+            <ol>
+                <li><strong>Cambio de unidades previo:</strong> Pasar los $150 m^2$ a $cm^2$. Como es al cuadrado, cada salto son 2 ceros. De m a cm hay 2 saltos = 4 ceros. <br>$150 m^2 = 1.500.000 cm^2$ reales.</li>
+                <li><strong>Aplicar constante de área ($k^2$):</strong> Si $k = \frac{1}{100}$, entonces $k^2 = \frac{1}{10000}$.</li>
+                <li><strong>Cálculo:</strong> Multiplicamos el área real por $k^2$ (que es lo mismo que dividir por 10.000).<br>
+                $\frac{1.500.000}{10.000} = 150 cm^2$.</li>
+                <li><strong>Solución:</strong> En el papel dibujaremos un área de $150 cm^2$.</li>
+            </ol>
+        </div>
+
+        <div class="card roadmap-card">
+            <h4>⏱️ Roadmap Card</h4>
+            <ul>
+                <li><strong>00'-20':</strong> Demostración visual en la pizarra de por qué $k$ no sirve para áreas (dibujando un cuadradito dentro de uno grande). Demostración del $k^2$.</li>
+                <li><strong>20'-40':</strong> Práctica de problemas que asocian escalas y áreas (Mapas de ciudades, planos de casas).</li>
+                <li><strong>40'-55':</strong> Dudas finales, repaso general previo al examen.</li>
+            </ul>
+        </div>
+
+        <div class="card homework-card">
+            <h4>🏠 Tarea para Casa (Trabajo de Campo)</h4>
+            <p><strong>Cálculo Inverso de Escala:</strong> Dos rectángulos son semejantes. El área del pequeño es $10 cm^2$ y el del grande es $90 cm^2$. ¿Cuál es la razón de áreas ($k^2$)? ¿Cuál es la razón de semejanza de los lados ($k$)?</p>
+        </div>
+
+        <!-- SESIÓN 10 -->
+        <hr style="border-top: 3px solid var(--azul); margin: 30px 0;">
+        <h3>Sesión 10: Auditoría Cartográfica (Examen Final)</h3>
+
+        <div class="card roadmap-card">
+            <h4>⏱️ Roadmap Card</h4>
+            <ul>
+                <li><strong>00'-10':</strong> Entrega de material (reglas, hojas cuadriculadas para el examen). Aclaración de normas.</li>
+                <li><strong>10'-50':</strong> Desarrollo de la "Auditoría" (Prueba Escrita Individual, Anexo).</li>
+                <li><strong>50'-55':</strong> Entrega de exámenes y cumplimentación de la Diana de Autoevaluación.</li>
+            </ul>
+        </div>
+
+        <div class="card solved-card">
+            <h4>💡 Caso de Estudio: Criterios de Corrección (Para Tribunal)</h4>
+            <p><strong>Ejemplo de respuesta excelente (4 Puntos CE7 Representación):</strong><br>
+            En un problema de aplicar un vector de traslación, el alumno no dibuja solo a "ojo". El alumno dibuja la figura original, y marca con flechas punteadas el recorrido del vector $\vec{v}$ desde cada vértice original ($A, B, C$) hasta cada nuevo vértice ($A', B', C'$), escribiendo las coordenadas de destino a un lado. Esto demuestra un dominio completo de la representación espacial analítica y visual.
+            </p>
+        </div>
+
+        <div class="card homework-card">
+            <h4>🏠 Tarea para Casa (Trabajo de Campo)</h4>
+            <p><strong>Desconexión de Servidores:</strong> Operación Pangea finalizada con éxito. Muestra el informe de evaluación a tus familias y prepárate para los cuerpos redondos de la próxima unidad.</p>
+        </div>
+
+    </section>
+
+    <!-- SECCIÓN DE CALIFICACIÓN -->
+    <section id="evaluacion">
+        <h2>Matriz de Calificación de Pangea</h2>
+        
+        <div class="grid-2">
+            <div>
+                <h3>Ponderaciones del Expediente (LOMLOE)</h3>
+                <table>
+                    <tr><th>Instrumento</th><th>Peso (%)</th><th>CE Evaluadas</th></tr>
+                    <tr><td>Auditoría Cartográfica (Examen S10)</td><td>40%</td><td>CE 1, CE 2, CE 7</td></tr>
+                    <tr><td>Proyecto TIC "Simulador GeoGebra/Escape"</td><td>25%</td><td>CE 1, CE 7, CE 8, CE 10</td></tr>
+                    <tr><td>Láminas Geométricas (Trabajo Diario)</td><td>25%</td><td>CE 1, CE 7</td></tr>
+                    <tr><td>Diana de Evaluación y Actitud</td><td>10%</td><td>CE 9, CE 10</td></tr>
+                </table>
+            </div>
+            <div>
+                <h3>Diana de Autoevaluación del Cartógrafo</h3>
+                <ul style="list-style-type: none; padding: 0;">
+                    <li>🎯 1. Sitúo puntos en coordenadas (negativas y positivas). (1-4)</li>
+                    <li>🎯 2. Aplico vectores de traslación y ejes de simetría bien. (1-4)</li>
+                    <li>🎯 3. Resuelvo problemas de sombras con el Teorema de Tales. (1-4)</li>
+                    <li>🎯 4. Convierto cm de un mapa a km reales usando escalas. (1-4)</li>
+                    <li>🎯 5. He colaborado aportando soluciones en el Proyecto TIC. (1-4)</li>
+                </ul>
+            </div>
+        </div>
+
+        <h3>Rúbrica Específica: Sentido Espacial y Representación</h3>
+        <table>
+            <tr>
+                <th>Criterio</th>
+                <th>Avanzado (4)</th>
+                <th>Intermedio (3)</th>
+                <th>Básico (2)</th>
+                <th>En desarrollo (1)</th>
+            </tr>
+            <tr>
+                <td><strong>Representación Espacial (CE7)</strong></td>
+                <td>Dibuja coordenadas, traslaciones y simetrías con precisión absoluta y usando nomenclatura correcta ($A'$).</td>
+                <td>Dibuja las transformaciones bien, pero olvida nombrar los nuevos vértices o hace un trazo poco limpio.</td>
+                <td>Logra trasladar figuras pero se equivoca en las simetrías (confunde eje X con Y).</td>
+                <td>No es capaz de situar un punto con coordenadas negativas en el plano cartesiano.</td>
+            </tr>
+            <tr>
+                <td><strong>Resolución: Tales y Escalas (CE1)</strong></td>
+                <td>Plantea proporciones exactas en Tales y maneja las conversiones de cm a km con escalas impecablemente.</td>
+                <td>Aplica Tales bien, pero en los mapas olvida convertir unidades (da el resultado en cm irreales).</td>
+                <td>Resuelve escalas por regla de tres, pero no sabe colocar los datos en las figuras cruzadas de Tales.</td>
+                <td>No diferencia semejanza de proporcionalidad y suma lados en lugar de dividirlos.</td>
+            </tr>
+            <tr>
+                <td><strong>Uso de TIC y Cooperación (CE7, CE10)</strong></td>
+                <td>Domina las herramientas de transformación en GeoGebra. Guía a su equipo durante el Escape Room.</td>
+                <td>Sigue las instrucciones en GeoGebra y participa activamente en los enigmas grupales.</td>
+                <td>Trabaja de forma individualista o le cuesta mucho ubicar los menús en la aplicación matemática.</td>
+                <td>Distrae al grupo y no asume las responsabilidades tecnológicas asignadas.</td>
+            </tr>
+        </table>
+    </section>
+
+    <!-- SALA DE SIMULACIÓN -->
+    <section id="simulacion">
+        <h2>Simulador de Navegación Cartográfica (Terminal JS)</h2>
+        <p>Analiza los datos espaciales. Haz clic en "Ejecutar Comando" para verificar la solución en el radar de la Agencia.</p>
+
+        <!-- NIVEL CADETE -->
+        <div class="sim-level">
+            <h3>🛡️ Nivel Explorador - Coordenadas, Vectores y Tales Básico</h3>
+            
+            <div class="ejercicio">
+                <p><strong>EXP-01. El Radar:</strong> ¿En qué cuadrante se encuentra la señal enemiga $P(-4, 5)$?</p>
+                <button class="btn-blueprint" onclick="toggleSolution('sol-exp01')">>> Ejecutar Comando</button>
+                <div id="sol-exp01" class="terminal-solution">
+                    > Análisis: La coordenada X es negativa (izquierda). La Y es positiva (arriba).<br>
+                    > Origen de búsqueda: Izquierda y arriba corresponde al Cuadrante II.<br>
+                    > Comando ejecutado: Cuadrante 2.
+                </div>
+            </div>
+
+            <div class="ejercicio">
+                <p><strong>EXP-02. Vector de escape:</strong> Un helicóptero aliado en $A(1, 2)$ debe usar el vector $\vec{v}(3, -4)$ para huir. ¿A qué coordenadas llegará?</p>
+                <button class="btn-blueprint" onclick="toggleSolution('sol-exp02')">>> Ejecutar Comando</button>
+                <div id="sol-exp02" class="terminal-solution">
+                    > Suma analítica de coordenadas:<br>
+                    > X: $1 + 3 = 4$<br>
+                    > Y: $2 + (-4) = 2 - 4 = -2$<br>
+                    > Destino final: $A'(4, -2)$.
+                </div>
+            </div>
+
+            <div class="ejercicio">
+                <p><strong>EXP-03. Verificación de Copias:</strong> Dos triángulos tienen lados proporcionales. El original mide 3, 4 y 5. La copia mide 9, 12 y 15. ¿Cuál es la razón de semejanza $k$?</p>
+                <button class="btn-blueprint" onclick="toggleSolution('sol-exp03')">>> Ejecutar Comando</button>
+                <div id="sol-exp03" class="terminal-solution">
+                    > Dividir lados homólogos (Copia / Original):<br>
+                    > $9 / 3 = 3$<br>
+                    > $12 / 4 = 3$<br>
+                    > $15 / 5 = 3$<br>
+                    > Razón de semejanza: $k = 3$.
+                </div>
+            </div>
+
+            <div class="ejercicio">
+                <p><strong>EXP-04. Geometría Clásica (Tales):</strong> Dos triángulos semejantes tienen las siguientes bases y alturas. Triángulo 1: base $10cm$, altura $5cm$. Triángulo 2: base $30cm$, altura $x$. Calcula $x$.</p>
+                <button class="btn-blueprint" onclick="toggleSolution('sol-exp04')">>> Ejecutar Comando</button>
+                <div id="sol-exp04" class="terminal-solution">
+                    > Proporción: $\frac{x}{5} = \frac{30}{10}$<br>
+                    > Multiplicar en cruz: $10x = 150$<br>
+                    > Despejar: $x = \frac{150}{10} = 15$<br>
+                    > Altura desconocida: 15 cm.
+                </div>
+            </div>
+
+            <div class="ejercicio">
+                <p><strong>EXP-05. Distancia en Mapa:</strong> La escala del mapa es 1:1.000. Si mides con la regla $8 cm$ en el papel, ¿cuántos centímetros son en la vida real?</p>
+                <button class="btn-blueprint" onclick="toggleSolution('sol-exp05')">>> Ejecutar Comando</button>
+                <div id="sol-exp05" class="terminal-solution">
+                    > Aplicar escala multiplicando:<br>
+                    > $8 \cdot 1.000 = 8.000 cm$<br>
+                    > Comando ejecutado: 8.000 cm reales (o 80 metros).
+                </div>
+            </div>
+        </div>
+
+        <!-- NIVEL OFICIAL -->
+        <div class="sim-level">
+            <h3 style="background-color: var(--naranja);">⚓ Nivel Cartógrafo - Sombras, Simetrías y Escalas Reales</h3>
+            
+            <div class="ejercicio">
+                <p><strong>CAR-06. El Espejo de Agua:</strong> Determina las coordenadas simétricas del punto $B(-5, -2)$ si usamos como espejo el Eje X (horizontal).</p>
+                <button class="btn-blueprint" onclick="toggleSolution('sol-car06')">>> Ejecutar Comando</button>
+                <div id="sol-car06" class="terminal-solution">
+                    > Regla geométrica: La simetría respecto al eje X mantiene la coordenada X igual, y le cambia el signo a la Y.<br>
+                    > Original: $X = -5$, $Y = -2$<br>
+                    > Reflejo: $X = -5$, $Y = +2$<br>
+                    > Coordenadas finales: $B'(-5, 2)$.
+                </div>
+            </div>
+
+            <div class="ejercicio">
+                <p><strong>CAR-07. Rotación del Mapa:</strong> Gira el punto $C(0, 5)$ 90 grados en sentido horario respecto al origen. ¿Dónde acaba?</p>
+                <button class="btn-blueprint" onclick="toggleSolution('sol-car07')">>> Ejecutar Comando</button>
+                <div id="sol-car07" class="terminal-solution">
+                    > El punto $C$ está en el Eje Y vertical superior (a las "12 en punto").<br>
+                    > Al girar 90º a la derecha (sentido agujas del reloj), el punto caerá en el Eje X horizontal derecho (a las "3 en punto").<br>
+                    > Destino final: $C'(5, 0)$.
+                </div>
+            </div>
+
+            <div class="ejercicio">
+                <p><strong>CAR-08. Operación Eclipse (Sombras):</strong> Un poste de telégrafos de 3m proyecta una sombra de 4m. A la misma hora, el cuartel general proyecta una sombra de 24m. ¿Cuál es la altura del cuartel?</p>
+                <button class="btn-blueprint" onclick="toggleSolution('sol-car08')">>> Ejecutar Comando</button>
+                <div id="sol-sol-car08" class="terminal-solution" id="sol-car08">
+                    > Tales: $\frac{AlturaCuartel}{AlturaPoste} = \frac{SombraCuartel}{SombraPoste}$<br>
+                    > $\frac{x}{3} = \frac{24}{4}$<br>
+                    > Multiplicar en cruz: $4x = 72$<br>
+                    > $x = \frac{72}{4} = 18$<br>
+                    > Comando ejecutado: El cuartel mide 18 metros de altura.
+                </div>
+            </div>
+
+            <div class="ejercicio">
+                <p><strong>CAR-09. Navegación Terrestre (Escalas):</strong> En un mapa escala 1:250.000, la separación entre dos bases es de $12 cm$. Calcula la distancia real y exprésala en Kilómetros.</p>
+                <button class="btn-blueprint" onclick="toggleSolution('sol-car09')">>> Ejecutar Comando</button>
+                <div id="sol-car09" class="terminal-solution">
+                    > Distancia en mapa a real: $12 \cdot 250.000 = 3.000.000 cm$.<br>
+                    > Conversión (1 km = 100.000 cm). Quitamos 5 ceros.<br>
+                    > $3.000.000 / 100.000 = 30$<br>
+                    > Comando ejecutado: Las bases están a 30 Kilómetros.
+                </div>
+            </div>
+
+            <div class="ejercicio">
+                <p><strong>CAR-10. Movimiento Combinado:</strong> Al punto $P(1,1)$ se le aplica primero un vector $\vec{v}(2,3)$ y luego una simetría respecto al Origen (Simetría Central). ¿Coordenadas finales?</p>
+                <button class="btn-blueprint" onclick="toggleSolution('sol-car10')">>> Ejecutar Comando</button>
+                <div id="sol-car10" class="terminal-solution">
+                    > Paso 1 (Vector): $P'(1+2, 1+3) = P'(3, 4)$.<br>
+                    > Paso 2 (Simetría Central): Cambiar de signo tanto la X como la Y.<br>
+                    > Coordenadas finales: $P''(-3, -4)$.
+                </div>
+            </div>
+        </div>
+
+        <!-- NIVEL COMANDANTE -->
+        <div class="sim-level">
+            <h3 style="background-color: var(--gris-oscuro);">🚀 Nivel Director Pangea - Lógica Espacial Compleja</h3>
+            
+            <div class="ejercicio">
+                <p><strong>CM-11. Ingeniería Inversa (Vector oculto):</strong> Un batallón estaba en $A(-2, 5)$ y apareció de repente en $A'(4, 1)$. ¿Qué vector de traslación $\vec{v}(x,y)$ se ha utilizado?</p>
+                <button class="btn-blueprint" onclick="toggleSolution('sol-cm11')">>> Ejecutar Comando</button>
+                <div id="sol-cm11" class="terminal-solution">
+                    > Fórmula del vector: Destino - Origen.<br>
+                    > $v_x = 4 - (-2) = 4 + 2 = 6$<br>
+                    > $v_y = 1 - 5 = -4$<br>
+                    > Comando ejecutado: El vector utilizado es $\vec{v}(6, -4)$.
+                </div>
+            </div>
+
+            <div class="ejercicio">
+                <p><strong>CM-12. El Puente (Tales avanzado):</strong> Un río está flanqueado por dos rectas secantes y cortado por puentes paralelos. El puente A y el B están separados por 50m en una orilla y por $x$ en la otra. El puente B y el C están separados por 20m en la primera orilla y por 30m en la segunda. Halla $x$.</p>
+                <button class="btn-blueprint" onclick="toggleSolution('sol-cm12')">>> Ejecutar Comando</button>
+                <div id="sol-cm12" class="terminal-solution">
+                    > Proporcionalidad directa de segmentos (Teorema de Tales extendido):<br>
+                    > $\frac{50}{20} = \frac{x}{30}$<br>
+                    > $20x = 1500$<br>
+                    > $x = \frac{1500}{20} = 75$<br>
+                    > Comando ejecutado: La separación es de 75 metros.
+                </div>
+            </div>
+
+            <div class="ejercicio">
+                <p><strong>CM-13. Cartografía Inversa:</strong> Dos ciudades están a 150 km en la vida real. En mi plano miden 3 cm. ¿Cuál es la escala numérica del plano expresada como 1:E?</p>
+                <button class="btn-blueprint" onclick="toggleSolution('sol-cm13')">>> Ejecutar Comando</button>
+                <div id="sol-cm13" class="terminal-solution">
+                    > Escala = Dibujo / Realidad. Las unidades deben ser las mismas.<br>
+                    > Realidad = $150 km = 15.000.000 cm$.<br>
+                    > Fracción: $\frac{3}{15.000.000}$<br>
+                    > Simplificando entre 3 para que arriba quede 1:<br>
+                    > $\frac{1}{5.000.000}$<br>
+                    > Comando ejecutado: Escala 1:5.000.000.
+                </div>
+            </div>
+
+            <div class="ejercicio">
+                <p><strong>CM-14. Expansión de Base (Factor de Área k²):</strong> La base Pangea tiene forma de hexágono y un área de $200 m^2$. Quieren construir una "Base Pangea 2" que sea semejante pero con una razón de $k = 4$. ¿Cuál será el área de la nueva base?</p>
+                <button class="btn-blueprint" onclick="toggleSolution('sol-cm14')">>> Ejecutar Comando</button>
+                <div id="sol-cm14" class="terminal-solution">
+                    > Cuidado: No se multiplica el área por k (4). Las áreas crecen al cuadrado.<br>
+                    > Factor de área = $k^2 = 4^2 = 16$.<br>
+                    > Nueva Área = $200 m^2 \cdot 16$<br>
+                    > Comando ejecutado: La nueva base tendrá 3.200 $m^2$.
+                </div>
+            </div>
+
+            <div class="ejercicio">
+                <p><strong>CM-15. Reto del Arquitecto DUA:</strong> Diseña una secuencia gráfica donde a un punto $P(x,y)$ se le aplique una simetría axial respecto al Eje Y, y al resultado, una simetría respecto al Eje X. Demuestra que esto equivale exactamente a hacerle un solo movimiento: Una simetría Central respecto al origen.</p>
+                <button class="btn-blueprint" onclick="toggleSolution('sol-cm15')">>> Ejecutar Comando</button>
+                <div id="sol-cm15" class="terminal-solution">
+                    > (Demostración Teórica):<br>
+                    > Punto inicial: $P(x, y)$.<br>
+                    > Simetría Eje Y: Cambia signo a la x -> $P'(-x, y)$.<br>
+                    > Simetría Eje X sobre P': Cambia signo a la y -> $P''(-x, -y)$.<br>
+                    > El resultado final $(-x, -y)$ es por definición la fórmula de la Simetría Central. La lógica topológica es irrefutable.
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ANEXO: EXAMEN FINAL (LISTO PARA IMPRESIÓN) -->
+    <section id="examen" style="border: 2px solid #000; padding: 40px; background-color: #fff;">
+        <h2 style="text-align: center; color: black; border-bottom: 2px solid #000; padding-bottom: 10px; font-family: 'Courier New', Courier, monospace;">AUDITORÍA CARTOGRÁFICA OFICIAL</h2>
+        <div style="display: flex; justify-content: space-between; margin-bottom: 30px; font-weight: bold; font-family: sans-serif;">
+            <span>Nombre del Cartógrafo: _____________________________________</span>
+            <span>Fecha: ___/___/20__</span>
+            <span>Unidad: 2º ESO ___</span>
+        </div>
+
+        <p style="font-family: sans-serif; color: #555;"><em>INSTRUCCIONES DEL CUARTEL GENERAL: Dibuja con precisión, usando regla en los esquemas. Justifica todos tus cálculos algebraicos.</em></p>
+
+        <div style="margin-top: 30px;">
+            <p><strong>1. (2 Ptos) Movimientos en el Plano (Vectores y Simetrías).</strong> (<em>Requiere papel cuadriculado adjunto</em>).</p>
+            <p style="margin-left: 20px;">Dibuja un triángulo con vértices $A(1, 1)$, $B(4, 1)$ y $C(2, 5)$.</p>
+            <p style="margin-left: 20px;">a) Trasládalo aplicando el vector $\vec{v}(-3, 2)$ y anota las nuevas coordenadas de $A', B'$ y $C'$.</p>
+            <p style="margin-left: 20px;">b) Aplica al triángulo original una simetría respecto al Eje Y. Anota las coordenadas.</p>
+            <br><br><br>
+        </div>
+
+        <div style="margin-top: 30px;">
+            <p><strong>2. (2 Ptos) Semejanza y Razón $k$.</strong></p>
+            <p style="margin-left: 20px;">Los lados de un cuadrilátero miden 4, 6, 8 y 10 cm. Se construye otro cuadrilátero semejante cuyo lado más pequeño mide 12 cm.</p>
+            <p style="margin-left: 20px;">a) ¿Cuál es la razón de semejanza ($k$)?</p>
+            <p style="margin-left: 20px;">b) ¿Cuánto miden los otros tres lados del nuevo cuadrilátero?</p>
+            <br><br><br>
+        </div>
+
+        <div style="margin-top: 30px;">
+            <p><strong>3. (2 Ptos) Teorema de Tales clásico.</strong></p>
+            <p style="margin-left: 20px;">Observas un árbol proyectando una sombra de 6 metros. Clavas un bastón de 1.2 metros en el suelo y mides su sombra, que es de 0.8 metros. Dibuja un pequeño esquema con los dos triángulos y calcula, aplicando Tales, la altura del árbol.</p>
+            <br><br><br><br>
+        </div>
+
+        <div style="margin-top: 30px;">
+            <p><strong>4. (2 Ptos) Escalas Cartográficas.</strong></p>
+            <p>Tienes un mapa topográfico a escala 1:400.000.</p>
+            <p style="margin-left: 20px;">a) Si la distancia entre la montaña A y el lago B es de 5 cm en el mapa, ¿cuál es la distancia en la realidad expresada en Kilómetros?</p>
+            <p style="margin-left: 20px;">b) Si un río mide en la realidad 20 Km de longitud, ¿cuántos centímetros medirá la línea azul pintada en el mapa?</p>
+            <br><br><br><br>
+        </div>
+
+        <div style="margin-top: 30px;">
+            <p><strong>5. (2 Ptos) Desafío de Áreas Semejantes.</strong></p>
+            <p>Un arquitecto tiene el plano de un piso. El salón en el plano tiene un área de $25 cm^2$. Sabemos que la escala del plano es 1:100. ¿Cuál es la razón de semejanza de las áreas ($k^2$)? Calcula cuál será el área del salón en la vida real expresada en metros cuadrados ($m^2$).</p>
+            <br><br><br><br><br>
+        </div>
+        
+        <div style="text-align: center; margin-top: 40px; border-top: 1px dashed #ccc; padding-top: 10px;">
+            <small>Sello de Operación Pangea: _____________________ | Calificación Final: _____ / 10</small>
+        </div>
+    </section>
+
+    <script>
+        // Función para mostrar/ocultar las soluciones del Navegador Cartográfico
+        function toggleSolution(id) {
+            const el = document.getElementById(id);
+            if (el.style.display === "none" || el.style.display === "") {
+                el.style.display = "block";
+                // Efecto "Radar scan" ámbar
+                el.style.animation = "radarScan 0.4s ease-out";
+            } else {
+                el.style.display = "none";
+            }
+        }
+    </script>
+    <style>
+        @keyframes radarScan {
+            0% { opacity: 0; text-shadow: 0 0 20px #f1c40f; transform: scale(0.98); }
+            100% { opacity: 1; text-shadow: none; transform: scale(1); }
+        }
+    </style>
+</body>
+</html>

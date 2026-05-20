@@ -1,0 +1,944 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SdA Matemáticas 2º ESO - Operación Dédalo (Región de Murcia)</title>
+    
+    <!-- Configuración MathJax para LaTeX -->
+    <script src="https://polyfill.io/v3/polyfill.min.js?features=es6"></script>
+    <script id="MathJax-script" async src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
+    <script>
+        window.MathJax = {
+            tex: {
+                inlineMath: [['$', '$'], ['\\(', '\\)']],
+                displayMath: [['$$', '$$'], ['\\[', '\\]']]
+            }
+        };
+    </script>
+
+    <style>
+        :root {
+            --azul: #2c3e50;
+            --azul-claro: #ebf5fb;
+            --naranja: #e67e22;
+            --naranja-claro: #fef5e7;
+            --verde: #27ae60;
+            --verde-claro: #e9f7ef; 
+            --morado: #8e44ad;
+            --morado-claro: #f4ecf7;
+            --gris-oscuro: #34495e;
+            --arch-bg: #1c2833; /* Fondo de plano arquitectónico (Blueprint) oscuro */
+            --arch-text: #48c9b0; /* Cian claro típico de líneas de plano CAD */
+            --cyan-solved: #2980b9;
+            --cyan-bg: #eaf2f8;
+        }
+
+        body {
+            font-family: 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+            line-height: 1.6;
+            color: #333;
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 20px;
+            background-color: #f4f6f7;
+        }
+
+        h1, h2, h3 { color: var(--azul); }
+        
+        .header-main {
+            text-align: center;
+            padding: 40px 20px;
+            background: linear-gradient(135deg, #17202a, #2c3e50);
+            color: white;
+            border-radius: 10px;
+            margin-bottom: 30px;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.3);
+            border-bottom: 5px solid var(--arch-text);
+            background-image: 
+                linear-gradient(rgba(72, 201, 176, 0.15) 1px, transparent 1px),
+                linear-gradient(90deg, rgba(72, 201, 176, 0.15) 1px, transparent 1px);
+            background-size: 25px 25px; /* Efecto cuadrícula Blueprint CAD */
+        }
+        .header-main h1 { color: var(--arch-text); margin: 0; font-size: 2.5em; text-transform: uppercase; letter-spacing: 3px;}
+        .header-main p { font-size: 1.2em; opacity: 0.9; color: #ecf0f1; }
+
+        section {
+            background: white;
+            padding: 30px;
+            border-radius: 10px;
+            margin-bottom: 30px;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.05);
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin: 20px 0;
+            font-size: 0.95em;
+        }
+        th, td { border: 1px solid #ddd; padding: 12px; text-align: left; }
+        th { background-color: var(--azul); color: white; }
+        tr:nth-child(even) { background-color: #f9f9f9; }
+
+        /* Estilos de las Tarjetas (Cards) */
+        .card {
+            padding: 20px;
+            margin-bottom: 20px;
+            border-radius: 8px;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.05);
+            page-break-inside: avoid;
+        }
+        
+        .teacher-card { border-left: 6px solid var(--naranja); background-color: var(--naranja-claro); }
+        .teacher-card h4 { color: var(--naranja); margin-top: 0; display: flex; align-items: center; }
+        
+        .roadmap-card { border-left: 6px solid var(--azul); background-color: var(--azul-claro); }
+        .roadmap-card h4 { color: var(--azul); margin-top: 0; }
+        
+        .practice-card { border-left: 6px solid var(--verde); background-color: var(--verde-claro); }
+        .practice-card h4 { color: var(--verde); margin-top: 0; }
+        
+        .dua-card { border-left: 6px solid var(--morado); background-color: var(--morado-claro); }
+        .dua-card h4 { color: var(--morado); margin-top: 0; }
+
+        .solved-card { border-left: 6px solid var(--cyan-solved); background-color: var(--cyan-bg); }
+        .solved-card h4 { color: var(--cyan-solved); margin-top: 0; display: flex; align-items: center; }
+
+        .homework-card { border-left: 6px solid var(--gris-oscuro); background-color: #f2f3f4; }
+        .homework-card h4 { color: var(--gris-oscuro); margin-top: 0; }
+
+        /* Sala de Simulación */
+        .sim-level {
+            border: 2px solid var(--azul);
+            border-radius: 8px;
+            padding: 20px;
+            margin-bottom: 30px;
+        }
+        .sim-level h3 {
+            margin-top: 0;
+            background: var(--azul);
+            color: white;
+            display: inline-block;
+            padding: 5px 15px;
+            border-radius: 4px;
+        }
+        
+        .ejercicio { margin-bottom: 20px; border-bottom: 1px dashed #ccc; padding-bottom: 15px; }
+        .ejercicio:last-child { border-bottom: none; }
+
+        /* Estilo Blueprint/Terminal para Soluciones */
+        .btn-blueprint {
+            background-color: #2c3e50;
+            color: var(--arch-text);
+            border: 1px solid var(--arch-text);
+            padding: 8px 15px;
+            border-radius: 4px;
+            cursor: pointer;
+            font-family: 'Courier New', Courier, monospace;
+            font-weight: bold;
+            transition: all 0.3s;
+            margin-top: 10px;
+        }
+        .btn-blueprint:hover {
+            background-color: var(--arch-bg);
+            box-shadow: 0 0 12px rgba(72, 201, 176, 0.6);
+        }
+        
+        .terminal-solution {
+            background-color: var(--arch-bg);
+            color: var(--arch-text);
+            font-family: 'Courier New', Courier, monospace;
+            padding: 20px;
+            border-radius: 5px;
+            margin-top: 15px;
+            display: none;
+            border: 1px solid #117864;
+            box-shadow: inset 0 0 15px rgba(0,0,0,0.8);
+        }
+
+        /* Utilidades */
+        .grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; }
+        .tag { display: inline-block; padding: 4px 10px; border-radius: 12px; font-size: 0.85em; font-weight: bold; margin-right: 5px; margin-bottom: 5px;}
+        .tag-stem { background-color: #3498db; color: white; }
+        .tag-cd { background-color: #e67e22; color: white; }
+        .tag-cpsaa { background-color: #9b59b6; color: white; }
+        .tag-ccl { background-color: #f1c40f; color: black; }
+
+        @media print {
+            body { background: white; padding: 0; }
+            section { box-shadow: none; border: 1px solid #ddd; margin-bottom: 20px; page-break-inside: avoid;}
+            .btn-blueprint { display: none; }
+            .terminal-solution { display: block !important; background: white; color: black; border: 1px solid #ccc; }
+        }
+    </style>
+</head>
+<body>
+
+    <div class="header-main">
+        <h1>SdA: Proyecto Dédalo</h1>
+        <p>Estudio de Arquitectura y Restauración Geométrica | 2º ESO</p>
+        <p><em>Región de Murcia (LOMLOE) - Bloque: Sentido Espacial (Geometría Plana)</em></p>
+    </div>
+
+    <!-- SECCIÓN 01: MARCO CURRICULAR Y TÉCNICO -->
+    <section id="seccion-01">
+        <h2>Sección 01: Arquitectura Curricular (LOMLOE)</h2>
+        <p><strong>Contextualización Narrativa:</strong> Los alumnos forman parte del "Estudio de Arquitectura Dédalo". Han sido contratados para restaurar un complejo histórico, presupuestar vallas perimetrales, sustituir los suelos de recintos poligonales y construir rampas de accesibilidad. Para calcular los materiales sin derrochar, necesitarán dominar el cálculo de áreas y perímetros. Su mejor herramienta constructiva será el Teorema de Pitágoras, que les permitirá hallar vigas y distancias ocultas a partir de triángulos rectángulos imaginarios.</p>
+        
+        <h3>Elementos Curriculares Estructurales (Murcia - 2º ESO)</h3>
+        <table>
+            <thead>
+                <tr>
+                    <th>Competencias Específicas (CE)</th>
+                    <th>Criterios de Evaluación</th>
+                    <th>Saberes Básicos (C. Sentido Espacial)</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr>
+                    <td><strong>CE 1. Resolución:</strong> Interpretar problemas de construcción y presupuestos.</td>
+                    <td>1.1. Interpretar problemas de la vida real (planos, costes).<br>1.2. Aplicar algoritmos (fórmulas de áreas y Pitágoras).</td>
+                    <td><strong>C.1 Figuras geométricas:</strong> Propiedades de figuras planas: triángulos, cuadriláteros, polígonos regulares y círculos.</td>
+                </tr>
+                <tr>
+                    <td><strong>CE 2. Análisis Crítico:</strong> Validar resultados geométricos en el contexto arquitectónico.</td>
+                    <td>2.1. Comprobar la corrección de medidas.<br>2.2. Valorar implicaciones económicas (consumo de material).</td>
+                    <td><strong>C.1 Figuras geométricas:</strong> Teorema de Pitágoras. Justificación geométrica y aplicaciones en la resolución de problemas.</td>
+                </tr>
+                <tr>
+                    <td><strong>CE 7. Representación:</strong> Visualizar el problema espacial.</td>
+                    <td>7.1. Representar figuras a partir de descripciones.<br>7.2. Trazar descomposiciones de figuras compuestas.</td>
+                    <td><strong>C.4 Modelización geométrica:</strong> Cálculo de perímetros y áreas de figuras planas y compuestas deducidas a partir de figuras simples.</td>
+                </tr>
+                <tr>
+                    <td><strong>CE 8. Comunicación:</strong> Justificar memorias de obra.</td>
+                    <td>8.1. Describir procesos geométricos con precisión.</td>
+                    <td><strong>Educación financiera (B. Sentido de la medida):</strong> Elaboración de presupuestos (relación Área $\times$ Precio).</td>
+                </tr>
+            </tbody>
+        </table>
+
+        <h3>Competencias Clave Vinculadas</h3>
+        <div>
+            <span class="tag tag-stem">STEM 1, 2, 4</span>
+            <span class="tag tag-cpsaa">CPSAA 4, 5 (Planificación y Sostenibilidad)</span>
+            <span class="tag tag-ccl">CCL 2 (Expresión Oral de Proyectos)</span>
+            <span class="tag tag-cd">CD 1, 2 (Modelado en CAD/GeoGebra)</span>
+        </div>
+    </section>
+
+    <!-- MANUAL DE SESIONES -->
+    <section id="sesiones">
+        <h2>Manual de Sesiones (Libro del Edificio)</h2>
+        <p>Secuencia formativa de 10 sesiones. Incluye modelado explícito paso a paso y tareas de cálculo para el estudio.</p>
+
+        <!-- SESIÓN 1 -->
+        <hr style="border-top: 3px solid var(--azul); margin: 30px 0;">
+        <h3>Sesión 1: Replanteo de Terrenos (Triángulos y Cuadriláteros)</h3>
+        
+        <div class="card teacher-card">
+            <h4>🎙️ Teacher Card: El Jefe de Obra</h4>
+            <p>"Arquitectos, antes de construir debemos comprar el terreno y vallarlo. El contorno (la valla) se llama Perímetro, y se calcula sumando todos los lados. La superficie interior (el suelo) se llama Área, y se calcula usando fórmulas que dependen de la forma del terreno (Rectángulos, Rombos, Triángulos). Si compramos baldosas de más, perderemos dinero; si compramos de menos, la obra se parará."</p>
+        </div>
+
+        <div class="card roadmap-card">
+            <h4>⏱️ Roadmap Card</h4>
+            <ul>
+                <li><strong>00'-15':</strong> Diferencia vital entre Perímetro (1D, en metros) y Área (2D, en metros cuadrados).</li>
+                <li><strong>15'-30':</strong> Fórmulas básicas: Rectángulo ($b \cdot h$), Triángulo ($\frac{b \cdot h}{2}$), Paralelogramos y Rombos.</li>
+                <li><strong>30'-45':</strong> Modelización financiera: Multiplicar el Área total por el precio del $m^2$.</li>
+                <li><strong>45'-55':</strong> Práctica de cálculo con planos sencillos.</li>
+            </ul>
+        </div>
+
+        <div class="card solved-card">
+            <h4>💡 Ejercicio Resuelto Paso a Paso (Modelado)</h4>
+            <p><strong>Misión (Presupuesto Base):</strong> Un salón rectangular mide $8m$ de largo y $5m$ de ancho. Queremos ponerle un rodapié de madera a todo el borde y un suelo laminado. El rodapié cuesta 3€/metro y el suelo 15€/$m^2$. Calcula el coste total de los materiales.</p>
+            <ol>
+                <li><strong>Cálculo del Perímetro (Rodapié):</strong> Sumamos los 4 lados del rectángulo.<br> $P = 8 + 5 + 8 + 5 = 26 m$.<br> Coste Rodapié = $26 \cdot 3 = 78$ €.</li>
+                <li><strong>Cálculo del Área (Suelo):</strong> Fórmula del rectángulo ($b \cdot h$).<br> $A = 8 \cdot 5 = 40 m^2$.<br> Coste Suelo = $40 \cdot 15 = 600$ €.</li>
+                <li><strong>Coste Total de la Obra:</strong> $78 + 600 = 678$ €.</li>
+            </ol>
+        </div>
+
+        <div class="card dua-card">
+            <h4>🟣 DUA Card (Medidas de Inclusión)</h4>
+            <ul>
+                <li><strong>Múltiples formas de representación:</strong> Proporcionar a los alumnos disléxicos un "Llavero de Fórmulas" plastificado con el dibujo de cada polígono y su fórmula de área correspondiente. Esto reduce la carga memorística y evalúa la competencia real (saber aplicar la fórmula, no recordarla de memoria).</li>
+            </ul>
+        </div>
+
+        <div class="card homework-card">
+            <h4>🏠 Tarea para Casa (Trabajo de Campo)</h4>
+            <p><strong>El Triángulo Urbano:</strong> Una plaza tiene forma de triángulo con base $20m$ y altura $15m$. ¿Cuál es su área? Si sembrar césped cuesta 5€/$m^2$, ¿cuánto costará cubrir la plaza?</p>
+        </div>
+
+        <!-- SESIÓN 2 -->
+        <hr style="border-top: 3px solid var(--azul); margin: 30px 0;">
+        <h3>Sesión 2: El Secreto del Albañil (Teorema de Pitágoras - Hipotenusas)</h3>
+
+        <div class="card teacher-card">
+            <h4>🎙️ Teacher Card: Vigas Diagonales</h4>
+            <p>"A veces necesitamos colocar una viga de refuerzo o una escalera en diagonal y no podemos medirla directamente. Hace 2.500 años, Pitágoras nos dio la clave: en cualquier triángulo con un ángulo de 90º (rectángulo), el cuadrado del lado más largo (la Hipotenusa) es igual a la suma de los cuadrados de los lados cortos (los Catetos). La ecuación mágica: $a^2 = b^2 + c^2$."</p>
+        </div>
+
+        <div class="card solved-card">
+            <h4>💡 Ejercicio Resuelto Paso a Paso (Modelado)</h4>
+            <p><strong>Misión (La Escalera):</strong> Queremos pintar una pared apoyando una escalera. La base de la escalera está a $3m$ de la pared, y queremos que llegue a una ventana que está a $4m$ de altura. ¿Qué longitud mínima debe tener la escalera?</p>
+            <ol>
+                <li><strong>Identificar:</strong> La pared y el suelo forman 90º. Forman los <em>catetos</em> ($b=3$, $c=4$). La escalera en diagonal es la <em>hipotenusa</em> ($a$).</li>
+                <li><strong>Fórmula de Pitágoras:</strong> $a^2 = b^2 + c^2$.</li>
+                <li><strong>Sustituir y Calcular cuadrados:</strong> $a^2 = 3^2 + 4^2 \rightarrow a^2 = 9 + 16 \rightarrow a^2 = 25$.</li>
+                <li><strong>Despejar la diagonal (Raíz cuadrada):</strong> $a = \sqrt{25} = 5$.</li>
+                <li><strong>Solución:</strong> La escalera debe medir exactamente $5$ metros.</li>
+            </ol>
+        </div>
+
+        <div class="card roadmap-card">
+            <h4>⏱️ Roadmap Card</h4>
+            <ul>
+                <li><strong>00'-15':</strong> Identificación visual de la Hipotenusa (el lado más largo, el que "no toca" el ángulo de 90º).</li>
+                <li><strong>15'-35':</strong> Práctica mecánica de cálculo de la Hipotenusa (elevo al cuadrado, sumo, y hago raíz).</li>
+                <li><strong>35'-50':</strong> Contextualización: rampas, tirolinas y antenas atirantadas.</li>
+                <li><strong>50'-55':</strong> Comprobación de que la hipotenusa siempre sale mayor que cualquier cateto (Validación CE2).</li>
+            </ul>
+        </div>
+
+        <div class="card homework-card">
+            <h4>🏠 Tarea para Casa (Trabajo de Campo)</h4>
+            <p><strong>La Tirolina:</strong> Un poste mide $12m$ de alto. Queremos enganchar una tirolina desde su punto más alto hasta un anclaje en el suelo situado a $9m$ de la base del poste. ¿Cuántos metros de cable necesitamos?</p>
+        </div>
+
+        <!-- SESIÓN 3 -->
+        <hr style="border-top: 3px solid var(--azul); margin: 30px 0;">
+        <h3>Sesión 3: Alturas Ocultas (Pitágoras - Catetos)</h3>
+
+        <div class="card teacher-card">
+            <h4>🎙️ Teacher Card: El Despeje Estructural</h4>
+            <p>"Ayer hallamos la diagonal. Pero ¿y si ya tenemos la escalera (diagonal) y queremos saber a qué altura llega? Entonces conocemos la hipotenusa y un cateto. Si usamos nuestra misma ecuación $a^2 = b^2 + c^2$, tendremos que despejar el lado corto restando. Hoy seremos detectives de alturas invisibles."</p>
+        </div>
+
+        <div class="card solved-card">
+            <h4>💡 Ejercicio Resuelto Paso a Paso (Modelado)</h4>
+            <p><strong>Misión (El Tejado):</strong> Tenemos una estructura de tienda de campaña en forma de triángulo isósceles. El lado inclinado mide $10m$ y la base total mide $12m$. Para poner el poste central, ¿cuánto debe medir la altura del triángulo?</p>
+            <ol>
+                <li><strong>Dibujar y aislar un triángulo rectángulo:</strong> Cortamos el triángulo isósceles por la mitad con la altura. Tenemos un triángulo rectángulo donde la diagonal (hipotenusa $a$) es $10m$, y la base pequeña (cateto $b$) es la <em>mitad</em> de la base total: $\frac{12}{2} = 6m$.</li>
+                <li><strong>Fórmula de Pitágoras:</strong> $10^2 = 6^2 + c^2$ (donde $c$ es la altura desconocida).</li>
+                <li><strong>Despejar:</strong> $100 = 36 + c^2 \rightarrow 100 - 36 = c^2 \rightarrow 64 = c^2$.</li>
+                <li><strong>Raíz cuadrada:</strong> $c = \sqrt{64} = 8$.</li>
+                <li><strong>Solución:</strong> El poste central (altura) debe medir $8$ metros.</li>
+            </ol>
+        </div>
+
+        <div class="card roadmap-card">
+            <h4>⏱️ Roadmap Card</h4>
+            <ul>
+                <li><strong>00'-15':</strong> Repaso de despeje algebraico. (Elevo, RESTO, y hago raíz).</li>
+                <li><strong>15'-35':</strong> Extraer triángulos rectángulos "fantasma" dentro de otras figuras (rectángulos con diagonal dada, rombos con diagonales).</li>
+                <li><strong>35'-50':</strong> Práctica de cálculo de catetos.</li>
+                <li><strong>50'-55':</strong> Chequeo rápido.</li>
+            </ul>
+        </div>
+
+        <div class="card homework-card">
+            <h4>🏠 Tarea para Casa (Trabajo de Campo)</h4>
+            <p><strong>El Andamio:</strong> Tienes un andamio diagonal de $13m$ apoyado sobre una pared. Toca el suelo a una distancia de $5m$ de la pared. ¿A qué altura exacta llega en la pared?</p>
+        </div>
+
+        <!-- SESIÓN 4 -->
+        <hr style="border-top: 3px solid var(--azul); margin: 30px 0;">
+        <h3>Sesión 4: Estructuras Modulares (Polígonos Regulares)</h3>
+
+        <div class="card roadmap-card">
+            <h4>⏱️ Roadmap Card</h4>
+            <ul>
+                <li><strong>00'-15':</strong> Anatomía del Polígono Regular: Lado, Radio y Apotema (la línea que une el centro con la mitad del lado).</li>
+                <li><strong>15'-30':</strong> Fórmula del Área: $A = \frac{P \cdot a_p}{2}$ (Perímetro por Apotema partido por dos). Explicación visual: "Es como sumar todos los triangulitos que forman la figura".</li>
+                <li><strong>30'-45':</strong> Ejercicios donde te dan Lado y Apotema.</li>
+                <li><strong>45'-55':</strong> Nivel Pro (Avanzado): Te dan el Lado y el Radio, y tienes que usar Pitágoras para sacar la apotema antes de poder calcular el área.</li>
+            </ul>
+        </div>
+
+        <div class="card solved-card">
+            <h4>💡 Ejercicio Resuelto Paso a Paso (Modelado)</h4>
+            <p><strong>Misión:</strong> Una glorieta tiene forma de hexágono regular de $10m$ de lado y una apotema de $8.66m$. Calcula su área para saber cuántos $m^2$ de asfalto comprar.</p>
+            <ol>
+                <li><strong>Calcular Perímetro:</strong> El hexágono tiene 6 lados iguales. $P = 6 \cdot 10 = 60m$.</li>
+                <li><strong>Fórmula de Área:</strong> $A = \frac{P \cdot a_p}{2}$.</li>
+                <li><strong>Sustituir:</strong> $A = \frac{60 \cdot 8.66}{2}$.</li>
+                <li><strong>Cálculo:</strong> $A = \frac{519.6}{2} = 259.8$.</li>
+                <li><strong>Solución:</strong> Necesitaremos asfalto para $259.8 m^2$.</li>
+            </ol>
+        </div>
+
+        <div class="card homework-card">
+            <h4>🏠 Tarea para Casa (Trabajo de Campo)</h4>
+            <p><strong>Diseño de Señales:</strong> Una señal de STOP es un octógono regular. Su lado mide $30 cm$ y su apotema $36.2 cm$. Calcula el Perímetro y el Área total de la chapa roja.</p>
+        </div>
+
+        <!-- SESIÓN 5 -->
+        <hr style="border-top: 3px solid var(--azul); margin: 30px 0;">
+        <h3>Sesión 5: Bóvedas y Silos (La Circunferencia y el Círculo)</h3>
+
+        <div class="card teacher-card">
+            <h4>🎙️ Teacher Card: La Magia de Pi</h4>
+            <p>"Hasta ahora todo tenía líneas rectas. Cuando nos enfrentamos a columnas, silos o glorietas circulares, entra en juego el número más famoso de la construcción: $\pi$ (Pi $\approx 3.14$). Recordad la diferencia: La Circunferencia es el aro exterior (el perímetro o la valla), y el Círculo es el interior (el suelo o el área)."</p>
+        </div>
+
+        <div class="card solved-card">
+            <h4>💡 Ejercicio Resuelto Paso a Paso (Modelado)</h4>
+            <p><strong>Misión:</strong> Un helipuerto circular tiene un diámetro de $20m$. Queremos ponerle una valla luminosa en el borde, y pintar el suelo de cemento gris. Calcula los metros de valla (Longitud) y los $m^2$ de pintura (Área).</p>
+            <ol>
+                <li><strong>Sacar el Radio:</strong> Si el diámetro (de lado a lado) es $20m$, el radio (del centro al borde) es la mitad: $r = 10m$.</li>
+                <li><strong>Cálculo de la Valla (Longitud de circunferencia):</strong> $L = 2 \cdot \pi \cdot r$.<br>
+                $L = 2 \cdot 3.14 \cdot 10 = 62.8m$ de valla.</li>
+                <li><strong>Cálculo de la Pintura (Área del círculo):</strong> $A = \pi \cdot r^2$.<br>
+                $A = 3.14 \cdot (10^2) = 3.14 \cdot 100 = 314 m^2$ de pintura.</li>
+            </ol>
+        </div>
+
+        <div class="card roadmap-card">
+            <h4>⏱️ Roadmap Card</h4>
+            <ul>
+                <li><strong>00'-15':</strong> Repaso de Radio vs Diámetro. Introducción de $\pi$.</li>
+                <li><strong>15'-30':</strong> Fórmulas separadas en la pizarra: Longitud ($L = 2\pi r$) y Área ($A = \pi r^2$).</li>
+                <li><strong>30'-45':</strong> Práctica: Ojo con usar la fórmula al revés o no elevar al cuadrado en el área.</li>
+                <li><strong>45'-55':</strong> Sectores circulares (ej. porción de pizza). Regla de 3 simple comparada con los 360º totales.</li>
+            </ul>
+        </div>
+
+        <div class="card homework-card">
+            <h4>🏠 Tarea para Casa (Trabajo de Campo)</h4>
+            <p><strong>La Fuente:</strong> El bordillo de una rotonda circular mide $10m$ de radio. ¿Cuántos metros de bordillo se han construido? ¿Cuál es el área cubierta por el césped interior?</p>
+        </div>
+
+        <!-- SESIÓN 6 -->
+        <hr style="border-top: 3px solid var(--azul); margin: 30px 0;">
+        <h3>Sesión 6: Diseños Arquitectónicos (Figuras Compuestas)</h3>
+
+        <div class="card roadmap-card">
+            <h4>⏱️ Roadmap Card</h4>
+            <ul>
+                <li><strong>00'-15':</strong> Enseñar la técnica del "Bisturí Arquitectónico". Cortar una planta compleja en trozos sencillos conocidos (rectángulos, triángulos, semicírculos).</li>
+                <li><strong>15'-35':</strong> Práctica de SUMA de áreas (figuras pegadas unas a otras).</li>
+                <li><strong>35'-50':</strong> Práctica de RESTA de áreas (ej. Calcular el área de una pared restándole el área de una ventana).</li>
+                <li><strong>50'-55':</strong> Truco: Ojo al calcular perímetros de figuras compuestas, ¡las líneas de corte interior NO se suman a la valla!</li>
+            </ul>
+        </div>
+
+        <div class="card solved-card">
+            <h4>💡 Ejercicio Resuelto Paso a Paso (Modelado)</h4>
+            <p><strong>Misión (La Puerta Árabe):</strong> Una gran puerta de madera está formada por un rectángulo de $2m$ de ancho y $3m$ de alto, coronado en la parte superior por un semicírculo. Calcula el área total de la puerta.</p>
+            <ol>
+                <li><strong>Área de la parte inferior (Rectángulo):</strong> Base $2m$, Altura $3m$.<br> $A_1 = 2 \cdot 3 = 6 m^2$.</li>
+                <li><strong>Área de la parte superior (Semicírculo):</strong> Si el ancho del rectángulo es $2m$, el diámetro del círculo de arriba es $2m$. Por tanto, su radio es $r = 1m$.<br>
+                El área de un círculo entero sería $A = \pi \cdot 1^2 = 3.14 \cdot 1 = 3.14 m^2$.<br>
+                Como es un SEMIcírculo, partimos por la mitad: $A_2 = \frac{3.14}{2} = 1.57 m^2$.</li>
+                <li><strong>Área Total (Sumar las piezas):</strong><br> $A_{total} = A_1 + A_2 = 6 + 1.57 = 7.57 m^2$.</li>
+            </ol>
+        </div>
+
+        <div class="card homework-card">
+            <h4>🏠 Tarea para Casa (Trabajo de Campo)</h4>
+            <p><strong>La Arandela Metálica:</strong> Tenemos una placa cuadrada de chapa de $4cm$ de lado. Le perforamos un agujero circular en el centro de $1cm$ de radio para pasar un tornillo. ¿Qué área de chapa metálica queda?</p>
+        </div>
+
+        <!-- ========================================================== -->
+        <!-- PROYECTO SdA DENTRO DE SdA: SESIONES 7 y 8                 -->
+        <!-- ========================================================== -->
+        <div style="background: linear-gradient(135deg, #1c2833, #117864); padding: 5px; border-radius: 10px; margin: 40px 0; border: 1px solid var(--arch-text);">
+            <h2 style="color: var(--arch-text); text-align: center; font-family: 'Courier New', monospace; margin: 10px 0;">[PROYECTO TIC]: LABORATORIO DE DISEÑO ASISTIDO</h2>
+            <p style="color: white; text-align: center; font-size: 0.9em; margin-bottom: 20px;">Mini-SdA de 2 sesiones | Enfoque Tecnológico CAD y DUA</p>
+            
+            <div style="background: white; border-radius: 8px; padding: 20px;">
+                
+                <!-- SESIÓN 7 -->
+                <h3 style="color: var(--azul); margin-top: 0;">Sesión 7: Trazado Dinámico (GeoGebra CAD)</h3>
+                
+                <div class="card roadmap-card">
+                    <h4>⏱️ Roadmap S7</h4>
+                    <ul>
+                        <li><strong>00'-10':</strong> Asignación de Roles de Obra: <em>Delineante CAD</em> (maneja Chromebook), <em>Ingeniero de Cálculos</em>, <em>Supervisor de Proyecto</em>, <em>Director Financiero</em>.</li>
+                        <li><strong>10'-45':</strong> Taller en <strong>GeoGebra Geometría</strong>. Los equipos deben diseñar la planta de un complejo deportivo compuesto por un rectángulo central y dos semicírculos en los extremos. Utilizan las herramientas de polígono y arco. Activan la etiqueta "Mostrar Valor" para que el software calcule el área automáticamente y verifican que coincide con sus cálculos a lápiz.</li>
+                        <li><strong>45'-55':</strong> Extraer el "Plano Maestro" (captura de pantalla) para la auditoría final.</li>
+                    </ul>
+                </div>
+
+                <div class="card solved-card">
+                    <h4>💡 Guía Resuelta Paso a Paso (Comandos GeoGebra)</h4>
+                    <p><strong>Misión:</strong> Dibujar un polígono regular y hacer que el programa calcule su área y perímetro automáticamente.</p>
+                    <ol>
+                        <li><strong>Construir base:</strong> Herramienta <code>Punto</code>. Crea los puntos $A(0,0)$ y $B(3,0)$.</li>
+                        <li><strong>Generar polígono:</strong> En el menú, elige <code>Polígono Regular</code>. Toca los puntos A y B. En la ventana emergente, escribe <code>5</code> (para hacer un pentágono).</li>
+                        <li><strong>Inspeccionar Perímetro:</strong> En el menú de herramientas de Medición, elige <code>Distancia o Longitud</code>. Haz clic en el borde del pentágono. Aparece un texto tipo "Perímetro de polígono = 15".</li>
+                        <li><strong>Inspeccionar Área:</strong> En el mismo menú, elige <code>Área</code> y haz clic DENTRO del pentágono. La IA de GeoGebra arroja la superficie exacta al instante.</li>
+                    </ol>
+                </div>
+
+                <div class="card dua-card">
+                    <h4>🟣 DUA Card (Múltiples formas de representación y acción)</h4>
+                    <ul>
+                        <li><strong>Pauta 5 (Apoyo ejecutivo):</strong> Dibujar figuras compuestas a mano alzada puede ser un desafío inmenso para alumnos con dificultades motrices. GeoGebra actúa como "muleta cognitiva", permitiéndoles experimentar la geometría abstracta (diseño de recintos, tangencias) con la perfección de un profesional, democratizando el acceso a las altas calificaciones espaciales.</li>
+                    </ul>
+                </div>
+
+                <div class="card homework-card">
+                    <h4>🏠 Tarea para Casa (Trabajo de Campo)</h4>
+                    <p><strong>Vigilancia Remota:</strong> Busca en la web de GeoGebra (geogebra.org) cualquier diseño de "Figuras Geométricas Compuestas" y apunta qué combinaciones de figuras se han usado en el diseño.</p>
+                </div>
+
+                <!-- SESIÓN 8 -->
+                <h3 style="color: var(--azul); margin-top: 30px;">Sesión 8: "Escape Room: El Laberinto de Dédalo" (Resolución Aplicada)</h3>
+                
+                <div class="card roadmap-card">
+                    <h4>⏱️ Roadmap S8</h4>
+                    <ul>
+                        <li><strong>00'-05':</strong> Briefing. "¡Emergencia en la obra! El proveedor de hormigón llega en 40 minutos. Debemos descifrar los candados digitales del Laberinto de Dédalo para enviarle las cantidades exactas de material o cancelarán el pedido."</li>
+                        <li><strong>05'-45':</strong> <strong>Escape Room (Genially + Forms):</strong> 
+                            <br>Reto 1: Pitágoras (Longitud diagonal para tuberías).
+                            <br>Reto 2: Área de círculo (Plaza central).
+                            <br>Reto 3: Área de figura compuesta "L" invertida.
+                            <br>Reto 4: Presupuesto financiero cruzando Área $\times$ Precio.</li>
+                        <li><strong>45'-55':</strong> Pedido enviado. Coevaluación del trabajo en equipo (CE10).</li>
+                    </ul>
+                </div>
+
+                <div class="card solved-card">
+                    <h4>💡 Ejercicio Resuelto (Decodificación del Escape)</h4>
+                    <p><strong>Caja Fuerte de Tuberías (Reto 1):</strong> "Para la tubería de desagüe, hay que cruzar la parcela en diagonal. La parcela mide $30m$ por $40m$. Introduce la longitud de la tubería para abrir el candado."</p>
+                    <ol>
+                        <li><strong>Identificar:</strong> Diagonal de un rectángulo = Hipotenusa de un triángulo rectángulo de catetos 30 y 40.</li>
+                        <li><strong>Pitágoras:</strong> $a^2 = 30^2 + 40^2$.</li>
+                        <li><strong>Cálculos:</strong> $a^2 = 900 + 1600 = 2500$.</li>
+                        <li><strong>Raíz:</strong> $a = \sqrt{2500} = 50$.</li>
+                        <li><strong>Código candado:</strong> `50`. ¡Compuerta abierta!</li>
+                    </ol>
+                </div>
+
+                <div class="card homework-card">
+                    <h4>🏠 Tarea para Casa (Trabajo de Campo)</h4>
+                    <p><strong>Diario de Construcción:</strong> Redacta un párrafo analizando por qué crees que separar el trabajo por "roles" (uno calcula áreas, otro perímetros) aceleró la resolución de los enigmas hoy.</p>
+                </div>
+            </div>
+        </div>
+        <!-- ========================================================== -->
+
+        <!-- SESIÓN 9 -->
+        <hr style="border-top: 3px solid var(--azul); margin: 30px 0;">
+        <h3>Sesión 9: Auditoría de Planos Reales (Preparación del Examen)</h3>
+
+        <div class="card teacher-card">
+            <h4>🎙️ Teacher Card: Inspección de Calidad</h4>
+            <p>"Mañana es el Examen Oficial. Hoy no hay conceptos nuevos, sino una auditoría de todos los errores comunes. Un inspector de la agencia vendrá a evaluar si confundís radio con diámetro, si se os olvida hacer la raíz cuadrada al final de Pitágoras, o si sumáis las líneas interiores en un perímetro. ¡Vamos a depurar esos fallos!"</p>
+        </div>
+
+        <div class="card solved-card">
+            <h4>💡 Ejercicio Resuelto Paso a Paso (Modelado)</h4>
+            <p><strong>Trampa Común - La Corona Circular:</strong> Calcula el área de un paseo de cemento alrededor de una fuente. La fuente circular interior tiene $2m$ de radio. El borde exterior del paseo tiene $5m$ de radio (desde el mismo centro).</p>
+            <ol>
+                <li><strong>El Error Típico:</strong> No restar los radios ($5 - 2 = 3$) y hacer el área de un círculo de radio 3. ¡Eso da un área mucho menor (28.26) de la real!</li>
+                <li><strong>Método Correcto (Bisturí de Resta):</strong> Calcular el círculo GIGANTE completo y restarle el círculo PEQUEÑO interior.</li>
+                <li><strong>Círculo Gigante:</strong> $A_1 = \pi \cdot 5^2 = 3.14 \cdot 25 = 78.5 m^2$.</li>
+                <li><strong>Círculo Pequeño:</strong> $A_2 = \pi \cdot 2^2 = 3.14 \cdot 4 = 12.56 m^2$.</li>
+                <li><strong>Área de la Corona (Paseo):</strong> $78.5 - 12.56 = 65.94 m^2$ de cemento.</li>
+            </ol>
+        </div>
+
+        <div class="card roadmap-card">
+            <h4>⏱️ Roadmap Card</h4>
+            <ul>
+                <li><strong>00'-20':</strong> Demostración en pizarra del "Checklist del Inspector":
+                    <br>1. ¿He hecho la raíz en Pitágoras?
+                    <br>2. ¿He dividido entre 2 en los triángulos?
+                    <br>3. ¿Las unidades de área llevan el cuadrado ($m^2$)?
+                </li>
+                <li><strong>20'-40':</strong> Práctica de un simulacro de examen con 3 problemas clave.</li>
+                <li><strong>40'-55':</strong> Resolución de dudas existenciales (como Pitágoras en trapecios o hexágonos).</li>
+            </ul>
+        </div>
+
+        <div class="card homework-card">
+            <h4>🏠 Tarea para Casa (Trabajo de Campo)</h4>
+            <p><strong>Repaso General:</strong> Hazte una ficha resumen con los dibujos de las figuras geométricas y sus fórmulas (Rectángulo, Triángulo, Círculo, Polígono Regular, Pitágoras).</p>
+        </div>
+
+        <!-- SESIÓN 10 -->
+        <hr style="border-top: 3px solid var(--azul); margin: 30px 0;">
+        <h3>Sesión 10: Auditoría Estructural (Examen Final)</h3>
+
+        <div class="card roadmap-card">
+            <h4>⏱️ Roadmap Card</h4>
+            <ul>
+                <li><strong>00'-10':</strong> Disposición del aula de obra. Control de calculadoras. Reparto de los planos de evaluación.</li>
+                <li><strong>10'-50':</strong> Desarrollo de la "Auditoría Estructural" (Prueba Escrita Individual, Anexo).</li>
+                <li><strong>50'-55':</strong> Entrega del proyecto y cumplimentación de la Diana de Autoevaluación del Arquitecto.</li>
+            </ul>
+        </div>
+
+        <div class="card solved-card">
+            <h4>💡 Caso de Estudio: Criterios de Corrección (Para Tribunal)</h4>
+            <p><strong>Ejemplo de respuesta excelente (4 Puntos CE2/CE8):</strong><br>
+            A la hora de aplicar Pitágoras, un alumno básico simplemente vomita los números. Un alumno de excelencia escribe: "Al tratarse de un triángulo rectángulo formado por la pared y el suelo, aplico el Teorema de Pitágoras para hallar la hipotenusa. $\rightarrow h^2 = c_1^2 + c_2^2$". Al final del problema, añade: "Solución: $10m$. Dato válido ya que la hipotenusa (10) es mayor que los catetos (6 y 8)".
+            </p>
+        </div>
+
+        <div class="card homework-card">
+            <h4>🏠 Tarea para Casa (Trabajo de Campo)</h4>
+            <p><strong>Fin de Contrato:</strong> Has levantado estructuras seguras. El proyecto Dédalo se cierra con éxito. Descansa la mente.</p>
+        </div>
+
+    </section>
+
+    <!-- SECCIÓN DE CALIFICACIÓN -->
+    <section id="evaluacion">
+        <h2>Matriz de Calificación de Dédalo</h2>
+        
+        <div class="grid-2">
+            <div>
+                <h3>Ponderaciones del Expediente (LOMLOE)</h3>
+                <table>
+                    <tr><th>Instrumento</th><th>Peso (%)</th><th>CE Evaluadas</th></tr>
+                    <tr><td>Auditoría Final (Examen Planos S10)</td><td>40%</td><td>CE 1, CE 2, CE 7, CE 8</td></tr>
+                    <tr><td>Proyecto TIC "Laboratorio CAD/Escape"</td><td>25%</td><td>CE 1, CE 7, CE 8, CE 10</td></tr>
+                    <tr><td>Memorias de Cálculo (Cuaderno/Casa)</td><td>25%</td><td>CE 1, CE 7</td></tr>
+                    <tr><td>Diana de Evaluación (Actitud/DUA)</td><td>10%</td><td>CE 9, CE 10</td></tr>
+                </table>
+            </div>
+            <div>
+                <h3>Diana de Autoevaluación del Arquitecto</h3>
+                <ul style="list-style-type: none; padding: 0;">
+                    <li>🎯 1. Calculo perímetros y áreas de polígonos básicos. (1-4)</li>
+                    <li>🎯 2. Aplico Pitágoras sabiendo si despejo la hipotenusa o el cateto. (1-4)</li>
+                    <li>🎯 3. Hallo el área y longitud de la circunferencia sin confundir fórmulas. (1-4)</li>
+                    <li>🎯 4. Descompongo figuras complejas en trozos fáciles de calcular. (1-4)</li>
+                    <li>🎯 5. Interpreto enunciados para sacar el presupuesto final (€). (1-4)</li>
+                </ul>
+            </div>
+        </div>
+
+        <h3>Rúbrica Específica: Sentido Espacial y Modelización</h3>
+        <table>
+            <tr>
+                <th>Criterio</th>
+                <th>Avanzado (4)</th>
+                <th>Intermedio (3)</th>
+                <th>Básico (2)</th>
+                <th>En desarrollo (1)</th>
+            </tr>
+            <tr>
+                <td><strong>Teorema de Pitágoras (CE1, CE2)</strong></td>
+                <td>Extrae triángulos imaginarios en problemas reales, identifica catetos/hipotenusa, despeja sin error de signo y extrae raíz. Valida el resultado.</td>
+                <td>Aplica bien la fórmula general, pero si tiene que hallar un cateto se olvida de restar y lo suma por costumbre.</td>
+                <td>Reconoce cuándo usar la fórmula, pero se olvida sistemáticamente de hacer la raíz cuadrada al final del proceso.</td>
+                <td>Suma los lados directamente sin elevar al cuadrado o desconoce el teorema.</td>
+            </tr>
+            <tr>
+                <td><strong>Cálculo de Áreas y Complejas (CE7)</strong></td>
+                <td>Descompone figuras compuestas trazando líneas auxiliares. Domina áreas circulares y regulares. Añade unidades ($m^2$).</td>
+                <td>Aplica bien las fórmulas de figuras simples, pero en las compuestas a veces olvida restar los "huecos" (ej. ventanas en paredes).</td>
+                <td>Usa bien la base por altura, pero confunde el diámetro con el radio en los círculos, o se olvida de dividir entre 2 en los triángulos.</td>
+                <td>Multiplica todos los números que ve en el enunciado sin importar la figura que sea.</td>
+            </tr>
+            <tr>
+                <td><strong>Uso de TIC y Equipo (CE7, CE10)</strong></td>
+                <td>Domina comandos de Área y Polígonos en GeoGebra. Guía a su escuadrón en la lectura técnica del Escape Room.</td>
+                <td>Consigue los objetivos en el software con apoyo. Aporta ideas correctas en los retos del equipo.</td>
+                <td>Se limita a mirar cómo sus compañeros usan la tecnología, sin proponer intentos para descifrar los candados.</td>
+                <td>Actitud obstructiva en la fase de roles de construcción.</td>
+            </tr>
+        </table>
+    </section>
+
+    <!-- SALA DE SIMULACIÓN -->
+    <section id="simulacion">
+        <h2>Simulador de Cálculos (Terminal CAD)</h2>
+        <p>Valida tus mediciones estructurales con estos 20 retos progresivos. Haz clic en "Decodificar Plano" para revisar la respuesta de la IA Arquitectónica.</p>
+
+        <!-- NIVEL CADETE -->
+        <div class="sim-level">
+            <h3>🛡️ Nivel Peón - Fórmulas Básicas y Procedimientos Directos</h3>
+            
+            <div class="ejercicio">
+                <p><strong>PE-01. El Suelo Básico:</strong> Un aula rectangular mide $9m$ de largo y $6m$ de ancho. ¿Cuál es su Área y su Perímetro?</p>
+                <button class="btn-blueprint" onclick="toggleSolution('sol-pe01')">>> Decodificar Plano</button>
+                <div id="sol-pe01" class="terminal-solution">
+                    > Área (Superficie): Base $\cdot$ Altura = $9 \cdot 6 = 54 m^2$.<br>
+                    > Perímetro (Borde): $9 + 6 + 9 + 6 = 30 m$.
+                </div>
+            </div>
+
+            <div class="ejercicio">
+                <p><strong>PE-02. El Triángulo Rígido:</strong> Calcula el área de una vela triangular que tiene una base de $4m$ y una altura de $5m$.</p>
+                <button class="btn-blueprint" onclick="toggleSolution('sol-pe02')">>> Decodificar Plano</button>
+                <div id="sol-pe02" class="terminal-solution">
+                    > Fórmula: $A = \frac{b \cdot h}{2}$<br>
+                    > $A = \frac{4 \cdot 5}{2} = \frac{20}{2} = 10 m^2$.
+                </div>
+            </div>
+
+            <div class="ejercicio">
+                <p><strong>PE-03. Pitágoras Directo:</strong> En un triángulo rectángulo, los catetos (lados cortos) miden $5cm$ y $12cm$. ¿Cuánto mide la hipotenusa (lado largo)?</p>
+                <button class="btn-blueprint" onclick="toggleSolution('sol-pe03')">>> Decodificar Plano</button>
+                <div id="sol-pe03" class="terminal-solution">
+                    > Teorema: $a^2 = b^2 + c^2$<br>
+                    > $a^2 = 5^2 + 12^2 = 25 + 144 = 169$<br>
+                    > Raíz cuadrada: $a = \sqrt{169} = 13 cm$.
+                </div>
+            </div>
+
+            <div class="ejercicio">
+                <p><strong>PE-04. Círculo Perfecto:</strong> Una señal redonda tiene un radio de $10cm$. ¿Cuál es su Área? (Usa $\pi = 3.14$)</p>
+                <button class="btn-blueprint" onclick="toggleSolution('sol-pe04')">>> Decodificar Plano</button>
+                <div id="sol-pe04" class="terminal-solution">
+                    > Fórmula Área: $A = \pi \cdot r^2$<br>
+                    > $A = 3.14 \cdot (10^2) = 3.14 \cdot 100 = 314 cm^2$.
+                </div>
+            </div>
+
+            <div class="ejercicio">
+                <p><strong>PE-05. El Hexágono:</strong> Un baldosín hexagonal regular tiene $2cm$ de lado y $1.7cm$ de apotema. ¿Área?</p>
+                <button class="btn-blueprint" onclick="toggleSolution('sol-pe05')">>> Decodificar Plano</button>
+                <div id="sol-pe05" class="terminal-solution">
+                    > Perímetro (6 lados): $6 \cdot 2 = 12 cm$.<br>
+                    > Área: $\frac{P \cdot ap}{2} = \frac{12 \cdot 1.7}{2} = \frac{20.4}{2} = 10.2 cm^2$.
+                </div>
+            </div>
+
+            <div class="ejercicio">
+                <p><strong>PE-06. El Trapecio:</strong> Una zanja tiene forma de trapecio. Sus bases miden $10m$ y $6m$, y la altura recta entre ellas es de $4m$. Calcula su Área.</p>
+                <button class="btn-blueprint" onclick="toggleSolution('sol-pe06')">>> Decodificar Plano</button>
+                <div id="sol-pe06" class="terminal-solution">
+                    > Fórmula: $A = \frac{(B + b) \cdot h}{2}$<br>
+                    > $A = \frac{(10 + 6) \cdot 4}{2} = \frac{16 \cdot 4}{2} = \frac{64}{2} = 32 m^2$.
+                </div>
+            </div>
+
+            <div class="ejercicio">
+                <p><strong>PE-07. El Rombo:</strong> El cristal de una ventana romboide tiene una diagonal mayor de $8cm$ y una diagonal menor de $6cm$. Halla su superficie.</p>
+                <button class="btn-blueprint" onclick="toggleSolution('sol-pe07')">>> Decodificar Plano</button>
+                <div id="sol-pe07" class="terminal-solution">
+                    > Fórmula: $A = \frac{D \cdot d}{2}$<br>
+                    > $A = \frac{8 \cdot 6}{2} = \frac{48}{2} = 24 cm^2$.
+                </div>
+            </div>
+        </div>
+
+        <!-- NIVEL OFICIAL -->
+        <div class="sim-level">
+            <h3 style="background-color: var(--naranja);">⚓ Nivel Aparejador - Despejes, Diámetros y Figuras Compuestas</h3>
+            
+            <div class="ejercicio">
+                <p><strong>AP-08. Pitágoras Inverso:</strong> Tenemos una rampa de $15m$ de longitud (en diagonal). Queremos que la rampa alcance una altura de $9m$. ¿A qué distancia horizontal de la pared debe empezar la rampa?</p>
+                <button class="btn-blueprint" onclick="toggleSolution('sol-ap08')">>> Decodificar Plano</button>
+                <div id="sol-ap08" class="terminal-solution">
+                    > Datos: Diagonal (hipotenusa) = 15. Altura (cateto) = 9. Buscamos el suelo (cateto b).<br>
+                    > $15^2 = 9^2 + b^2 \rightarrow 225 = 81 + b^2$<br>
+                    > Despejar restando: $b^2 = 225 - 81 = 144$<br>
+                    > $b = \sqrt{144} = 12m$.
+                </div>
+            </div>
+
+            <div class="ejercicio">
+                <p><strong>AP-09. Trampa de Diámetro:</strong> El diámetro de una rueda de carretilla es de $80cm$. ¿Qué distancia avanza la carretilla cada vez que la rueda da UNA vuelta completa?</p>
+                <button class="btn-blueprint" onclick="toggleSolution('sol-ap09')">>> Decodificar Plano</button>
+                <div id="sol-ap09" class="terminal-solution">
+                    > "Una vuelta" = Longitud de la circunferencia exterior.<br>
+                    > Si el diámetro es $80$, el radio es la mitad: $r = 40$.<br>
+                    > Fórmula $L = 2 \cdot \pi \cdot r = 2 \cdot 3.14 \cdot 40 = 251.2 cm$.
+                </div>
+            </div>
+
+            <div class="ejercicio">
+                <p><strong>AP-10. El Romboide (Trampa de altura):</strong> Un campo tiene forma de romboide. Su base mide $20m$. Su lado inclinado mide $15m$. La altura recta del campo es de $10m$. ¿Cuál es el Área y el Perímetro?</p>
+                <button class="btn-blueprint" onclick="toggleSolution('sol-ap10')">>> Decodificar Plano</button>
+                <div id="sol-ap10" class="terminal-solution">
+                    > Área = Base por Altura recta. $A = 20 \cdot 10 = 200 m^2$. (El lado de 15 NO se usa).<br>
+                    > Perímetro = Borde exterior. $P = 20 + 15 + 20 + 15 = 70 m$.
+                </div>
+            </div>
+
+            <div class="ejercicio">
+                <p><strong>AP-11. Cama Geométrica (Aditiva):</strong> Un ventanal tiene forma de rectángulo ($2m$ ancho, $3m$ alto) rematado por un triángulo equilátero de la misma base y $1.7m$ de altura. ¿Área total?</p>
+                <button class="btn-blueprint" onclick="toggleSolution('sol-ap11')">>> Decodificar Plano</button>
+                <div id="sol-ap11" class="terminal-solution">
+                    > Área Rectángulo: $2 \cdot 3 = 6 m^2$.<br>
+                    > Área Triángulo: $\frac{2 \cdot 1.7}{2} = 1.7 m^2$.<br>
+                    > Área Total: $6 + 1.7 = 7.7 m^2$.
+                </div>
+            </div>
+
+            <div class="ejercicio">
+                <p><strong>AP-12. Modelización Financiera:</strong> Pintar una fachada rectangular de $10m$ por $4m$ cuesta 6€/m2. La pared tiene 2 puertas cuadradas de $2m$ de lado que NO se pintan. ¿Cuánto costará pintar la fachada?</p>
+                <button class="btn-blueprint" onclick="toggleSolution('sol-ap12')">>> Decodificar Plano</button>
+                <div id="sol-ap12" class="terminal-solution">
+                    > Área Pared Total: $10 \cdot 4 = 40 m^2$.<br>
+                    > Área a restar (2 Puertas): $2 \cdot (2 \cdot 2) = 8 m^2$.<br>
+                    > Área de pintura: $40 - 8 = 32 m^2$.<br>
+                    > Coste: $32 \cdot 6 = 192$ €.
+                </div>
+            </div>
+
+            <div class="ejercicio">
+                <p><strong>AP-13. Sector Circular:</strong> Un jardín circular tiene $10m$ de radio. Se va a asfaltar solo un sector circular (como un trozo de tarta) de $90º$ de amplitud. Calcula el área asfaltada.</p>
+                <button class="btn-blueprint" onclick="toggleSolution('sol-ap13')">>> Decodificar Plano</button>
+                <div id="sol-ap13" class="terminal-solution">
+                    > $90º$ equivale a exactamente un cuarto ($1/4$) del círculo total.<br>
+                    > Área total: $3.14 \cdot 10^2 = 314 m^2$.<br>
+                    > Área del sector: $\frac{314}{4} = 78.5 m^2$. (O usando la fórmula: $\frac{\pi \cdot r^2 \cdot 90}{360}$).
+                </div>
+            </div>
+
+            <div class="ejercicio">
+                <p><strong>AP-14. Pitágoras en Trapecio Rectángulo:</strong> Un terreno tiene forma de trapecio rectángulo. Sus bases miden $12m$ y $9m$. Su lado recto (altura) mide $4m$. Calcula el Perímetro usando Pitágoras para hallar el lado inclinado.</p>
+                <button class="btn-blueprint" onclick="toggleSolution('sol-ap14')">>> Decodificar Plano</button>
+                <div id="sol-ap14" class="terminal-solution">
+                    > Al trazar la altura, se forma un triángulo rectángulo a la derecha.<br>
+                    > La base del triángulo es la resta de las bases: $12 - 9 = 3m$. La altura es $4m$.<br>
+                    > Lado inclinado (hipotenusa): $x^2 = 4^2 + 3^2 \rightarrow x^2 = 16 + 9 = 25 \rightarrow x = 5m$.<br>
+                    > Perímetro: $12 + 9 + 4 + 5 = 30m$.
+                </div>
+            </div>
+        </div>
+
+        <!-- NIVEL COMANDANTE -->
+        <div class="sim-level">
+            <h3 style="background-color: var(--gris-oscuro);">🚀 Nivel Arquitecto Jefe - Deducciones Ocultas e Inscripciones</h3>
+            
+            <div class="ejercicio">
+                <p><strong>ARQ-15. Pitágoras Oculto (El Rombo):</strong> Un rombo de joyería tiene sus diagonales midiendo $16mm$ y $12mm$. ¿Cuánto mide un LADO exterior del rombo para calcular su borde de oro?</p>
+                <button class="btn-blueprint" onclick="toggleSolution('sol-arq15')">>> Decodificar Plano</button>
+                <div id="sol-arq15" class="terminal-solution">
+                    > En un rombo, las mitades de las diagonales forman catetos: $8mm$ y $6mm$.<br>
+                    > La hipotenusa es el lado del rombo ($x$).<br>
+                    > $x^2 = 8^2 + 6^2 \rightarrow x^2 = 64 + 36 = 100 \rightarrow x = 10mm$.
+                </div>
+            </div>
+
+            <div class="ejercicio">
+                <p><strong>ARQ-16. Optimización Geométrica:</strong> ¿Qué cabe en más espacio físico, una piscina circular de diámetro $10m$ o una piscina cuadrada de lado $9m$?</p>
+                <button class="btn-blueprint" onclick="toggleSolution('sol-arq16')">>> Decodificar Plano</button>
+                <div id="sol-arq16" class="terminal-solution">
+                    > Área Piscina Circular: $r = 5$. $A = 3.14 \cdot 5^2 = 78.5 m^2$.<br>
+                    > Área Piscina Cuadrada: $A = 9 \cdot 9 = 81 m^2$.<br>
+                    > Respuesta: La piscina cuadrada es mayor.
+                </div>
+            </div>
+
+            <div class="ejercicio">
+                <p><strong>ARQ-17. Corona Oculta:</strong> Tienes un tapete circular de radio $15cm$. En el centro bordas un círculo negro. Queda un anillo blanco alrededor cuyo ancho es de $5cm$. ¿Cuál es el área de la zona negra bordada?</p>
+                <button class="btn-blueprint" onclick="toggleSolution('sol-arq17')">>> Decodificar Plano</button>
+                <div id="sol-arq17" class="terminal-solution">
+                    > Radio total = 15. Ancho del anillo = 5.<br>
+                    > Radio del círculo negro = $15 - 5 = 10 cm$.<br>
+                    > Área negra: $A = 3.14 \cdot 10^2 = 314 cm^2$.
+                </div>
+            </div>
+
+            <div class="ejercicio">
+                <p><strong>ARQ-18. Extracción de Apotema:</strong> Calcula el área de un Hexágono Regular de lado $12m$. Sabemos que su radio también mide $12m$. Usa Pitágoras para sacar la apotema primero.</p>
+                <button class="btn-blueprint" onclick="toggleSolution('sol-arq18')">>> Decodificar Plano</button>
+                <div id="sol-arq18" class="terminal-solution">
+                    > Triángulo: Hipotenusa = Radio (12). Cateto base = Mitad del lado (6).<br>
+                    > $12^2 = 6^2 + a^2 \rightarrow 144 = 36 + a^2 \rightarrow a^2 = 108 \rightarrow a \approx 10.39m$.<br>
+                    > Área = $\frac{P \cdot ap}{2} = \frac{(6 \cdot 12) \cdot 10.39}{2} = 374.04 m^2$.
+                </div>
+            </div>
+
+            <div class="ejercicio">
+                <p><strong>ARQ-19. El Cuadrado Inscrito:</strong> Dentro de un parque circular de $10m$ de diámetro, se construye un jardín de arena con forma de cuadrado perfecto que toca los bordes del círculo con sus 4 esquinas. Calcula el Área exacta de ese jardín cuadrado.</p>
+                <button class="btn-blueprint" onclick="toggleSolution('sol-arq19')">>> Decodificar Plano</button>
+                <div id="sol-arq19" class="terminal-solution">
+                    > Al estar inscrito, la <strong>diagonal</strong> del cuadrado es exactamente igual al diámetro del círculo ($10m$).<br>
+                    > Pitágoras en el cuadrado: $L^2 + L^2 = d^2 \rightarrow 2L^2 = 10^2 \rightarrow 2L^2 = 100 \rightarrow L^2 = 50$.<br>
+                    > Como el Área de un cuadrado es precisamente $L^2$, no hace falta hacer la raíz. Área = $50 m^2$.
+                </div>
+            </div>
+
+            <div class="ejercicio">
+                <p><strong>ARQ-20. Reto del Arquitecto DUA:</strong> Diseña (explica con palabras) cómo calcularías el área de una piscina en forma de "ocho" (dos círculos tangentes) usando solo herramientas matemáticas de 2º ESO.</p>
+                <button class="btn-blueprint" onclick="toggleSolution('sol-arq20')">>> Decodificar Plano</button>
+                <div id="sol-arq20" class="terminal-solution">
+                    > (Solución de Metacognición Lógica):<br>
+                    > "Mediría el diámetro de la parte superior del ocho y sacaría su radio y su área circular. Haría lo mismo con el diámetro inferior. Finalmente, sumaría ambas áreas asumiendo que la junta central tiene un área despreciable o la modelizaría sumando un pequeño rectángulo de unión."
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ANEXO: EXAMEN FINAL (LISTO PARA IMPRESIÓN) -->
+    <section id="examen" style="border: 2px solid #000; padding: 40px; background-color: #fff;">
+        <h2 style="text-align: center; color: black; border-bottom: 2px solid #000; padding-bottom: 10px; font-family: 'Courier New', Courier, monospace;">AUDITORÍA DE PLANOS (GEOMETRÍA PLANA)</h2>
+        <div style="display: flex; justify-content: space-between; margin-bottom: 30px; font-weight: bold; font-family: sans-serif;">
+            <span>Nombre del Arquitecto/a: _____________________________________</span>
+            <span>Fecha: ___/___/20__</span>
+            <span>Unidad: 2º ESO ___</span>
+        </div>
+
+        <p style="font-family: sans-serif; color: #555;"><em>INSTRUCCIONES DEL COLEGIO DE ARQUITECTOS: Escribe las fórmulas utilizadas antes de hacer los cálculos. Otorga siempre la unidad correcta ($m, cm, m^2, cm^2$) a cada resultado final.</em></p>
+
+        <div style="margin-top: 30px;">
+            <p><strong>1. (2 Ptos) Cálculos Base de Obra (Áreas y Perímetros Simples).</strong></p>
+            <p style="margin-left: 20px;">a) Un ventanal tiene forma de rombo. Sus diagonales miden $8m$ y $6m$. Calcula su Área.</p>
+            <br><br>
+            <p style="margin-left: 20px;">b) Un parque con forma de pentágono regular tiene $15m$ de lado y una apotema de $10.3m$. ¿Cuál es el Perímetro de su valla y el Área de su césped?</p>
+            <br><br><br>
+        </div>
+
+        <div style="margin-top: 30px;">
+            <p><strong>2. (2 Ptos) Auditoría de Teorema de Pitágoras.</strong></p>
+            <p style="margin-left: 20px;">a) Un poste vertical anclado al suelo necesita un cable tensor. El cable se engancha en la punta del poste, a $12m$ de altura, y se ata al suelo a una distancia de $5m$ de la base del poste. Calcula la longitud del cable diagonal.</p>
+            <br><br><br>
+            <p style="margin-left: 20px;">b) Tenemos una rampa de $25m$ de longitud diagonal que usamos para salvar un escalón. Sabemos que la base horizontal de la rampa cubre una distancia de $24m$. ¿A qué altura en vertical llega la rampa?</p>
+            <br><br><br>
+        </div>
+
+        <div style="margin-top: 30px;">
+            <p><strong>3. (2 Ptos) Superficies Curvas (El Círculo).</strong></p>
+            <p style="margin-left: 20px;">Un jardinero quiere diseñar un macetero circular enorme de diámetro $14m$.</p>
+            <p style="margin-left: 20px;">a) ¿Cuántos metros de bordillo de ladrillo tiene que construir en su contorno exterior?</p>
+            <br><br>
+            <p style="margin-left: 20px;">b) Sabiendo que plantar flores cuesta 10€ por cada $m^2$, calcula el Área y el Coste final del proyecto floral.</p>
+            <br><br><br>
+        </div>
+
+        <div style="margin-top: 30px;">
+            <p><strong>4. (2 Ptos) Descomposición Geométrica (Figura Compuesta).</strong></p>
+            <p>La planta de un nuevo pabellón deportivo está formada por un cuadrado central de $20m$ de lado. En dos lados opuestos del cuadrado, hay adheridos dos semicírculos (mitades de círculo) que hacen de zonas de banquillos. </p>
+            <p style="margin-left: 20px;">Dibuja un boceto esquemático. Calcula el área total del pabellón sumando las áreas del cuadrado y de las dos zonas curvas.</p>
+            <br><br><br><br><br>
+        </div>
+
+        <div style="margin-top: 30px;">
+            <p><strong>5. (2 Ptos) Presupuesto con Extracción Oculta (Nivel Experto).</strong></p>
+            <p>Se quiere forrar de madera una pared rectangular que mide $6m$ de largo por $3m$ de alto. Sin embargo, en el centro de la pared hay una ventana cuadrada, pero... el albañil olvidó medir su lado. Lo único que recuerda es que la diagonal de la ventana medía exactamente $2m$.</p>
+            <p style="margin-left: 20px;">Calcula usando Pitágoras (o la relación de áreas de cuadrados y rombos) cuál es el área de la ventana que debemos descontar, y dime cuántos $m^2$ de madera necesitamos finalmente para forrar el resto de la pared.</p>
+            <br><br><br><br><br><br>
+        </div>
+        
+        <div style="text-align: center; margin-top: 40px; border-top: 1px dashed #ccc; padding-top: 10px;">
+            <small>Sello de Visado Arquitectónico Oficial: _____________________ | Inspección Superada: _____ / 10</small>
+        </div>
+    </section>
+
+    <script>
+        // Función para mostrar/ocultar las soluciones del Software CAD
+        function toggleSolution(id) {
+            const el = document.getElementById(id);
+            if (el.style.display === "none" || el.style.display === "") {
+                el.style.display = "block";
+                // Efecto "Láser de Blueprint" cian
+                el.style.animation = "archScan 0.4s ease-out";
+            } else {
+                el.style.display = "none";
+            }
+        }
+    </script>
+    <style>
+        @keyframes archScan {
+            0% { opacity: 0; text-shadow: 0 0 20px #48c9b0; transform: scale(0.98); }
+            100% { opacity: 1; text-shadow: none; transform: scale(1); }
+        }
+    </style>
+</body>
+</html>

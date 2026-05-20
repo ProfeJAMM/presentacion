@@ -1,0 +1,664 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SdA Matemáticas 2º ESO - Operación Abisal (Región de Murcia)</title>
+    
+    <!-- Configuración MathJax para LaTeX -->
+    <script src="https://polyfill.io/v3/polyfill.min.js?features=es6"></script>
+    <script id="MathJax-script" async src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
+    <script>
+        window.MathJax = {
+            tex: {
+                inlineMath: [['\\(', '\\)']],
+                displayMath: [['\\[', '\\]']]
+            }
+        };
+    </script>
+
+    <style>
+        :root {
+            --azul: #1a5276;
+            --azul-claro: #ebf5fb;
+            --naranja: #d35400;
+            --naranja-claro: #fdf2e9;
+            --verde: #27ae60;
+            --verde-claro: #eaeded; /* Ajustado para mejor lectura */
+            --morado: #8e44ad;
+            --morado-claro: #f4ecf7;
+            --gris-oscuro: #2c3e50;
+            --blueprint-bg: #0c2431;
+            --blueprint-text: #4db8ff;
+        }
+
+        body {
+            font-family: 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+            line-height: 1.6;
+            color: #333;
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 20px;
+            background-color: #f9fbfc;
+        }
+
+        h1, h2, h3 { color: var(--azul); }
+        
+        .header-main {
+            text-align: center;
+            padding: 40px 20px;
+            background: linear-gradient(135deg, var(--azul), #2980b9);
+            color: white;
+            border-radius: 10px;
+            margin-bottom: 30px;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+        }
+        .header-main h1 { color: white; margin: 0; font-size: 2.5em; }
+        .header-main p { font-size: 1.2em; opacity: 0.9; }
+
+        section {
+            background: white;
+            padding: 30px;
+            border-radius: 10px;
+            margin-bottom: 30px;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.05);
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin: 20px 0;
+            font-size: 0.95em;
+        }
+        th, td { border: 1px solid #ddd; padding: 12px; text-align: left; }
+        th { background-color: var(--azul); color: white; }
+        tr:nth-child(even) { background-color: #f9f9f9; }
+
+        /* Estilos de las Tarjetas (Cards) */
+        .card {
+            padding: 20px;
+            margin-bottom: 20px;
+            border-radius: 8px;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.05);
+            page-break-inside: avoid;
+        }
+        
+        .teacher-card { border-left: 6px solid var(--naranja); background-color: var(--naranja-claro); }
+        .teacher-card h4 { color: var(--naranja); margin-top: 0; display: flex; align-items: center; }
+        
+        .roadmap-card { border-left: 6px solid var(--azul); background-color: var(--azul-claro); }
+        .roadmap-card h4 { color: var(--azul); margin-top: 0; }
+        
+        .practice-card { border-left: 6px solid var(--verde); background-color: #eafaf1; }
+        .practice-card h4 { color: var(--verde); margin-top: 0; }
+        
+        .dua-card { border-left: 6px solid var(--morado); background-color: var(--morado-claro); }
+        .dua-card h4 { color: var(--morado); margin-top: 0; }
+
+        .homework-card { border-left: 6px solid var(--gris-oscuro); background-color: #f2f3f4; }
+        .homework-card h4 { color: var(--gris-oscuro); margin-top: 0; }
+
+        /* Sala de Simulación */
+        .sim-level {
+            border: 2px solid var(--azul);
+            border-radius: 8px;
+            padding: 20px;
+            margin-bottom: 30px;
+        }
+        .sim-level h3 {
+            margin-top: 0;
+            background: var(--azul);
+            color: white;
+            display: inline-block;
+            padding: 5px 15px;
+            border-radius: 4px;
+        }
+        
+        .ejercicio { margin-bottom: 20px; border-bottom: 1px dashed #ccc; padding-bottom: 15px; }
+        .ejercicio:last-child { border-bottom: none; }
+
+        /* Estilo Blueprint/Terminal para Soluciones */
+        .btn-blueprint {
+            background-color: var(--azul);
+            color: white;
+            border: 1px solid var(--blueprint-text);
+            padding: 8px 15px;
+            border-radius: 4px;
+            cursor: pointer;
+            font-family: 'Courier New', Courier, monospace;
+            font-weight: bold;
+            transition: all 0.3s;
+            margin-top: 10px;
+        }
+        .btn-blueprint:hover {
+            background-color: var(--blueprint-bg);
+            box-shadow: 0 0 8px var(--blueprint-text);
+        }
+        
+        .terminal-solution {
+            background-color: var(--blueprint-bg);
+            color: var(--blueprint-text);
+            font-family: 'Courier New', Courier, monospace;
+            padding: 20px;
+            border-radius: 5px;
+            margin-top: 15px;
+            display: none;
+            border: 1px solid #1f4056;
+            box-shadow: inset 0 0 10px rgba(0,0,0,0.5);
+        }
+
+        /* Utilidades */
+        .grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; }
+        .tag { display: inline-block; padding: 3px 8px; border-radius: 12px; font-size: 0.8em; font-weight: bold; margin-right: 5px; }
+        .tag-stem { background-color: #3498db; color: white; }
+        .tag-cd { background-color: #e67e22; color: white; }
+        .tag-cpsaa { background-color: #9b59b6; color: white; }
+
+        @media print {
+            body { background: white; padding: 0; }
+            section { box-shadow: none; border: 1px solid #ddd; margin-bottom: 20px; page-break-inside: avoid;}
+            .btn-blueprint { display: none; }
+            .terminal-solution { display: block !important; background: white; color: black; border: 1px solid #ccc; }
+        }
+    </style>
+</head>
+<body>
+
+    <div class="header-main">
+        <h1>SdA: Operación Abisal</h1>
+        <p>El Secreto de la Fosa de las Marianas | Matemáticas 2º ESO</p>
+        <p><em>Región de Murcia (LOMLOE - Real Decreto 217/2022)</em></p>
+    </div>
+
+    <!-- SECCIÓN 01: MARCO CURRICULAR Y TÉCNICO -->
+    <section id="seccion-01">
+        <h2>Sección 01: Arquitectura Curricular (LOMLOE)</h2>
+        <p><strong>Contextualización Narrativa:</strong> Los alumnos asumen el rol de una tripulación científica a bordo del submarino <em>Nautilus-II</em>. Su misión es cartografiar la Fosa de las Marianas, rescatar sondas perdidas y gestionar los recursos de la nave. Las altitudes de los drones aéreos son valores positivos, el nivel del mar es el cero absoluto, y las inmersiones representan el fascinante mundo de los números enteros negativos.</p>
+        
+        <h3>Elementos Curriculares Estructurales</h3>
+        <table>
+            <thead>
+                <tr>
+                    <th>Competencias Específicas (CE)</th>
+                    <th>Criterios de Evaluación (Murcia)</th>
+                    <th>Saberes Básicos</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr>
+                    <td><strong>CE 1. Resolución de Problemas:</strong> Interpretar problemas organizando datos y aplicar herramientas.</td>
+                    <td>1.1. Interpretar problemas matemáticos...<br>1.2. Aplicar estrategias (algoritmos de Z).</td>
+                    <td><strong>A. Sentido numérico:</strong> Números enteros en contextos cotidianos. Recta numérica.</td>
+                </tr>
+                <tr>
+                    <td><strong>CE 2. Análisis y Pensamiento Crítico:</strong> Comprobar la corrección y validez de las soluciones.</td>
+                    <td>2.1. Comprobar la corrección matemática.<br>2.2. Comprobar la validez en el contexto (ej. profundidad real).</td>
+                    <td><strong>A. Sentido numérico:</strong> Propiedades de las operaciones. Relaciones inversas. Jerarquía.</td>
+                </tr>
+                <tr>
+                    <td><strong>CE 7. Representación:</strong> Representar conceptos matemáticos de modos distintos.</td>
+                    <td>7.1. Representar resultados visualizando ideas.<br>7.2. Elaborar representaciones para resolución (ejes cartesianos).</td>
+                    <td><strong>A. Sentido numérico:</strong> Comparación y ordenación en la recta numérica. Valor absoluto.</td>
+                </tr>
+                <tr>
+                    <td><strong>CE 8. Comunicación:</strong> Comunicar información utilizando el lenguaje matemático.</td>
+                    <td>8.1. Comunicar describiendo procedimientos.<br>8.2. Emplear el lenguaje en la vida cotidiana.</td>
+                    <td><strong>F. Sentido socioafectivo:</strong> Trabajo en equipo, resolución de conflictos y argumentación.</td>
+                </tr>
+            </tbody>
+        </table>
+
+        <h3>Competencias Clave Vinculadas</h3>
+        <div>
+            <span class="tag tag-stem">STEM 1, 2, 4</span>
+            <span class="tag tag-cd">CD 1, 2 (Digital)</span>
+            <span class="tag tag-cpsaa">CPSAA 1, 4 (Aprender a Aprender)</span>
+            <span class="tag" style="background:#f1c40f; color:black;">CCL 2 (Lingüística)</span>
+        </div>
+    </section>
+
+    <!-- MANUAL DE SESIONES -->
+    <section id="sesiones">
+        <h2>Manual de Sesiones (Tripulación del Nautilus)</h2>
+        <p>Desarrollo secuenciado de 8 sesiones de 55 minutos.</p>
+
+        <!-- SESIÓN 1 -->
+        <hr style="border-top: 3px solid var(--azul); margin: 30px 0;">
+        <h3>Sesión 1: Reclutamiento y el Sonar (Z y Recta Numérica)</h3>
+        
+        <div class="card teacher-card">
+            <h4>🎙️ Teacher Card: Guion del Comandante</h4>
+            <p>"Bienvenidos, cadetes. Soy el Comandante a cargo de la <em>Operación Abisal</em>. Nuestro mundo opera en tres dimensiones, pero hoy nos centraremos en el eje vertical. La superficie del mar es nuestra línea de base, el Nivel Cero. Cualquier dron de vigilancia volará en números positivos, y nosotros, en este submarino, descenderemos hacia los números negativos. Vuestra primera prueba es aprender a leer los sonares. ¿Estáis listos para sumergiros?"</p>
+        </div>
+
+        <div class="card roadmap-card">
+            <h4>⏱️ Roadmap Card</h4>
+            <ul>
+                <li><strong>00'-10':</strong> Presentación de la narrativa. Despliegue de un termómetro gigante y una maqueta del mar.</li>
+                <li><strong>10'-25':</strong> Explicación interactiva: Números positivos, negativos, opuestos y Valor Absoluto (distancia al nivel 0).</li>
+                <li><strong>25'-45':</strong> Trabajo en equipos base (4 pax). Resolución Práctica.</li>
+                <li><strong>45'-55':</strong> Puesta en común y bitácora de aprendizaje.</li>
+            </ul>
+        </div>
+
+        <div class="card practice-card">
+            <h4>📝 Practice Card</h4>
+            <ol>
+                <li><strong>El Sonar:</strong> Ubica en la recta numérica (eje vertical) los siguientes elementos: Dron (+150m), Gaviota (+25m), Nivel del mar (0m), Submarino A (-40m), Calamar gigante (-120m).</li>
+                <li><strong>Protocolo de Distancias:</strong> ¿Qué distancia separa a la gaviota del submarino A? Expresa el cálculo analizando sus posiciones.</li>
+                <li><strong>Valor Absoluto:</strong> Calcula \( |-45| \) y \( |+12| \). Explica con tus palabras qué significa el valor absoluto para un buzo.</li>
+                <li><strong>Opuestos:</strong> Si el buzo desciende 30 metros (-30), ¿cuál es el movimiento opuesto necesario para volver a la base temporal?</li>
+            </ol>
+        </div>
+
+        <div class="card dua-card">
+            <h4>🟣 DUA Card (Medidas de Inclusión)</h4>
+            <ul>
+                <li><strong>Representación Múltiple:</strong> Proporcionar una tira de papel plastificada con la recta numérica vertical donde los alumnos TDAH o TEA puedan mover físicamente un clip (el submarino).</li>
+                <li><strong>Acción y Expresión:</strong> Permitir que las respuestas al ejercicio 2 se den de forma oral o mediante un esquema visual antes de escribir el cálculo matemático.</li>
+            </ul>
+        </div>
+
+        <div class="card homework-card">
+            <h4>🏠 Homework Card</h4>
+            <p><strong>Diario de a bordo:</strong> Busca en tu casa (o en internet) 3 situaciones reales donde se usen números negativos (ej: congelador, cuenta del banco, garaje). Dibújalas y escribe su valor matemático.</p>
+        </div>
+
+        <!-- SESIÓN 2 -->
+        <hr style="border-top: 3px solid var(--azul); margin: 30px 0;">
+        <h3>Sesión 2: Corrientes Oceánicas (Suma y Resta Básica)</h3>
+
+        <div class="card teacher-card">
+            <h4>🎙️ Teacher Card: Alerta de Navegación</h4>
+            <p>"Atención, tripulación. Hemos detectado corrientes termohalinas que alteran nuestra profundidad. Si el motor nos empuja hacia abajo (-5) y una corriente ascendente nos eleva (+8), ¿dónde terminaremos? Hoy aprenderemos a estabilizar la nave dominando las sumas y restas de números enteros."</p>
+        </div>
+
+        <div class="card roadmap-card">
+            <h4>⏱️ Roadmap Card</h4>
+            <ul>
+                <li><strong>00'-15':</strong> Corrección visual de la tarea. Dinámica "El Ascensor" (movimiento físico de alumnos en clase según se dicte).</li>
+                <li><strong>15'-35':</strong> Fichas bicolores (azul=positivo, rojo=negativo) para entender la suma y resta sin memorizar reglas vacías. El concepto de "aniquilación" (+1 y -1 da 0).</li>
+                <li><strong>35'-50':</strong> Ejercicios de maniobra.</li>
+                <li><strong>50'-55':</strong> Juego rápido: "Yo tengo, ¿quién tiene?" con tarjetas de sumas de enteros.</li>
+            </ul>
+        </div>
+
+        <div class="card practice-card">
+            <h4>📝 Practice Card</h4>
+            <ol>
+                <li><strong>Maniobra 1:</strong> El submarino está a -25 metros. Desciende 15 metros más. ¿Cuál es su profundidad actual? Operación: \(-25 - 15 = ?\)</li>
+                <li><strong>Maniobra 2:</strong> Un pez abisal pasa de -150 m a -90 m. ¿Cuántos metros ha ascendido? Operación: \(-150 + ? = -90\)</li>
+                <li>Resuelve usando el modelo de la recta o fichas: <br> a) \( -7 + 12 \) &nbsp;&nbsp; b) \( 5 - 14 \) &nbsp;&nbsp; c) \( -8 - 6 \) &nbsp;&nbsp; d) \( -3 + 3 \)</li>
+                <li><strong>Cámara acorazada:</strong> El termómetro exterior marca -2ºC. Si la temperatura baja 6 grados de golpe, ¿qué temperatura indicará?</li>
+            </ol>
+        </div>
+
+        <div class="card dua-card">
+            <h4>🟣 DUA Card</h4>
+            <ul>
+                <li><strong>Material Manipulativo:</strong> Uso continuo de tapones de colores (positivos y negativos) para materializar la operación en alumnos con discalculia.</li>
+                <li><strong>Alternativas Auditivas:</strong> Usar la metáfora del "dinero" (tengo 5€, debo 14€) para quienes no conecten con la profundidad.</li>
+            </ul>
+        </div>
+
+        <!-- SESIONES 3 A 7 RESUMIDAS PARA LA SÍNTESIS DEL TRIBUNAL -->
+        <div style="background: #fdfefe; border: 1px dashed #bdc3c7; padding: 15px; border-radius: 8px;">
+            <h3 style="color: #7f8c8d; margin-top:0;">Resumen del Arco Central (Sesiones 3 a 7)</h3>
+            <p><em>(Nota para el tribunal: Las sesiones progresan en complejidad manteniendo la narrativa DUA).</em></p>
+            <ul>
+                <li><strong>Sesión 3 (Gestión de escudos):</strong> Suma y resta con paréntesis. Regla de los signos para agrupar cargas energéticas (el doble signo negativo como un aumento de altitud).</li>
+                <li><strong>Sesión 4 (Multiplicando la Presión):</strong> Multiplicación y división. "Si bajo 3 metros por segundo durante 4 segundos: \( (-3) \cdot (+4) = -12 \)". Regla de signos en productos.</li>
+                <li><strong>Sesión 5 y 6 (Encuentro con el Kraken):</strong> Operaciones combinadas. Misiones de emergencia donde hay que reparar motores calculando expresiones matemáticas complejas respetando la <strong>jerarquía de operaciones</strong> (Paréntesis, Potencias/Raíces, Mult/Div, Sumas/Restas).</li>
+                <li><strong>Sesión 7 (Escape Room Abisal):</strong> Resolución de problemas complejos en grupos de 4. Candados digitales que se abren resolviendo retos de la vida real.</li>
+            </ul>
+        </div>
+
+        <!-- SESIÓN 8 -->
+        <hr style="border-top: 3px solid var(--azul); margin: 30px 0;">
+        <h3>Sesión 8: Ascenso a la Superficie (Simulador y Evaluación)</h3>
+
+        <div class="card teacher-card">
+            <h4>🎙️ Teacher Card: Informe de Misión</h4>
+            <p>"Tripulación, hemos recopilado datos invaluables. Para recibir nuestra insignia de biólogos marinos y asegurar el ascenso a la superficie, debéis pasar la auditoría final. Demostrad que podéis manejar la presión matemática por vosotros mismos. ¡A vuestros puestos de control!"</p>
+        </div>
+
+        <div class="card roadmap-card">
+            <h4>⏱️ Roadmap Card</h4>
+            <ul>
+                <li><strong>00'-10':</strong> Relajación guiada y preparación del material. Aclaración de dudas de última hora.</li>
+                <li><strong>10'-50':</strong> Prueba escrita individual (Anexo 1). Entorno libre de estrés (se permite mirar 1 minuto el mapa mental resumen).</li>
+                <li><strong>50'-55':</strong> Cumplimentación de la Diana de Autoevaluación.</li>
+            </ul>
+        </div>
+        
+    </section>
+
+    <!-- SECCIÓN DE CALIFICACIÓN -->
+    <section id="evaluacion">
+        <h2>Sección de Calificación y Rúbricas</h2>
+        
+        <div class="grid-2">
+            <div>
+                <h3>Tabla de Ponderaciones</h3>
+                <table>
+                    <tr><th>Instrumento</th><th>Peso (%)</th><th>CE Evaluadas</th></tr>
+                    <tr><td>Prueba Escrita Individual (Examen)</td><td>40%</td><td>CE 1, CE 2, CE 7</td></tr>
+                    <tr><td>Escape Room (Trabajo Grupal S7)</td><td>30%</td><td>CE 1, CE 8, CE 10</td></tr>
+                    <tr><td>Portafolio / Cuaderno de Bitácora</td><td>20%</td><td>CE 7, CE 8</td></tr>
+                    <tr><td>Observación diaria / Actitud</td><td>10%</td><td>CE 9, CE 10</td></tr>
+                </table>
+            </div>
+            <div>
+                <h3>Diana de Autoevaluación (Alumno)</h3>
+                <ul style="list-style-type: none; padding: 0;">
+                    <li>🎯 1. Comprendo qué es un número entero. (1-4)</li>
+                    <li>🎯 2. Domino las reglas de los signos. (1-4)</li>
+                    <li>🎯 3. Respeto la jerarquía de operaciones. (1-4)</li>
+                    <li>🎯 4. He participado activamente en mi equipo. (1-4)</li>
+                    <li>🎯 5. Aplico los enteros a problemas reales. (1-4)</li>
+                </ul>
+            </div>
+        </div>
+
+        <h3>Rúbrica de Resolución de Problemas (CE1, CE2)</h3>
+        <table>
+            <tr>
+                <th>Criterio</th>
+                <th>Avanzado (4)</th>
+                <th>Intermedio (3)</th>
+                <th>Básico (2)</th>
+                <th>En desarrollo (1)</th>
+            </tr>
+            <tr>
+                <td><strong>Modelización (CE1)</strong></td>
+                <td>Extrae datos perfectamente, plantea la expresión matemática completa sin errores.</td>
+                <td>Plantea la operación casi correcta, con fallos menores de planteamiento.</td>
+                <td>Identifica datos pero le cuesta traducir el texto a lenguaje matemático.</td>
+                <td>No logra identificar la operación (suma, multiplicación...) requerida.</td>
+            </tr>
+            <tr>
+                <td><strong>Algoritmo (CE1)</strong></td>
+                <td>Opera con enteros respetando signos y jerarquía impecablemente.</td>
+                <td>Opera bien en general, pero comete 1 o 2 errores de signo/jerarquía.</td>
+                <td>Conoce las reglas pero se equivoca sistemáticamente al combinar operaciones.</td>
+                <td>Desconoce la regla de los signos o jerarquía.</td>
+            </tr>
+            <tr>
+                <td><strong>Validación (CE2)</strong></td>
+                <td>Verifica el resultado, le asigna unidades y justifica que tiene sentido lógico.</td>
+                <td>Aporta el resultado correcto con unidades, pero no justifica.</td>
+                <td>Resultado numérico sin unidades ni comprobación.</td>
+                <td>El resultado es absurdo para el contexto y no se da cuenta.</td>
+            </tr>
+        </table>
+    </section>
+
+    <!-- SALA DE SIMULACIÓN -->
+    <section id="simulacion">
+        <h2>Sala de Simulación: Banco de Ejercicios Graduado</h2>
+        <p>15 ejercicios de entrenamiento para cubrir la atención a la diversidad. Los alumnos interactúan con las terminales de solución según van superando retos.</p>
+
+        <!-- NIVEL CADETE -->
+        <div class="sim-level">
+            <h3>🛡️ Nivel Cadete (Básico) - Operaciones y Conceptos Fundamentales</h3>
+            
+            <div class="ejercicio">
+                <p><strong>C-01.</strong> Calcula las siguientes sumas y restas de temperatura exterior:</p>
+                <p>a) \(-5 + 8\) &nbsp;&nbsp; b) \(-12 - 4\) &nbsp;&nbsp; c) \(15 - 20\)</p>
+                <button class="btn-blueprint" onclick="toggleSolution('sol-c01')">⚙️ Mostrar Solución del Sistema</button>
+                <div id="sol-c01" class="terminal-solution">
+                    > Ejecutando cálculo térmico...<br>
+                    a) -5 + 8 = +3 ºC<br>
+                    b) -12 - 4 = -16 ºC (Se acumula el frío)<br>
+                    c) 15 - 20 = -5 ºC
+                </div>
+            </div>
+
+            <div class="ejercicio">
+                <p><strong>C-02.</strong> Simplifica eliminando los paréntesis y calcula:</p>
+                <p>a) \(7 + (-3)\) &nbsp;&nbsp; b) \(-8 - (-5)\)</p>
+                <button class="btn-blueprint" onclick="toggleSolution('sol-c02')">⚙️ Mostrar Solución del Sistema</button>
+                <div id="sol-c02" class="terminal-solution">
+                    > Procesando eliminación de escudos (paréntesis)...<br>
+                    a) + y - se convierte en - : 7 - 3 = 4<br>
+                    b) - y - se convierte en + : -8 + 5 = -3
+                </div>
+            </div>
+
+            <div class="ejercicio">
+                <p><strong>C-03.</strong> Resuelve los siguientes productos y divisiones de presión:</p>
+                <p>a) \((-6) \cdot (+4)\) &nbsp;&nbsp; b) \((-20) : (-5)\)</p>
+                <button class="btn-blueprint" onclick="toggleSolution('sol-c03')">⚙️ Mostrar Solución del Sistema</button>
+                <div id="sol-c03" class="terminal-solution">
+                    > Analizando regla de los signos...<br>
+                    a) (-) · (+) = (-) -> -24<br>
+                    b) (-) : (-) = (+) -> +4
+                </div>
+            </div>
+
+            <div class="ejercicio">
+                <p><strong>C-04.</strong> Ordena de menor a mayor (de más profundo a más elevado):</p>
+                <p>\(-15, +3, 0, -8, -25, +12\)</p>
+                <button class="btn-blueprint" onclick="toggleSolution('sol-c04')">⚙️ Mostrar Solución del Sistema</button>
+                <div id="sol-c04" class="terminal-solution">
+                    > Calibrando sensores espaciales...<br>
+                    -25 < -15 < -8 < 0 < +3 < +12
+                </div>
+            </div>
+
+            <div class="ejercicio">
+                <p><strong>C-05.</strong> Un submarino está a 40 metros bajo el nivel del mar y sube 15 metros. ¿A qué profundidad se encuentra ahora?</p>
+                <button class="btn-blueprint" onclick="toggleSolution('sol-c05')">⚙️ Mostrar Solución del Sistema</button>
+                <div id="sol-c05" class="terminal-solution">
+                    > Planteando ecuación de movimiento...<br>
+                    Posición inicial: -40<br>
+                    Ascenso: +15<br>
+                    Operación: -40 + 15 = -25 metros.<br>
+                    R: Se encuentra a 25 metros bajo el nivel del mar (-25m).
+                </div>
+            </div>
+        </div>
+
+        <!-- NIVEL OFICIAL -->
+        <div class="sim-level">
+            <h3 style="background-color: var(--naranja);">⚓ Nivel Oficial (Intermedio) - Jerarquía y Combinadas</h3>
+            
+            <div class="ejercicio">
+                <p><strong>O-06.</strong> Resuelve respetando la jerarquía (Cálculo del núcleo 1):</p>
+                <p>\( 15 - 3 \cdot 4 + 8 : (-2) \)</p>
+                <button class="btn-blueprint" onclick="toggleSolution('sol-o06')">⚙️ Mostrar Solución del Sistema</button>
+                <div id="sol-o06" class="terminal-solution">
+                    > 1º Multiplicaciones y divisiones:<br>
+                    \( 15 - 12 + (-4) \)<br>
+                    > 2º Simplificar signos:<br>
+                    \( 15 - 12 - 4 \)<br>
+                    > 3º Sumas y restas (izq a der):<br>
+                    \( 3 - 4 = -1 \)
+                </div>
+            </div>
+
+            <div class="ejercicio">
+                <p><strong>O-07.</strong> Calcula la carga energética de los propulsores:</p>
+                <p>\( (8 - 12) \cdot 2 - (4 - 7) \cdot (-3) \)</p>
+                <button class="btn-blueprint" onclick="toggleSolution('sol-o07')">⚙️ Mostrar Solución del Sistema</button>
+                <div id="sol-o07" class="terminal-solution">
+                    > 1º Resolver paréntesis:<br>
+                    \( (-4) \cdot 2 - (-3) \cdot (-3) \)<br>
+                    > 2º Multiplicaciones:<br>
+                    \( (-8) - (+9) \)<br>
+                    > 3º Resta final:<br>
+                    \( -8 - 9 = -17 \)
+                </div>
+            </div>
+
+            <div class="ejercicio">
+                <p><strong>O-08.</strong> Extrae factor común para simplificar los motores (¡Nivel extra!):</p>
+                <p>\( -5 \cdot 4 - 5 \cdot 6 \)</p>
+                <button class="btn-blueprint" onclick="toggleSolution('sol-o08')">⚙️ Mostrar Solución del Sistema</button>
+                <div id="sol-o08" class="terminal-solution">
+                    > El factor que se repite es el -5.<br>
+                    \( -5 \cdot (4 + 6) \)<br>
+                    \( -5 \cdot (10) = -50 \)<br>
+                    (Comprobación: -20 - 30 = -50. Correcto).
+                </div>
+            </div>
+
+            <div class="ejercicio">
+                <p><strong>O-09.</strong> Desencripta la señal del radar operando con corchetes:</p>
+                <p>\( 10 - [ 5 - (3 - 8) ] + (-2) \)</p>
+                <button class="btn-blueprint" onclick="toggleSolution('sol-o09')">⚙️ Mostrar Solución del Sistema</button>
+                <div id="sol-o09" class="terminal-solution">
+                    > 1º Paréntesis interior:<br>
+                    \( 10 - [ 5 - (-5) ] - 2 \)<br>
+                    > 2º Convertir signo dentro del corchete:<br>
+                    \( 10 - [ 5 + 5 ] - 2 \)<br>
+                    > 3º Resolver corchete:<br>
+                    \( 10 - [ 10 ] - 2 \)<br>
+                    > 4º Resta final:<br>
+                    \( 10 - 10 - 2 = -2 \)
+                </div>
+            </div>
+
+            <div class="ejercicio">
+                <p><strong>O-10.</strong> La temperatura en la Fosa bajaba 3ºC cada hora. Si ahora es de -5ºC, ¿qué temperatura habrá dentro de 4 horas? Plantea la operación.</p>
+                <button class="btn-blueprint" onclick="toggleSolution('sol-o10')">⚙️ Mostrar Solución del Sistema</button>
+                <div id="sol-o10" class="terminal-solution">
+                    > T_inicial = -5<br>
+                    > Variación por hora = -3<br>
+                    > Horas = 4<br>
+                    > Ecuación: \( -5 + 4 \cdot (-3) \)<br>
+                    > \( -5 - 12 = -17 \)<br>
+                    R: Habrá -17ºC.
+                </div>
+            </div>
+        </div>
+
+        <!-- NIVEL COMANDANTE -->
+        <div class="sim-level">
+            <h3 style="background-color: var(--gris-oscuro);">🚀 Nivel Comandante (Avanzado) - Modelización y Retos</h3>
+            
+            <div class="ejercicio">
+                <p><strong>CM-11.</strong> El matemático Arquímedes nació en el año 287 a.C. y murió en el año 212 a.C. Pitágoras nació en el año 570 a.C. ¿Cuántos años vivió Arquímedes? ¿Cuántos años transcurrieron desde el nacimiento de Pitágoras hasta la muerte de Arquímedes?</p>
+                <button class="btn-blueprint" onclick="toggleSolution('sol-cm11')">⚙️ Mostrar Solución del Sistema</button>
+                <div id="sol-cm11" class="terminal-solution">
+                    > Representando a.C. como números negativos:<br>
+                    > Arquímedes vivió: Muerte - Nacimiento<br>
+                    \( -212 - (-287) = -212 + 287 = 75 \) años.<br><br>
+                    > De Pitágoras a la muerte de Arquímedes:<br>
+                    \( -212 - (-570) = -212 + 570 = 358 \) años.
+                </div>
+            </div>
+
+            <div class="ejercicio">
+                <p><strong>CM-12.</strong> Evalúa la expresión de la placa madre: \( -2 \cdot [ 3 + 4 \cdot (-2 - 1) ] - 5 \)</p>
+                <button class="btn-blueprint" onclick="toggleSolution('sol-cm12')">⚙️ Mostrar Solución del Sistema</button>
+                <div id="sol-cm12" class="terminal-solution">
+                    > \( -2 \cdot [ 3 + 4 \cdot (-3) ] - 5 \)<br>
+                    > \( -2 \cdot [ 3 - 12 ] - 5 \)<br>
+                    > \( -2 \cdot [ -9 ] - 5 \)<br>
+                    > \( +18 - 5 = 13 \)
+                </div>
+            </div>
+
+            <div class="ejercicio">
+                <p><strong>CM-13.</strong> En un videojuego abisal, ganas 5 puntos por cada gema descubierta, pero pierdes 2 puntos por cada choque con un tiburón. Inicias con 10 puntos. Has descubierto 6 gemas y chocado 8 veces. Escribe la expresión matemática en una sola línea y calcula tu puntuación final.</p>
+                <button class="btn-blueprint" onclick="toggleSolution('sol-cm13')">⚙️ Mostrar Solución del Sistema</button>
+                <div id="sol-cm13" class="terminal-solution">
+                    > Expresión: \( 10 + 6 \cdot (+5) + 8 \cdot (-2) \)<br>
+                    > Jerarquía: \( 10 + 30 - 16 \)<br>
+                    > Resultado: \( 40 - 16 = 24 \)<br>
+                    R: Terminas con 24 puntos.
+                </div>
+            </div>
+
+            <div class="ejercicio">
+                <p><strong>CM-14.</strong> ¿Qué número falta en la siguiente ecuación para estabilizar el reactor? \( (-4) \cdot [ 5 - (\text{?}) ] = -28 \)</p>
+                <button class="btn-blueprint" onclick="toggleSolution('sol-cm14')">⚙️ Mostrar Solución del Sistema</button>
+                <div id="sol-cm14" class="terminal-solution">
+                    > Despeje lógico:<br>
+                    Si \( (-4) \cdot (\text{Corchete}) = -28 \), entonces el (Corchete) debe valer +7.<br>
+                    > \( [ 5 - (\text{?}) ] = 7 \)<br>
+                    > 5 menos qué número da 7... debe ser un número negativo para que sume.<br>
+                    > \( 5 - (-2) = 5 + 2 = 7 \)<br>
+                    R: El número que falta es el -2.
+                </div>
+            </div>
+
+            <div class="ejercicio">
+                <p><strong>CM-15.</strong> <strong>Reto de Diseño Universal:</strong> Inventa un problema de la vida cotidiana que se resuelva exactamente con la operación matemática: \( -50 + 20 \cdot 3 \).</p>
+                <button class="btn-blueprint" onclick="toggleSolution('sol-cm15')">⚙️ Mostrar Solución del Sistema</button>
+                <div id="sol-cm15" class="terminal-solution">
+                    > (Solución abierta. Ejemplo validado por sistema):<br>
+                    "Tengo una deuda de 50€ en el banco (-50). Consigo un trabajo donde me pagan 20€ diarios durante 3 días (+ 20 · 3). ¿Cuál será el estado de mi cuenta al final?"<br>
+                    > Cálculo: -50 + 60 = +10. (Tendré 10€ a mi favor).
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ANEXO: EXAMEN FINAL (LISTO PARA IMPRESIÓN) -->
+    <section id="examen" style="border: 2px solid #000; padding: 40px;">
+        <h2 style="text-align: center; color: black; border-bottom: 2px solid #000; padding-bottom: 10px;">EXAMEN OFICIAL: OPERACIÓN ABISAL (TEMA: ENTEROS)</h2>
+        <div style="display: flex; justify-content: space-between; margin-bottom: 30px; font-weight: bold;">
+            <span>Nombre y Apellidos: _________________________________________</span>
+            <span>Fecha: ___/___/20__</span>
+            <span>Curso: 2º ESO ___</span>
+        </div>
+
+        <p><em>Instrucciones: Justifica todas las respuestas. El uso de la regla de signos y la jerarquía de operaciones de forma explícita es obligatorio para obtener la puntuación total.</em></p>
+
+        <div style="margin-top: 30px;">
+            <p><strong>1. (1.5 Ptos)</strong> Resuelve las siguientes operaciones básicas con números enteros:</p>
+            <p style="margin-left: 20px;">a) \( -14 + 8 = \)</p>
+            <p style="margin-left: 20px;">b) \( 7 - 19 = \)</p>
+            <p style="margin-left: 20px;">c) \( (-5) \cdot (-8) = \)</p>
+            <p style="margin-left: 20px;">d) \( (+36) : (-9) = \)</p>
+        </div>
+
+        <div style="margin-top: 30px;">
+            <p><strong>2. (2 Ptos)</strong> Simplifica signos y calcula:</p>
+            <p style="margin-left: 20px;">a) \( 12 - (-4) + (-7) - (+3) = \)</p>
+            <p style="margin-left: 20px;">b) \( -(-8) + |-5| - 10 = \)</p>
+        </div>
+
+        <div style="margin-top: 30px;">
+            <p><strong>3. (3 Ptos)</strong> Demuestra tu dominio de la <strong>jerarquía de operaciones</strong>. Recuerda indicar los pasos intermedios:</p>
+            <p style="margin-left: 20px;">a) \( 5 - 3 \cdot 6 + 14 : 2 = \)</p>
+            <p style="margin-left: 20px;">b) \( -4 \cdot (8 - 11) - [ 2 - (-5) \cdot 3 ] = \)</p>
+        </div>
+
+        <div style="margin-top: 30px;">
+            <p><strong>4. (2 Ptos) Problema de Profundidad.</strong> El submarino <em>Nautilus-II</em> se encuentra a una profundidad de 450 metros bajo el nivel del mar. Debido a una falla, desciende 120 metros más. Tras reparar los motores, logra ascender 250 metros.</p>
+            <ul style="margin-left: 20px;">
+                <li>a) Escribe la operación matemática que representa esta secuencia de movimientos.</li>
+                <li>b) Calcula la posición final del submarino. ¿Está más cerca o más lejos de la superficie que al principio?</li>
+            </ul>
+        </div>
+
+        <div style="margin-top: 30px;">
+            <p><strong>5. (1.5 Ptos) Problema de Finanzas Oceánicas.</strong> La cuenta de investigación de la base parte de 0€. Se ingresan 4 donaciones de 300€ cada una. Luego, se compran 5 equipos de buceo a 250€ cada uno. Plantea una operación combinada y di cuál es el saldo final de la cuenta.</p>
+            <br><br><br><br>
+        </div>
+    </section>
+
+    <script>
+        // Función para mostrar/ocultar las soluciones de la Sala de Simulación
+        function toggleSolution(id) {
+            const el = document.getElementById(id);
+            if (el.style.display === "none" || el.style.display === "") {
+                el.style.display = "block";
+                // Añadimos una animación sutil
+                el.style.animation = "fadeIn 0.5s ease-in-out";
+            } else {
+                el.style.display = "none";
+            }
+        }
+    </script>
+    <style>
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(-10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+    </style>
+</body>
+</html>
